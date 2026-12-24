@@ -45,7 +45,7 @@ const havenScreens = [
 ] as const;
 
 // 확장 화면은 글자가 언어마다 달라서 언어별 스크린샷을 쓴다(확장 매뉴얼의 데모 데이터 화면).
-const codemapScreenIds = ["overview", "search", "filled"] as const;
+const codemapScreenIds = ["overview", "search", "table", "filled"] as const;
 const havenVscodeScreenIds = ["containers", "logs", "files"] as const;
 
 const approachIcons = [Eye, HardDrives, SealCheck] as const;

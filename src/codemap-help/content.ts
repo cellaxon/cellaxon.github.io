@@ -1,8 +1,8 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// published 0.1.4 package with a small fictional project, sample-shop.
-const REVIEWED = "cellaxon-code-map 0.1.4";
+// published 0.2.0 package with a small fictional project, sample-shop.
+const REVIEWED = "cellaxon-code-map 0.2.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -45,7 +45,7 @@ const en: HavenHelpPageContent = {
       label: "Overview",
       title: "Follow an API down to its SQL",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper or SQL statement to see which APIs use it before you change it. Scheduled jobs and message listeners are in the same list as the APIs." },
+        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper, SQL statement, or table to see which APIs use it before you change it. Scheduled jobs and message listeners are in the same list as the APIs." },
         {
           id: "support",
           type: "table",
@@ -54,9 +54,11 @@ const en: HavenHelpPageContent = {
             ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping, including paths written with constants"],
             ["Scheduled jobs", "Methods with @Scheduled"],
             ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
+            ["Application events", "publishEvent to @EventListener, @TransactionalEventListener, and ApplicationListener"],
             ["Calls", "Injected beans and the classes that implement them"],
-            ["Data access", "MyBatis XML and annotations, Spring Data repositories, and JdbcTemplate"],
-            ["Not on its own", "Filters, aspects, events inside the application, functional routes, and Quartz jobs. You can have a coding agent add these; see Fill in gaps."],
+            ["Data access", "MyBatis XML and annotations, Spring Data repositories, JdbcTemplate, and EntityManager"],
+            ["Tables", "Table names in SQL and JPQL, and the tables of entities. Columns aren't tracked."],
+            ["Not on its own", "Filters, aspects, functional routes, Quartz jobs, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
           ],
         },
@@ -110,6 +112,7 @@ const en: HavenHelpPageContent = {
             ["Dashed", "Uncertain, for example because an interface has several implementations"],
             ["Thick", "Added by an agent or a person"],
             ["Dotted", "Request or response type"],
+            ["Labeled “event”", "Goes from the code that publishes an event to a method that listens for it"],
           ],
         },
         {
@@ -124,6 +127,7 @@ const en: HavenHelpPageContent = {
           ],
         },
         { id: "code", type: "image", ...shot("en", "code", "The map on the left and OrderController.java open on the right at the selected method.", "Code opens beside the map.") },
+        { id: "event", type: "image", ...shot("en", "event", "The path of POST /api/orders/{orderId}/ship. A line labeled event leads from OrderServiceImpl.ship to OrderShippedListener.onShipped, and on to the SQL that updates orders.", "The service publishes an event, and the path continues in its listener.") },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
     },
@@ -133,18 +137,21 @@ const en: HavenHelpPageContent = {
       label: "Find what uses your code",
       title: "Find which APIs use your code",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Before you change a query or a service method, check which APIs would be affected." },
+        { id: "summary", type: "paragraph", text: "Before you change a query, a service method, or a table, check which APIs would be affected." },
         {
           id: "ways",
           type: "facts",
           items: [
             { id: "search", title: "By name", body: "Type part of a class, mapper, or SQL name in the search box, then pick a result. The details list the APIs that use it." },
+            { id: "table", title: "By table", body: "Type a table name and pick the result marked Table. The details list the APIs that write to it, those that only read it, and the SQL they use." },
             { id: "cursor", title: "From the cursor", body: "The method at the cursor in a Java file appears above the list. Select it to see its path, or the APIs that pass through it." },
             { id: "menu", title: "From the editor", body: "Right-click a method and choose Show in Code Map." },
           ],
         },
         { id: "search-image", type: "image", ...shot("en", "search", "Search results for selectOrder, with the APIs that use the mapper method listed in the details.", "Three APIs use this mapper method.") },
+        { id: "table-image", type: "image", ...shot("en", "table", "The orders table in the details, with the APIs that write to it, the APIs that only read it, and the SQL statements that use it.", "Three APIs and a scheduled job write to the orders table, and two APIs only read it.") },
         { id: "menu-image", type: "image", ...shot("en", "context-menu", "The editor's context menu on a Java method, with Show in Code Map at the top.", "Show in Code Map in the editor's context menu.") },
+        { id: "table-limits", type: "note", title: "What table search can miss", text: "A table name that is put together while the program runs is marked as uncertain. Tables changed through JPA cascades or the built-in methods of MyBatis-Plus aren't found yet." },
       ],
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
@@ -154,7 +161,7 @@ const en: HavenHelpPageContent = {
       label: "Fill in gaps",
       title: "Fill in gaps with a coding agent",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Some code runs without anything in the source calling it directly, such as a filter or a listener for an application event. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
+        { id: "summary", type: "paragraph", text: "Some code runs without anything in the source calling it directly, such as a filter or a Quartz job. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
         { id: "before", type: "image", ...shot("en", "gaps", "The Gaps tab before anything is filled in, with a short explanation, the Fill in with an agent button, and the open gaps.", "Before: three open gaps.") },
         {
           id: "steps",
@@ -197,8 +204,8 @@ const en: HavenHelpPageContent = {
           columns: ["Tool", "What it does"],
           rows: [
             ["list_endpoints", "Lists the APIs, scheduled jobs, and message listeners"],
-            ["trace_endpoint", "Shows the path of an API"],
-            ["find_usages", "Finds the APIs that use a class, method, or SQL statement"],
+            ["trace_endpoint", "Shows the path of an API and the tables it uses"],
+            ["find_usages", "Finds the APIs that use a class, method, SQL statement, or table"],
             ["list_gaps", "Lists what the analysis couldn't follow"],
             ["add_entry_point, add_link", "Add a missing entry point or connection, with evidence"],
             ["remove_annotation", "Removes an entry that was added"],
@@ -316,7 +323,7 @@ const ko: HavenHelpPageContent = {
       label: "소개",
       title: "API에서 SQL까지 한 번에 따라가기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 스케줄러와 메시지 리스너도 API와 같은 목록에 나옵니다." },
+        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL, 테이블을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 스케줄러와 메시지 리스너도 API와 같은 목록에 나옵니다." },
         {
           id: "support",
           type: "table",
@@ -325,9 +332,11 @@ const ko: HavenHelpPageContent = {
             ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등). 상수로 쓴 경로도 읽습니다."],
             ["스케줄러", "@Scheduled가 붙은 메서드"],
             ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
+            ["애플리케이션 이벤트", "publishEvent에서 @EventListener, @TransactionalEventListener, ApplicationListener로 이어지는 연결"],
             ["호출", "주입받은 빈과 그 구현 클래스"],
-            ["데이터 접근", "MyBatis XML과 어노테이션, Spring Data Repository, JdbcTemplate"],
-            ["자동으로 찾지 못하는 것", "필터, AOP, 애플리케이션 내부 이벤트, 함수형 라우트, Quartz 작업. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
+            ["데이터 접근", "MyBatis XML과 어노테이션, Spring Data Repository, JdbcTemplate, EntityManager"],
+            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블. 컬럼은 다루지 않습니다."],
+            ["자동으로 찾지 못하는 것", "필터, AOP, 함수형 라우트, Quartz 작업, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
           ],
         },
@@ -381,6 +390,7 @@ const ko: HavenHelpPageContent = {
             ["파선", "확실하지 않은 연결. 예를 들어 인터페이스의 구현체가 여러 개일 때"],
             ["굵은 선", "에이전트나 사람이 추가한 연결"],
             ["점선", "요청·응답 타입"],
+            ["‘이벤트’가 적힌 선", "이벤트를 발행하는 코드에서 그 이벤트를 받는 메서드로 이어지는 연결"],
           ],
         },
         {
@@ -395,6 +405,7 @@ const ko: HavenHelpPageContent = {
           ],
         },
         { id: "code", type: "image", ...shot("ko", "code", "왼쪽에 지도, 오른쪽에 고른 메서드 위치로 열린 OrderController.java", "코드는 지도 옆에 열립니다.") },
+        { id: "event", type: "image", ...shot("ko", "event", "POST /api/orders/{orderId}/ship의 경로. OrderServiceImpl.ship에서 ‘이벤트’가 적힌 선이 OrderShippedListener.onShipped로 이어지고, orders를 수정하는 SQL까지 닿습니다.", "서비스가 이벤트를 발행하면, 경로는 그 이벤트를 받는 리스너로 이어집니다.") },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
     },
@@ -404,18 +415,21 @@ const ko: HavenHelpPageContent = {
       label: "영향받는 API 찾기",
       title: "이 코드를 쓰는 API 찾기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "쿼리나 서비스 메서드를 고치기 전에, 어떤 API가 영향을 받는지 먼저 확인할 수 있습니다." },
+        { id: "summary", type: "paragraph", text: "쿼리나 서비스 메서드, 테이블을 고치기 전에 어떤 API가 영향을 받는지 먼저 확인할 수 있습니다." },
         {
           id: "ways",
           type: "facts",
           items: [
             { id: "search", title: "이름으로 찾기", body: "검색창에 클래스, Mapper, SQL 이름의 일부를 입력하고 결과를 고르면 상세에 그 코드를 거치는 API가 나옵니다." },
+            { id: "table", title: "테이블로 찾기", body: "테이블 이름을 입력하고 ‘테이블’이라고 표시된 결과를 고르세요. 데이터를 쓰는 API와 읽기만 하는 API, 사용하는 SQL이 상세에 나뉘어 나옵니다." },
             { id: "cursor", title: "커서 위치에서 찾기", body: "Java 파일에서 커서가 있는 메서드가 목록 위에 표시됩니다. 누르면 그 메서드의 경로나, 거치는 API를 볼 수 있습니다." },
             { id: "menu", title: "편집기에서 찾기", body: "메서드를 우클릭하고 ‘Code Map에서 보기’를 고릅니다." },
           ],
         },
         { id: "search-image", type: "image", ...shot("ko", "search", "selectOrder 검색 결과와, 상세에 나온 이 Mapper 메서드를 거치는 API 목록", "이 Mapper 메서드를 거치는 API는 세 개입니다.") },
+        { id: "table-image", type: "image", ...shot("ko", "table", "상세에 나온 orders 테이블. 쓰는 API, 읽기만 하는 API, 사용하는 SQL이 나뉘어 있습니다.", "orders 테이블에 쓰는 것은 API 세 개와 스케줄러 하나이고, API 두 개는 읽기만 합니다.") },
         { id: "menu-image", type: "image", ...shot("ko", "context-menu", "Java 메서드의 우클릭 메뉴 맨 위에 있는 ‘Code Map에서 보기’", "편집기 우클릭 메뉴의 ‘Code Map에서 보기’") },
+        { id: "table-limits", type: "note", title: "테이블 찾기에서 빠질 수 있는 것", text: "실행할 때 정해지는 테이블 이름은 ‘불확실’로 표시합니다. JPA의 연쇄 저장(cascade)이나 MyBatis-Plus가 기본으로 제공하는 메서드로 바뀌는 테이블은 아직 찾지 못합니다." },
       ],
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
@@ -425,7 +439,7 @@ const ko: HavenHelpPageContent = {
       label: "빈 곳 채우기",
       title: "에이전트로 빈 곳 채우기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "필터나 애플리케이션 이벤트 리스너처럼, 소스에서 직접 호출하는 곳이 보이지 않는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
+        { id: "summary", type: "paragraph", text: "필터나 Quartz 작업처럼, 소스에서 직접 호출하는 곳이 보이지 않는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
         { id: "before", type: "image", ...shot("ko", "gaps", "채우기 전의 빈 곳 탭. 안내 문구와 ‘에이전트로 채우기’ 버튼, 빈 곳 목록이 보입니다.", "채우기 전: 빈 곳이 세 개 있습니다.") },
         {
           id: "steps",
@@ -468,8 +482,8 @@ const ko: HavenHelpPageContent = {
           columns: ["도구", "하는 일"],
           rows: [
             ["list_endpoints", "API, 스케줄러, 메시지 리스너 목록 조회"],
-            ["trace_endpoint", "API 하나의 경로 조회"],
-            ["find_usages", "클래스, 메서드, SQL을 쓰는 API 찾기"],
+            ["trace_endpoint", "API 하나의 경로와 사용하는 테이블 조회"],
+            ["find_usages", "클래스, 메서드, SQL, 테이블을 쓰는 API 찾기"],
             ["list_gaps", "분석이 따라가지 못한 곳 조회"],
             ["add_entry_point, add_link", "빠진 진입점이나 연결을 근거와 함께 추가"],
             ["remove_annotation", "추가한 항목 삭제"],
