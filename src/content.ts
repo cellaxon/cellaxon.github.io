@@ -79,7 +79,7 @@ export const copy = {
         mediaAlt: {
           overview: "Code Map in VS Code showing the path of an order API from controller to SQL",
           search: "Code Map search results with the APIs that use a mapper method",
-          filled: "A scheduled job added to the map by an agent, with its evidence and a button to confirm it",
+          filled: "A filter added to the map by an agent, with its evidence and a button to confirm it",
         },
       },
       haven: {
@@ -247,7 +247,7 @@ export const copy = {
         mediaAlt: {
           overview: "주문 API가 컨트롤러에서 SQL까지 거치는 경로가 나온 VS Code의 Code Map",
           search: "Mapper 메서드를 거치는 API가 나온 Code Map 검색 화면",
-          filled: "에이전트가 추가한 스케줄러의 근거와 확인 버튼이 나온 Code Map 화면",
+          filled: "에이전트가 추가한 필터의 근거와 확인 버튼이 나온 Code Map 화면",
         },
       },
       haven: {

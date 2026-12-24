@@ -1,8 +1,8 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// published 0.1.0 package with a small fictional project, sample-shop.
-const REVIEWED = "cellaxon-code-map 0.1.0";
+// published 0.1.3 package with a small fictional project, sample-shop.
+const REVIEWED = "cellaxon-code-map 0.1.3";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -45,16 +45,18 @@ const en: HavenHelpPageContent = {
       label: "Overview",
       title: "Follow an API down to its SQL",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper or SQL statement to see which APIs use it before you change it." },
+        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper or SQL statement to see which APIs use it before you change it. Scheduled jobs and message listeners are in the same list as the APIs." },
         {
           id: "support",
           type: "table",
           columns: ["Area", "What Code Map follows"],
           rows: [
             ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping"],
+            ["Scheduled jobs", "Methods with @Scheduled"],
+            ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
             ["Calls", "Injected beans and the classes that implement them"],
             ["Data access", "MyBatis XML and annotations, Spring Data repositories, and JdbcTemplate"],
-            ["Not on its own", "Schedulers, message listeners, filters, aspects, and functional routes. You can have a coding agent add these; see Fill in gaps."],
+            ["Not on its own", "Filters, aspects, events inside the application, functional routes, and Quartz jobs. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
           ],
         },
@@ -151,7 +153,7 @@ const en: HavenHelpPageContent = {
       label: "Fill in gaps",
       title: "Fill in gaps with a coding agent",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Some code runs without an API calling it, such as a nightly job or a message listener. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
+        { id: "summary", type: "paragraph", text: "Some code runs without anything in the source calling it directly, such as a filter or a listener for an application event. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
         { id: "before", type: "image", ...shot("en", "gaps", "The Gaps tab before anything is filled in, with a short explanation, the Fill in with an agent button, and the open gaps.", "Before: three open gaps.") },
         {
           id: "steps",
@@ -163,7 +165,7 @@ const en: HavenHelpPageContent = {
             { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code." },
           ],
         },
-        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with two entries to confirm. The details show the evidence and the I checked the code button beside the Java file.", "After: a scheduled job was added and is waiting to be confirmed.") },
+        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with two entries to confirm. The details show the evidence and the I checked the code button beside the Java file.", "After: a filter was added and is waiting to be confirmed.") },
         { id: "stale", type: "note", title: "When the code changes later", text: "If the code behind an entry changes, Code Map marks the entry “needs another look” and lists it under Gaps again." },
         { id: "data", type: "warning", title: "Your agent has its own terms", text: "Code Map itself sends nothing, but the agent you start reads your code and may send it to its provider. Check that you're allowed to use it on the project." },
       ],
@@ -193,7 +195,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Tool", "What it does"],
           rows: [
-            ["list_endpoints", "Lists the APIs"],
+            ["list_endpoints", "Lists the APIs, scheduled jobs, and message listeners"],
             ["trace_endpoint", "Shows the path of an API"],
             ["find_usages", "Finds the APIs that use a class, method, or SQL statement"],
             ["list_gaps", "Lists what the analysis couldn't follow"],
@@ -216,7 +218,7 @@ const en: HavenHelpPageContent = {
           id: "layout",
           type: "facts",
           items: [
-            { id: "details", title: "Move the details", body: "Use the two buttons above the details to move them to the right or the bottom, or to close them." },
+            { id: "details", title: "Move the details", body: "Use the two buttons above the details to move them to the right or the bottom, or to close them. Drag their edge to resize them, and double-click it to reset the size." },
             { id: "sidebar", title: "Keep the file explorer visible", body: "Drag the Code Map list to the secondary side bar to see both at once." },
             { id: "language", title: "Language", body: "English and Korean. Code Map follows the display language of VS Code." },
           ],
@@ -313,16 +315,18 @@ const ko: HavenHelpPageContent = {
       label: "소개",
       title: "API에서 SQL까지 한 번에 따라가기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다." },
+        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 스케줄러와 메시지 리스너도 API와 같은 목록에 나옵니다." },
         {
           id: "support",
           type: "table",
           columns: ["구분", "지원 범위"],
           rows: [
             ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등)"],
+            ["스케줄러", "@Scheduled가 붙은 메서드"],
+            ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
             ["호출", "주입받은 빈과 그 구현 클래스"],
             ["데이터 접근", "MyBatis XML과 어노테이션, Spring Data Repository, JdbcTemplate"],
-            ["자동으로 찾지 못하는 것", "스케줄러, 메시지 리스너, 필터, AOP, 함수형 라우트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
+            ["자동으로 찾지 못하는 것", "필터, AOP, 애플리케이션 내부 이벤트, 함수형 라우트, Quartz 작업. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
           ],
         },
@@ -419,7 +423,7 @@ const ko: HavenHelpPageContent = {
       label: "빈 곳 채우기",
       title: "에이전트로 빈 곳 채우기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "야간 배치나 메시지 리스너처럼 API를 거치지 않고 실행되는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
+        { id: "summary", type: "paragraph", text: "필터나 애플리케이션 이벤트 리스너처럼, 소스에서 직접 호출하는 곳이 보이지 않는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
         { id: "before", type: "image", ...shot("ko", "gaps", "채우기 전의 빈 곳 탭. 안내 문구와 ‘에이전트로 채우기’ 버튼, 빈 곳 목록이 보입니다.", "채우기 전: 빈 곳이 세 개 있습니다.") },
         {
           id: "steps",
@@ -431,7 +435,7 @@ const ko: HavenHelpPageContent = {
             { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다." },
           ],
         },
-        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 두 개가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다.", "채운 뒤: 추가된 스케줄러가 확인을 기다리고 있습니다.") },
+        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 두 개가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다.", "채운 뒤: 추가된 필터가 확인을 기다리고 있습니다.") },
         { id: "stale", type: "note", title: "나중에 코드가 바뀌면", text: "근거가 된 코드가 바뀌면 그 항목에 ‘재확인 필요’가 붙고 ‘빈 곳’에 다시 나옵니다." },
         { id: "data", type: "warning", title: "에이전트의 데이터 정책은 따로 확인하세요", text: "Code Map은 아무것도 전송하지 않지만, 에이전트는 코드를 읽어 자신의 서비스로 보낼 수 있습니다. 해당 프로젝트에 써도 되는지 먼저 확인하세요." },
       ],
@@ -461,7 +465,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["도구", "하는 일"],
           rows: [
-            ["list_endpoints", "API 목록 조회"],
+            ["list_endpoints", "API, 스케줄러, 메시지 리스너 목록 조회"],
             ["trace_endpoint", "API 하나의 경로 조회"],
             ["find_usages", "클래스, 메서드, SQL을 쓰는 API 찾기"],
             ["list_gaps", "분석이 따라가지 못한 곳 조회"],
@@ -484,7 +488,7 @@ const ko: HavenHelpPageContent = {
           id: "layout",
           type: "facts",
           items: [
-            { id: "details", title: "상세 위치 바꾸기", body: "상세 오른쪽 위의 두 버튼으로 오른쪽이나 아래로 옮기거나 닫을 수 있습니다." },
+            { id: "details", title: "상세 위치 바꾸기", body: "상세 오른쪽 위의 두 버튼으로 오른쪽이나 아래로 옮기거나 닫을 수 있습니다. 경계선을 끌면 크기가 바뀌고, 두 번 누르면 원래 크기로 돌아갑니다." },
             { id: "sidebar", title: "탐색기와 함께 보기", body: "Code Map 목록을 보조 사이드바로 끌어다 놓으면 파일 탐색기와 동시에 볼 수 있습니다." },
             { id: "language", title: "언어", body: "한국어와 영어를 지원하며, VS Code의 표시 언어를 따릅니다." },
           ],
