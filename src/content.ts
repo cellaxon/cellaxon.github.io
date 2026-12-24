@@ -19,7 +19,7 @@ export const copy = {
     hero: {
       titleLead: "Complex systems,",
       titleAccent: "made visible.",
-      body: "CELLAXON builds developer tools that make decision logic, engineering activity, and container environments easy to inspect and verify.",
+      body: "CELLAXON builds developer tools that make decision logic, API code paths, engineering activity, and container environments easy to inspect and verify.",
       primary: "Explore our products",
       secondary: "Get in touch",
       visualAlt: "An abstract neural signal in CELLAXON's coral, magenta, and violet colors.",
@@ -57,6 +57,30 @@ export const copy = {
         openVsxAction: "View on Open VSX",
         helpAction: "Help & documentation",
         mediaAlt: "CELLAXON DevPulse dashboard showing participant groups, daily Git trends, and a weekday-by-hour commit heatmap",
+      },
+      codemap: {
+        subtitle: "API-to-SQL code map for Java Spring in VS Code",
+        statement: "Pick an API and see every step it takes, from the controller to the SQL.",
+        points: [
+          "Follow each endpoint through services, MyBatis mappers, and Spring Data repositories, and open the code of any step.",
+          "Before you change a mapper or query, see which APIs use it.",
+          "Have a coding agent fill in what static analysis can't follow, confirm its evidence, and share the result with your team through Git.",
+        ],
+        note: "Available as a preview.",
+        action: "View on VS Code Marketplace",
+        openVsxAction: "View on Open VSX",
+        helpAction: "Help & documentation",
+        tabsLabel: "CELLAXON Code Map screens",
+        tabs: {
+          overview: "API path",
+          search: "Usages",
+          filled: "Gaps",
+        },
+        mediaAlt: {
+          overview: "Code Map in VS Code showing the path of an order API from controller to SQL",
+          search: "Code Map search results with the APIs that use a mapper method",
+          filled: "A scheduled job added to the map by an agent, with its evidence and a button to confirm it",
+        },
       },
       haven: {
         subtitle: "WSL container management for Windows",
@@ -116,7 +140,7 @@ export const copy = {
         },
         {
           title: "Local-first",
-          body: "Your data stays on your machine. DevPulse uploads nothing, and both Haven apps drive the wslc already on your PC, going online only for registry tasks you start, such as pulling an image.",
+          body: "Your data stays on your machine. DevPulse and Code Map upload nothing, and both Haven apps drive the wslc already on your PC, going online only for registry tasks you start, such as pulling an image.",
         },
         {
           title: "Verifiable",
@@ -127,7 +151,7 @@ export const copy = {
     company: {
       label: "Company",
       title: "Making complex software clear.",
-      body: "Based in Hwaseong, South Korea, CELLAXON builds software for developers and engineering teams. We focus on tools that turn opaque workflows—from backend decision logic to Git history and local containers—into systems you can clearly see and verify.",
+      body: "Based in Hwaseong, South Korea, CELLAXON builds software for developers and engineering teams. We focus on tools that turn opaque workflows—from backend decision logic and API code paths to Git history and local containers—into systems you can clearly see and verify.",
       addressLabel: "Address",
       address: "202-2409, 143 Dongtangambaesan-ro, Hwaseong-si, Gyeonggi-do, Republic of Korea",
       emailLabel: "Email",
@@ -163,7 +187,7 @@ export const copy = {
     hero: {
       titleLead: "복잡한 시스템을",
       titleAccent: "한눈에.",
-      body: "코드 속 의사결정 로직부터 Git 활동 이력, 로컬 컨테이너 환경까지, 평소에는 잘 보이지 않던 흐름을 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
+      body: "코드 속 의사결정 로직과 API 경로부터 Git 활동 이력, 로컬 컨테이너 환경까지, 평소에는 잘 보이지 않던 흐름을 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
       primary: "제품 살펴보기",
       secondary: "문의하기",
       visualAlt: "CELLAXON을 상징하는 코랄, 마젠타, 바이올렛 색상의 신경 신호 그래픽",
@@ -201,6 +225,30 @@ export const copy = {
         openVsxAction: "Open VSX에서 보기",
         helpAction: "문서 및 도움말",
         mediaAlt: "참여자 그룹, 일별 Git 추이, 요일·시간대 커밋 히트맵이 표시된 CELLAXON DevPulse 대시보드",
+      },
+      codemap: {
+        subtitle: "VS Code용 Java Spring API 경로 지도 확장",
+        statement: "API를 고르면 컨트롤러부터 SQL까지 거치는 코드가 한눈에 보입니다.",
+        points: [
+          "엔드포인트마다 서비스, MyBatis Mapper, Spring Data Repository를 거치는 경로를 그리고, 항목을 누르면 코드를 바로 엽니다.",
+          "Mapper나 쿼리를 고치기 전에 어떤 API가 쓰고 있는지 확인합니다.",
+          "코드 분석만으로 알 수 없는 연결은 코딩 에이전트로 채우고, 근거를 확인한 뒤 Git으로 팀과 공유합니다.",
+        ],
+        note: "미리 보기 버전입니다.",
+        action: "VS Code Marketplace에서 보기",
+        openVsxAction: "Open VSX에서 보기",
+        helpAction: "문서 및 도움말",
+        tabsLabel: "CELLAXON Code Map 화면 선택",
+        tabs: {
+          overview: "API 경로",
+          search: "사용처",
+          filled: "빈 곳",
+        },
+        mediaAlt: {
+          overview: "주문 API가 컨트롤러에서 SQL까지 거치는 경로가 나온 VS Code의 Code Map",
+          search: "Mapper 메서드를 거치는 API가 나온 Code Map 검색 화면",
+          filled: "에이전트가 추가한 스케줄러의 근거와 확인 버튼이 나온 Code Map 화면",
+        },
       },
       haven: {
         subtitle: "Windows용 WSL 컨테이너 관리 앱",
@@ -260,7 +308,7 @@ export const copy = {
         },
         {
           title: "데이터는 내 PC에",
-          body: "데이터는 사용자의 PC에 남습니다. DevPulse는 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc로 동작하며, 이미지 받기처럼 사용자가 시작한 레지스트리 작업에만 네트워크를 씁니다.",
+          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc로 동작하며, 이미지 받기처럼 사용자가 시작한 레지스트리 작업에만 네트워크를 씁니다.",
         },
         {
           title: "확인할 수 있게",
@@ -271,7 +319,7 @@ export const copy = {
     company: {
       label: "회사 소개",
       title: "복잡한 개발 문제를 명쾌하게 풀어냅니다.",
-      body: "CELLAXON은 경기도 화성시에 자리한 소프트웨어 기업입니다. 백엔드 의사결정 로직부터 Git 활동 이력, 로컬 컨테이너 환경에 이르기까지, 파악하기 까다로운 개발 과정을 한눈에 확인하고 검증할 수 있는 도구를 만듭니다.",
+      body: "CELLAXON은 경기도 화성시에 자리한 소프트웨어 기업입니다. 백엔드 의사결정 로직과 API 경로부터 Git 활동 이력, 로컬 컨테이너 환경에 이르기까지, 파악하기 까다로운 개발 과정을 한눈에 확인하고 검증할 수 있는 도구를 만듭니다.",
       addressLabel: "주소",
       address: "경기도 화성시 동탄감배산로 143, 202동 2409호",
       emailLabel: "이메일",
