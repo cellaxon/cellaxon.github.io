@@ -1,8 +1,8 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// published 0.1.3 package with a small fictional project, sample-shop.
-const REVIEWED = "cellaxon-code-map 0.1.3";
+// published 0.1.4 package with a small fictional project, sample-shop.
+const REVIEWED = "cellaxon-code-map 0.1.4";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -51,7 +51,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Area", "What Code Map follows"],
           rows: [
-            ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping"],
+            ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping, including paths written with constants"],
             ["Scheduled jobs", "Methods with @Scheduled"],
             ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
             ["Calls", "Injected beans and the classes that implement them"],
@@ -99,7 +99,7 @@ const en: HavenHelpPageContent = {
       label: "Read the map",
       title: "Read the map",
       blocks: [
-        { id: "summary", type: "paragraph", text: "The path runs from left to right, starting at the endpoint. The details show the file and line of the selected step, the data it reaches, the types it passes, and every API that uses it." },
+        { id: "summary", type: "paragraph", text: "The path starts at the endpoint and runs from left to right, or from top to bottom if it would be too wide to fit. The details show the file and line of the selected step, the data it reaches, the types it passes, and every API that uses it." },
         { id: "screenshot", type: "image", ...shot("en", "overview", "The path of POST /api/orders: OrderController, OrderServiceImpl, the order and stock mappers, and their SQL statements, with the details below.", "The path of POST /api/orders in the sample project.") },
         {
           id: "lines",
@@ -117,6 +117,7 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "Open the code", body: "Select a step to open its file beside the map, at the right line. To use IntelliJ IDEA instead, see Settings." },
+            { id: "direction", title: "Change direction", body: "The arrow button at the lower right switches between left to right and top to bottom. After that, the map keeps the direction you chose." },
             { id: "filters", title: "Narrow down the list", body: "Writes shows only APIs that change data. Uncertain shows only APIs with a connection to double-check." },
             { id: "refresh", title: "Changes appear by themselves", body: "The map updates a few seconds after you save. Use Analyse Again at the top of the side bar if you ever need to start over." },
             { id: "keys", title: "Keyboard", body: "Press / to search, the arrow keys to move through the list or along the path, and Enter to open the code." },
@@ -161,7 +162,7 @@ const en: HavenHelpPageContent = {
           title: "Fill in and check",
           items: [
             { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map." },
-            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json." },
+            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines." },
             { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code." },
           ],
         },
@@ -223,7 +224,7 @@ const en: HavenHelpPageContent = {
             { id: "language", title: "Language", body: "English and Korean. Code Map follows the display language of VS Code." },
           ],
         },
-        { id: "light", type: "image", ...shot("en", "overview-light", "Code Map in a light VS Code theme, with the details below the path.", "Code Map follows your VS Code theme. Here the details are at the bottom, which leaves more room for long paths.") },
+        { id: "light", type: "image", ...shot("en", "overview-light", "Code Map in a light VS Code theme, with the details below the path.", "Code Map follows your VS Code theme. Here the details are at the bottom, which leaves more room for wide paths.") },
         { id: "summary", type: "paragraph", text: "Select the gear at the top of the side bar to open Settings. The top shows the project folder, where additions are saved, and which Git repository tracks them." },
         { id: "screenshot", type: "image", ...shot("en", "settings", "Settings in the Code Map side bar, showing the project folder, the location of links.json, the Git repository, and where code opens.", "Settings in the side bar.") },
         {
@@ -321,7 +322,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["구분", "지원 범위"],
           rows: [
-            ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등)"],
+            ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등). 상수로 쓴 경로도 읽습니다."],
             ["스케줄러", "@Scheduled가 붙은 메서드"],
             ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
             ["호출", "주입받은 빈과 그 구현 클래스"],
@@ -369,7 +370,7 @@ const ko: HavenHelpPageContent = {
       label: "지도 읽기",
       title: "지도 읽기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, 닿는 데이터, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다." },
+        { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어지고, 가로로 다 들어가지 않으면 위에서 아래로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, 닿는 데이터, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다." },
         { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어지고 아래쪽에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로") },
         {
           id: "lines",
@@ -387,6 +388,7 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "코드 열기", body: "항목을 누르면 지도 옆에 파일이 열리고 해당 줄로 이동합니다. IntelliJ IDEA로 열려면 ‘화면 배치와 설정’을 참고하세요." },
+            { id: "direction", title: "방향 전환", body: "오른쪽 아래의 화살표 버튼을 누르면 가로와 세로가 바뀝니다. 그 뒤로는 고른 방향이 유지됩니다." },
             { id: "filters", title: "목록 좁히기", body: "‘쓰기’는 데이터를 바꾸는 API만, ‘불확실’은 확인이 필요한 연결이 있는 API만 보여 줍니다." },
             { id: "refresh", title: "수정하면 자동으로 반영", body: "파일을 저장하면 몇 초 안에 지도가 갱신됩니다. 처음부터 다시 읽으려면 사이드바 위쪽의 ‘다시 분석’을 누르세요." },
             { id: "keys", title: "키보드", body: "/ 키로 검색하고, 화살표로 목록이나 경로를 이동하고, Enter로 코드를 엽니다." },
@@ -431,7 +433,7 @@ const ko: HavenHelpPageContent = {
           title: "채우고 확인하기",
           items: [
             { id: "start", title: "‘에이전트로 채우기’ 누르기", body: "Claude Code가 설치되어 있으면 터미널에서 바로 실행할 수 있습니다. GitHub Copilot 같은 에이전트가 있다면 VS Code 채팅을 고르세요. 지도에 연결해 둔 다른 에이전트에는 지시문을 복사해 붙여 넣습니다." },
-            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다." },
+            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다. 불확실한 호출에 연결을 추가하면 파선 대신 그 연결이 표시됩니다." },
             { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다." },
           ],
         },
@@ -493,7 +495,7 @@ const ko: HavenHelpPageContent = {
             { id: "language", title: "언어", body: "한국어와 영어를 지원하며, VS Code의 표시 언어를 따릅니다." },
           ],
         },
-        { id: "light", type: "image", ...shot("ko", "overview-light", "밝은 테마의 VS Code에서 경로 아래쪽에 상세를 둔 Code Map", "색은 VS Code 테마를 따릅니다. 상세를 아래로 옮기면 긴 경로를 넓게 볼 수 있습니다.") },
+        { id: "light", type: "image", ...shot("ko", "overview-light", "밝은 테마의 VS Code에서 경로 아래쪽에 상세를 둔 Code Map", "색은 VS Code 테마를 따릅니다. 상세를 아래로 옮기면 옆으로 넓은 경로를 보기 좋습니다.") },
         { id: "summary", type: "paragraph", text: "사이드바 위쪽의 톱니바퀴를 누르면 설정이 열립니다. 맨 위에서 프로젝트 폴더, 추가한 내용의 저장 위치, 그 파일을 추적하는 Git 저장소를 확인할 수 있습니다." },
         { id: "screenshot", type: "image", ...shot("ko", "settings", "Code Map 사이드바의 설정. 프로젝트 폴더, links.json 위치, Git 저장소, 코드를 여는 곳이 보입니다.", "사이드바에서 연 설정") },
         {
