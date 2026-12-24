@@ -18,6 +18,8 @@ const CONTACT_EMAIL = "contact@cellaxon.com";
 const RANVIER_URL = "https://ranvier.studio/";
 const DEVPULSE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse";
 const DEVPULSE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-devpulse";
+const CODEMAP_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-code-map";
+const CODEMAP_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-code-map";
 const HAVEN_VSCODE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.haven-vscode";
 const HAVEN_VSCODE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/haven-vscode";
 const HAVEN_ROTATE_MS = 6000;
@@ -27,13 +29,13 @@ const languageMetadata = {
     path: "/",
     locale: "en_US",
     title: "CELLAXON — Complex systems, made visible.",
-    description: "CELLAXON builds developer tools that make decision logic, engineering activity, and container environments easy to inspect and verify.",
+    description: "CELLAXON builds developer tools that make decision logic, API code paths, engineering activity, and container environments easy to inspect and verify.",
   },
   ko: {
     path: "/ko/",
     locale: "ko_KR",
     title: "CELLAXON — 복잡한 시스템을 한눈에.",
-    description: "CELLAXON은 의사결정 로직, Git 활동 이력, 로컬 컨테이너 환경을 직관적으로 확인하고 검증하는 개발자 도구를 만듭니다.",
+    description: "CELLAXON은 의사결정 로직, API 경로, Git 활동 이력, 로컬 컨테이너 환경을 직관적으로 확인하고 검증하는 개발자 도구를 만듭니다.",
   },
 } as const;
 
@@ -43,6 +45,7 @@ const havenScreens = [
 ] as const;
 
 // 확장 화면은 글자가 언어마다 달라서 언어별 스크린샷을 쓴다(확장 매뉴얼의 데모 데이터 화면).
+const codemapScreenIds = ["overview", "search", "filled"] as const;
 const havenVscodeScreenIds = ["containers", "logs", "files"] as const;
 
 const approachIcons = [Eye, HardDrives, SealCheck] as const;
@@ -398,17 +401,24 @@ function ScreenTabs({ screens, width, height, tabsLabel, labels }: {
 
 function Products({ language }: { language: Language }) {
   const text = copy[language].products;
-  const { ranvier, devpulse, haven, havenVscode } = text;
+  const { ranvier, devpulse, codemap, haven, havenVscode } = text;
   const zoomLabels = { zoom: text.zoom, close: text.zoomClose };
   const pointsLabels = { pointsShowLabel: text.pointsShow, pointsHideLabel: text.pointsHide };
   const havenHelpUrl = language === "ko" ? "/ko/products/haven-desktop/" : "/products/haven-desktop/";
   const devpulseHelpUrl = language === "ko" ? "/ko/products/devpulse/" : "/products/devpulse/";
+  const codemapHelpUrl = language === "ko" ? "/ko/products/code-map/" : "/products/code-map/";
   const havenVscodeHelpUrl = language === "ko" ? "/ko/products/haven-vscode/" : "/products/haven-vscode/";
   const havenTabbedScreens = havenScreens.map((screen) => ({
     id: screen.id,
     src: screen.src,
     tab: haven.tabs[screen.id],
     alt: haven.mediaAlt[screen.id],
+  }));
+  const codemapTabbedScreens = codemapScreenIds.map((id) => ({
+    id,
+    src: `/assets/products/code-map/${id}-${language}.png`,
+    tab: codemap.tabs[id],
+    alt: codemap.mediaAlt[id],
   }));
   const havenVscodeTabbedScreens = havenVscodeScreenIds.map((id) => ({
     id,
@@ -463,7 +473,42 @@ function Products({ language }: { language: Language }) {
             media={<ZoomMedia src="/assets/products/devpulse-dashboard.png" alt={devpulse.mediaAlt} width={1680} height={1211} labels={zoomLabels} />}
           />
           <ProductRow
+            id="code-map"
+            logoSrc="/assets/products/code-map-icon.png"
+            name="CELLAXON Code Map"
+            statusKind="available"
+            statusLabel={text.availableStatus}
+            {...pointsLabels}
+            subtitle={codemap.subtitle}
+            statement={codemap.statement}
+            points={codemap.points}
+            footer={
+              <>
+                <p className="product-note">{codemap.note}</p>
+                <div className="product-links">
+                  <ExternalLink href={CODEMAP_URL}>{codemap.action}</ExternalLink>
+                  <ExternalLink href={CODEMAP_OPENVSX_URL}>{codemap.openVsxAction}</ExternalLink>
+                  <a className="text-link" href={codemapHelpUrl}>
+                    <BookOpenText aria-hidden="true" weight="bold" />
+                    {codemap.helpAction}
+                  </a>
+                </div>
+              </>
+            }
+            media={
+              <ScreenTabs
+                key={language}
+                screens={codemapTabbedScreens}
+                width={1600}
+                height={1000}
+                tabsLabel={codemap.tabsLabel}
+                labels={zoomLabels}
+              />
+            }
+          />
+          <ProductRow
             id="haven"
+            reverse
             logoSrc="/assets/products/haven-icon.svg"
             name="Haven Desktop"
             statusKind="preparing"
@@ -492,7 +537,6 @@ function Products({ language }: { language: Language }) {
           />
           <ProductRow
             id="haven-vscode"
-            reverse
             logoSrc="/assets/products/haven-icon.svg"
             name="Haven for VS Code"
             statusKind="available"

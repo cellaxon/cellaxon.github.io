@@ -2,7 +2,7 @@
 
 ## Direction
 
-The company site uses a true-white editorial canvas with the official CELLAXON coral–magenta–violet signature. Product identities stay scoped: Ranvier keeps cyan/orange, while CELLAXON DevPulse and Haven Desktop keep their own dark UI palettes inside their screenshots and icons. Haven Desktop is presented as "in preparation" until its Microsoft Store listing is live.
+The company site uses a true-white editorial canvas with the official CELLAXON coral–magenta–violet signature. Product identities stay scoped: Ranvier keeps cyan/orange, while CELLAXON DevPulse, CELLAXON Code Map, and Haven Desktop keep their own dark UI palettes inside their screenshots and icons. Haven Desktop is presented as "in preparation" until its Microsoft Store listing is live.
 
 ## Brand tokens
 
@@ -41,7 +41,8 @@ The gradient is a signature treatment for primary actions and selected display t
 
 1. Ranvier is presented as one complete product. Supporting developer tooling is intentionally omitted from the company homepage to keep the portfolio legible.
 2. CELLAXON DevPulse is presented as a separate VS Code product covering local-first Git analytics.
-3. Haven Desktop is presented as an unreleased product: an "in preparation" status, real screenshots from the app, no download link or Store badge, and the "not made or endorsed by Microsoft" disclaimer next to it. Copy describes only what the app does today (it manages `wslc` containers; it is not a Docker or Podman front end).
+3. CELLAXON Code Map is presented as a VS Code product in preview: it follows Java Spring APIs to their SQL. Its screenshots show a fictional sample project, never a customer's code.
+4. Haven Desktop is presented as an unreleased product: an "in preparation" status, real screenshots from the app, no download link or Store badge, and the "not made or endorsed by Microsoft" disclaimer next to it. Copy describes only what the app does today (it manages `wslc` containers; it is not a Docker or Podman front end).
 
 Products are shown as full-width rows that alternate copy and media sides, each with a status, three concrete points, and one action.
 
