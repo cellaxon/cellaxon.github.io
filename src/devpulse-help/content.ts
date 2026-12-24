@@ -2,7 +2,7 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's own user guide (docs/guide/README.md and README.ko.md in the cellaxon-devpulse
 // repository). The screenshots come from the same guide and show a fictional sample repository.
-const REVIEWED = "cellaxon-devpulse 0.7.1 guide";
+const REVIEWED = "cellaxon-devpulse 0.7.3 guide";
 const GUIDE = { en: "docs/guide/README.md", ko: "docs/guide/README.ko.md" } as const;
 
 function evidence(language: HavenHelpLanguage, ...anchors: string[]) {
@@ -446,13 +446,13 @@ const ko: HavenHelpPageContent = {
       label: "화면 구성",
       title: "화면 구성",
       blocks: [
-        { id: "screenshot", type: "image", ...shot("ko", "overview", "왼쪽에 개발 참여자 목록, 위쪽에 필터와 요약 수치, 아래에 커밋 수 추이와 추가·삭제 줄 수 차트가 있는 저장소 통계 화면.", "예제 저장소의 통계 화면입니다.") },
+        { id: "screenshot", type: "image", ...shot("ko", "overview", "왼쪽에 참여자 목록, 위쪽에 필터와 요약 수치, 아래에 커밋 수 추이와 추가·삭제 줄 수 차트가 있는 저장소 통계 화면.", "예제 저장소의 통계 화면입니다.") },
         {
           id: "areas",
           type: "table",
           columns: ["위치", "내용"],
           rows: [
-            ["개발 참여자(왼쪽)", "저장소에 커밋한 사람의 목록입니다. 선택해서 비교하거나 그룹으로 묶습니다. ‘나’ 배지는 이 PC의 Git 사용자(user.email)와 내가 속한 그룹에 붙습니다."],
+            ["참여자(왼쪽)", "저장소에 커밋한 사람의 목록입니다. 선택해서 비교하거나 그룹으로 묶습니다. ‘나’ 배지는 이 PC의 Git 사용자(user.email)와 내가 속한 그룹에 붙습니다."],
             ["상단", "저장소 이름, 현재 모드(전체·개인·비교), 새로고침, 리포트 형식 선택, 내보내기."],
             ["필터", "기간, 단위, 범위, 병합 커밋 포함 여부."],
             ["요약", "커밋, 활동일, 파일 변경, 추가·삭제한 줄 수."],
