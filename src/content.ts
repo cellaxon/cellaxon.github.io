@@ -63,7 +63,7 @@ export const copy = {
         statement: "Pick an API and see every step it takes, from the controller to the SQL.",
         points: [
           "Follow each endpoint through services, MyBatis mappers, and Spring Data repositories, and open the code of any step.",
-          "Before you change a mapper or query, see which APIs use it.",
+          "Before you change a mapper, query, or table, see which APIs use it.",
           "Have a coding agent fill in what static analysis can't follow, confirm its evidence, and share the result with your team through Git.",
         ],
         note: "Available as a preview.",
@@ -74,11 +74,13 @@ export const copy = {
         tabs: {
           overview: "API path",
           search: "Usages",
+          table: "Tables",
           filled: "Gaps",
         },
         mediaAlt: {
           overview: "Code Map in VS Code showing the path of an order API from controller to SQL",
           search: "Code Map search results with the APIs that use a mapper method",
+          table: "The orders table in Code Map, with the APIs that write to it and the APIs that only read it",
           filled: "A filter added to the map by an agent, with its evidence and a button to confirm it",
         },
       },
@@ -231,7 +233,7 @@ export const copy = {
         statement: "API를 고르면 컨트롤러부터 SQL까지 거치는 코드가 한눈에 보입니다.",
         points: [
           "엔드포인트마다 서비스, MyBatis Mapper, Spring Data Repository를 거치는 경로를 그리고, 항목을 누르면 코드를 바로 엽니다.",
-          "Mapper나 쿼리를 고치기 전에 어떤 API가 쓰고 있는지 확인합니다.",
+          "Mapper나 쿼리, 테이블을 고치기 전에 어떤 API가 쓰고 있는지 확인합니다.",
           "코드 분석만으로 알 수 없는 연결은 코딩 에이전트로 채우고, 근거를 확인한 뒤 Git으로 팀과 공유합니다.",
         ],
         note: "미리 보기 버전입니다.",
@@ -242,11 +244,13 @@ export const copy = {
         tabs: {
           overview: "API 경로",
           search: "사용처",
+          table: "테이블",
           filled: "빈 곳",
         },
         mediaAlt: {
           overview: "주문 API가 컨트롤러에서 SQL까지 거치는 경로가 나온 VS Code의 Code Map",
           search: "Mapper 메서드를 거치는 API가 나온 Code Map 검색 화면",
+          table: "orders 테이블에 쓰는 API와 읽기만 하는 API가 나온 Code Map 화면",
           filled: "에이전트가 추가한 필터의 근거와 확인 버튼이 나온 Code Map 화면",
         },
       },
