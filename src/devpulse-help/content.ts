@@ -2,7 +2,7 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's own user guide (docs/guide/README.md and README.ko.md in the cellaxon-devpulse
 // repository). The screenshots come from the same guide and show a fictional sample repository.
-const REVIEWED = "cellaxon-devpulse 0.7.3 guide";
+const REVIEWED = "cellaxon-devpulse 0.8.0 guide";
 const GUIDE = { en: "docs/guide/README.md", ko: "docs/guide/README.ko.md" } as const;
 
 function evidence(language: HavenHelpLanguage, ...anchors: string[]) {
@@ -116,6 +116,7 @@ const en: HavenHelpPageContent = {
             ["Filters", "Period, unit, scope, and whether merge commits are included."],
             ["Summary", "Commits, activity days, file changes, and added and deleted lines."],
             ["Charts", "Commit trend, added and deleted lines, and the weekday × hour heatmap."],
+            ["Changes by language and directory", "Where the changed lines are, by language or directory."],
             ["Detailed statistics", "The values for each period in a table."],
           ],
         },
@@ -204,7 +205,7 @@ const en: HavenHelpPageContent = {
       title: "Weekday and hour pattern",
       blocks: [
         { id: "summary", type: "paragraph", text: "The heatmap shows when commits happen most, by day of the week and hour of the day." },
-        { id: "screenshot", type: "image", ...shot("en", "heatmap", "Weekday by hour heatmap with a commit count in each cell and totals along the edges, above the detailed statistics table.", "The heatmap with values and totals turned on.") },
+        { id: "screenshot", type: "image", ...shot("en", "heatmap", "Weekday by hour heatmap with a commit count in each cell and totals along the edges, above the changes by language.", "The heatmap with values and totals turned on.") },
         {
           id: "options",
           type: "facts",
@@ -217,6 +218,28 @@ const en: HavenHelpPageContent = {
         },
       ],
       ...evidence("en", "weekday-and-hour-pattern"),
+    },
+    {
+      id: "breakdown",
+      status: "published",
+      label: "Languages and directories",
+      title: "Changes by language and directory",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "This section shows which languages and directories the changes were in. It covers the whole selected period, so changing the unit doesn't affect it." },
+        { id: "screenshot", type: "image", ...shot("en", "breakdown", "Bars of added and deleted lines for each top-level directory, above a table with commits, file changes, unique files, and added and deleted lines.", "Changes grouped by top-level directory, with the table open.") },
+        {
+          id: "options",
+          type: "facts",
+          items: [
+            { id: "group", title: "Language or directory", body: "For directories, One level groups by top-level directory and Two levels goes one directory deeper, such as packages/core. Files directly in a top-level directory stay under that directory's name." },
+            { id: "bars", title: "Ten largest items", body: "The bars show the ten items with the most changed lines, and everything else is combined into one last bar. When you compare, each bar is divided by contributor or group." },
+            { id: "table", title: "Every item in a table", body: "View all items as table lists every item with its commits, file changes, unique files, and added and deleted lines." },
+            { id: "languages", title: "How languages are identified", body: "By file name and extension only. For example, .c, .cpp, and .h files are all counted as C/C++, and unrecognized files, including images, appear under Other languages." },
+          ],
+        },
+        { id: "counts", type: "note", title: "How changes are counted", text: "Commits counts every commit that touched the item. One commit can touch several items, so these counts don't add up to the total. A renamed file is counted under its new path, and binary files count as file changes with no lines." },
+      ],
+      ...evidence("en", "changes-by-language-and-directory"),
     },
     {
       id: "table",
@@ -243,11 +266,12 @@ const en: HavenHelpPageContent = {
           columns: ["Format", "Contents"],
           rows: [
             ["PDF report (2 pages)", "Page 1: options, summary values, and key charts. Page 2: the weekday × hour heatmap with a value in every cell, plus weekday, hour, and grand totals."],
-            ["Markdown", "Options, a summary per contributor, and detailed statistics per period."],
-            ["CSV detailed data", "Every period row plus hour-of-day, day-of-week, and weekday × hour distributions, for further analysis in a spreadsheet."],
+            ["Markdown", "Options, a summary per contributor, the ten largest languages and directories, and detailed statistics per period."],
+            ["CSV detailed data", "Every period row, hour-of-day, day-of-week, and weekday × hour distributions, and every language and directory, for further analysis in a spreadsheet."],
           ],
         },
         { id: "matches-screen", type: "note", title: "Reports match the screen", text: "Reports contain the same values you see and list the file patterns excluded from line and file statistics. If you've changed the dates but haven't selected Apply period yet, Export stays disabled until you do." },
+        { id: "directory-names", type: "note", title: "Directory names in reports", text: "Markdown and CSV reports include names of directories in your repository, up to two levels deep. Check them before sharing a report outside your team. The PDF report doesn't include them." },
       ],
       ...evidence("en", "exporting-reports"),
     },
@@ -457,6 +481,7 @@ const ko: HavenHelpPageContent = {
             ["필터", "기간, 단위, 범위, 병합 커밋 포함 여부."],
             ["요약", "커밋, 활동일, 파일 변경, 추가·삭제한 줄 수."],
             ["차트", "커밋 수 추이, 추가·삭제한 줄 수, 요일×시간대 히트맵."],
+            ["언어·디렉터리별 변경", "변경한 줄이 어느 언어와 디렉터리에 있는지 보여 주는 막대와 표."],
             ["상세 통계", "기간별 수치를 정리한 표."],
           ],
         },
@@ -545,7 +570,7 @@ const ko: HavenHelpPageContent = {
       title: "요일·시간대 패턴",
       blocks: [
         { id: "summary", type: "paragraph", text: "커밋이 어느 요일, 어느 시간대에 몰리는지 히트맵으로 보여 줍니다." },
-        { id: "screenshot", type: "image", ...shot("ko", "heatmap", "칸마다 커밋 수와 가장자리에 합계가 표시된 요일×시간대 히트맵. 아래에는 상세 통계 표가 이어집니다.", "값과 합계 표시를 켠 히트맵입니다.") },
+        { id: "screenshot", type: "image", ...shot("ko", "heatmap", "칸마다 커밋 수와 가장자리에 합계가 표시된 요일×시간대 히트맵. 아래에는 언어별 변경 막대가 이어집니다.", "값과 합계 표시를 켠 히트맵입니다.") },
         {
           id: "options",
           type: "facts",
@@ -558,6 +583,28 @@ const ko: HavenHelpPageContent = {
         },
       ],
       ...evidence("ko", "요일시간대-패턴"),
+    },
+    {
+      id: "breakdown",
+      status: "published",
+      label: "언어·디렉터리별 변경",
+      title: "언어·디렉터리별 변경",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "선택한 기간의 변경이 어느 언어와 디렉터리에서 일어났는지 보여 줍니다. 기간 전체를 합산하므로 단위를 바꿔도 값은 그대로입니다." },
+        { id: "screenshot", type: "image", ...shot("ko", "breakdown", "최상위 디렉터리마다 추가·삭제한 줄 수를 보여 주는 막대. 아래에는 커밋, 파일 변경, 고유 파일, 추가·삭제 줄 수가 나오는 표가 있습니다.", "최상위 디렉터리별로 묶고 표를 펼친 화면입니다.") },
+        {
+          id: "options",
+          type: "facts",
+          items: [
+            { id: "group", title: "언어 또는 디렉터리", body: "디렉터리는 ‘1단계’(최상위 디렉터리)나 ‘2단계’(packages/core처럼 한 단계 더)로 묶습니다. 최상위 디렉터리 바로 아래에 있는 파일은 2단계에서도 그 디렉터리 이름으로 나옵니다." },
+            { id: "bars", title: "변경이 많은 10개 항목", body: "막대는 변경한 줄 수가 많은 10개 항목을 보여 주고, 나머지는 마지막 막대 하나로 합칩니다. 비교 중이면 막대가 참여자나 그룹별로 나뉩니다." },
+            { id: "table", title: "전체 항목을 표로 보기", body: "모든 항목의 커밋, 파일 변경, 고유 파일, 추가·삭제한 줄 수를 표로 보여 줍니다." },
+            { id: "languages", title: "언어를 구분하는 기준", body: "파일 이름과 확장자만 봅니다. 예를 들어 .c, .cpp, .h 파일은 모두 ‘C/C++’로 묶고, 이미지처럼 목록에 없는 파일은 ‘기타 언어’로 표시합니다." },
+          ],
+        },
+        { id: "counts", type: "note", title: "수치를 세는 방법", text: "‘커밋’은 해당 항목을 한 번이라도 변경한 커밋 수입니다. 한 커밋이 여러 항목을 바꿀 수 있어 더해도 전체 커밋 수와 같지 않습니다. 이름을 바꾼 파일은 새 경로로 셉니다. 바이너리 파일은 파일 변경에는 들어가지만 줄 수는 0입니다." },
+      ],
+      ...evidence("ko", "언어디렉터리별-변경"),
     },
     {
       id: "table",
@@ -584,11 +631,12 @@ const ko: HavenHelpPageContent = {
           columns: ["형식", "내용"],
           rows: [
             ["PDF 리포트(2페이지)", "1페이지: 분석 조건, 요약 수치, 주요 차트. 2페이지: 칸마다 값이 들어간 요일×시간대 히트맵과 요일별·시간대별·전체 합계."],
-            ["Markdown", "분석 조건, 참여자별 요약, 기간별 상세 통계."],
-            ["CSV 상세 데이터", "기간별 행 전체와 시간대별, 요일별, 요일×시간대 분포. 스프레드시트에서 추가로 분석할 때 씁니다."],
+            ["Markdown", "분석 조건, 참여자별 요약, 변경이 많은 언어·디렉터리 10개, 기간별 상세 통계."],
+            ["CSV 상세 데이터", "기간별 행 전체, 시간대별·요일별·요일×시간대 분포, 모든 언어·디렉터리. 스프레드시트에서 추가로 분석할 때 씁니다."],
           ],
         },
         { id: "matches-screen", type: "note", title: "리포트는 화면과 같습니다", text: "리포트에는 화면과 같은 수치가 들어가고, 줄·파일 통계에서 제외한 파일 패턴도 함께 적힙니다. 날짜를 바꾸고 아직 ‘기간 적용’을 누르지 않았다면, 화면과 리포트가 어긋나지 않도록 내보내기를 할 수 없습니다." },
+        { id: "directory-names", type: "note", title: "리포트에 들어가는 디렉터리 이름", text: "Markdown과 CSV 리포트에는 저장소의 디렉터리 이름이 두 단계까지 들어갑니다. 팀 밖으로 공유하기 전에 확인하세요. PDF 리포트에는 들어가지 않습니다." },
       ],
       ...evidence("ko", "리포트-내보내기"),
     },
