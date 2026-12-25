@@ -2,7 +2,7 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's own user guide (docs/guide/README.md and README.ko.md in the cellaxon-devpulse
 // repository). The screenshots come from the same guide and show a fictional sample repository.
-const REVIEWED = "cellaxon-devpulse 0.8.0 guide";
+const REVIEWED = "cellaxon-devpulse 0.8.1 guide";
 const GUIDE = { en: "docs/guide/README.md", ko: "docs/guide/README.ko.md" } as const;
 
 function evidence(language: HavenHelpLanguage, ...anchors: string[]) {
@@ -342,7 +342,7 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "local", title: "Runs locally", body: "All analysis runs on your computer with Git commands. DevPulse needs no account or server and never sends repository data anywhere." },
-            { id: "paths", title: "No full paths on screen", body: "Repository Statistics doesn't show full repository paths." },
+            { id: "paths", title: "Where full paths appear", body: "Repository Statistics identifies repositories by name. Full paths appear in the repository picker, DevPulse Cache tooltips, some error messages, and the DevPulse output channel. After you export a report, the dashboard shows the full path of the saved file. The report itself doesn't include the full repository path." },
             { id: "cache", title: "What the cache leaves out", body: "The cache doesn't store commit messages, per-file change history, or author email addresses." },
             { id: "reports", title: "Reports stay with you", body: "Exported reports stay on your computer until you move or share them." },
           ],
@@ -707,7 +707,7 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "local", title: "내 PC에서만 분석", body: "모든 분석은 이 PC에서 Git 명령으로 합니다. 계정이나 서버가 필요 없고, 저장소 데이터를 외부로 보내지 않습니다." },
-            { id: "paths", title: "전체 경로는 표시하지 않음", body: "통계 화면에는 저장소의 전체 경로가 나오지 않습니다." },
+            { id: "paths", title: "전체 경로가 보이는 곳", body: "통계 화면은 저장소를 이름으로 구분합니다. 전체 경로는 저장소 선택 목록, DevPulse 캐시 항목의 도움말 풍선, 일부 오류 메시지, DevPulse 출력 채널에 나옵니다. 리포트를 내보내면 저장한 파일의 전체 경로가 화면에 나오지만, 리포트 안에는 저장소의 전체 경로가 들어가지 않습니다." },
             { id: "cache", title: "캐시에 넣지 않는 것", body: "커밋 메시지, 파일별 변경 내역, 작성자 이메일은 캐시에 저장하지 않습니다." },
             { id: "reports", title: "리포트는 내 PC에", body: "내보낸 리포트는 직접 옮기거나 공유하기 전까지 이 PC에만 있습니다." },
           ],

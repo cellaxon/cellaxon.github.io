@@ -2,7 +2,7 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's own guide (docs/guide/README.md and README.ko.md in the haven-vscode repository).
 // The screenshots come from the same guide and show its demo data, not real containers.
-const REVIEWED = "haven-vscode 0.2.0 guide";
+const REVIEWED = "haven-vscode 0.2.4 guide";
 const GUIDE = { en: "docs/guide/README.md", ko: "docs/guide/README.ko.md" } as const;
 
 function evidence(language: HavenHelpLanguage, ...anchors: string[]) {
@@ -189,6 +189,7 @@ const en: HavenHelpPageContent = {
             { id: "down", title: "Bring the project down", body: "On the project's group header, open the … menu and select “Bring down Compose project”." },
           ],
         },
+        { id: "docker-engine", type: "note", title: "If you create the project in a Docker Engine", text: "When you choose a Docker Engine under “Create in”, that distribution's docker compose reads the file itself, so keys the preview doesn't show also apply. Haven lists those keys, with settings that widen privileges or access, such as privileged and network_mode: host, at the top. Services and folders from files loaded with include or extends aren't in the preview, so open those files yourself before you bring up a project you didn't write." },
       ],
       ...evidence("en", "bringing-up-a-compose-project"),
     },
@@ -534,6 +535,7 @@ const ko: HavenHelpPageContent = {
             { id: "down", title: "프로젝트 내리기", body: "프로젝트 묶음 제목 줄의 … 메뉴에서 ‘Compose 프로젝트 내리기’를 선택합니다." },
           ],
         },
+        { id: "docker-engine", type: "note", title: "Docker Engine에 만들 때", text: "‘만들 곳’에서 Docker Engine을 고르면 그 배포판의 docker compose가 파일을 직접 읽으므로 미리보기에 나오지 않는 키도 적용됩니다. Haven은 그런 키를 알려 주고, privileged나 network_mode: host처럼 권한이나 접근 범위를 넓히는 설정을 맨 위에 보여 줍니다. include나 extends로 불러오는 파일의 서비스와 폴더는 미리보기에 나오지 않으니, 직접 만들지 않은 프로젝트라면 그 파일도 확인한 뒤 올리세요." },
       ],
       ...evidence("ko", "compose-프로젝트-올리기"),
     },

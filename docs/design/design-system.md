@@ -47,7 +47,7 @@ Products are grouped by who they are for, in this order:
 
 Both Haven products carry the "not affiliated with Microsoft" disclaimer.
 
-A "What are you working on?" guide above the groups links each task to its product. Available products are full-width rows that alternate copy and media sides, each with a status, a license, two or three concrete points, and its links. The license tag says "Free" until a product's source is public (`src/licenses.ts`).
+A "What are you working on?" guide above the groups links each task to its product. Available products are full-width rows that alternate copy and media sides, each with a status, a license, two or three concrete points, and its links. The license tag names the product's license, or says "Free" while its source isn't public (`src/licenses.ts`). DevPulse and both Haven products link to their source repositories.
 
 ## Interaction and accessibility
 

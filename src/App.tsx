@@ -20,10 +20,13 @@ const CONTACT_EMAIL = "contact@cellaxon.com";
 const RANVIER_URL = "https://ranvier.studio/";
 const DEVPULSE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse";
 const DEVPULSE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-devpulse";
+const DEVPULSE_SOURCE_URL = "https://github.com/cellaxon/cellaxon-devpulse";
 const CODEMAP_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-code-map";
 const CODEMAP_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-code-map";
 const HAVEN_VSCODE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.haven-vscode";
 const HAVEN_VSCODE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/haven-vscode";
+const HAVEN_VSCODE_SOURCE_URL = "https://github.com/cellaxon/haven-vscode";
+const HAVEN_DESKTOP_SOURCE_URL = "https://github.com/cellaxon/haven-desktop";
 const SCREEN_ROTATE_MS = 6000;
 
 const languageMetadata = {
@@ -485,6 +488,7 @@ function Products({ language }: { language: Language }) {
               <div className="product-links">
                 <ExternalLink href={DEVPULSE_URL}>{devpulse.action}</ExternalLink>
                 <ExternalLink href={DEVPULSE_OPENVSX_URL}>{devpulse.openVsxAction}</ExternalLink>
+                <ExternalLink href={DEVPULSE_SOURCE_URL}>{text.sourceAction}</ExternalLink>
                 <HelpLink href={helpUrl("devpulse")}>{devpulse.helpAction}</HelpLink>
               </div>
             }
@@ -507,6 +511,7 @@ function Products({ language }: { language: Language }) {
                 <div className="product-links">
                   <ExternalLink href={HAVEN_VSCODE_URL}>{havenVscode.action}</ExternalLink>
                   <ExternalLink href={HAVEN_VSCODE_OPENVSX_URL}>{havenVscode.openVsxAction}</ExternalLink>
+                  <ExternalLink href={HAVEN_VSCODE_SOURCE_URL}>{text.sourceAction}</ExternalLink>
                   <HelpLink href={helpUrl("haven-vscode")}>{havenVscode.helpAction}</HelpLink>
                 </div>
                 <p className="product-disclaimer">{havenVscode.disclaimer}</p>
@@ -584,12 +589,13 @@ function Products({ language }: { language: Language }) {
           <div>
             <div className="upcoming-head">
               <h4>Haven Desktop</h4>
-              <span className="license-tag">{haven.license}</span>
+              <span className="license-tag">{licenseLabel("havenDesktop")}</span>
             </div>
             <p>{haven.body}</p>
             <p className="product-disclaimer">{haven.disclaimer}</p>
           </div>
           <div className="product-links">
+            <ExternalLink href={HAVEN_DESKTOP_SOURCE_URL}>{text.sourceAction}</ExternalLink>
             <HelpLink href={helpUrl("haven-desktop")}>{haven.helpAction}</HelpLink>
             <a className="text-link" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(haven.mailSubject)}`}>
               <EnvelopeSimple aria-hidden="true" weight="bold" />

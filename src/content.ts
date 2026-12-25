@@ -32,6 +32,7 @@ export const copy = {
       availableStatus: "Available",
       previewStatus: "Preview",
       freeLabel: "Free",
+      sourceAction: "View source",
       guide: {
         title: "What are you working on?",
         devpulse: "Seeing how a repository has changed",
@@ -97,7 +98,6 @@ export const copy = {
         },
       },
       haven: {
-        license: "Free and open source, planned",
         body: "A Windows app for managing WSL containers, images, and logs in one place. Coming to the Microsoft Store.",
         disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed, or supported by Microsoft.",
         helpAction: "Help & documentation",
@@ -199,6 +199,7 @@ export const copy = {
       availableStatus: "제공 중",
       previewStatus: "미리 보기",
       freeLabel: "무료",
+      sourceAction: "소스 보기",
       guide: {
         title: "무엇을 하려고 하시나요?",
         devpulse: "저장소가 어떻게 바뀌어 왔는지 볼 때",
@@ -264,7 +265,6 @@ export const copy = {
         },
       },
       haven: {
-        license: "무료 · 소스 공개 예정",
         body: "Windows에서 WSL 컨테이너, 이미지, 로그를 한 화면에서 관리하는 앱입니다. Microsoft Store 출시를 준비하고 있습니다.",
         disclaimer: "Haven Desktop은 CELLAXON이 독자 개발한 앱으로, Microsoft와 무관하며 Microsoft가 보증하거나 지원하는 제품이 아닙니다.",
         helpAction: "문서 및 도움말",
