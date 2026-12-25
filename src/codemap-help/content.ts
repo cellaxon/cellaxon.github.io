@@ -2,8 +2,8 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
 // 0.3.1 package with a small fictional project, sample-shop. What is filled in there was added by
-// Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.3.1";
+// Claude Code, started with the button. The same project looks the same in 0.3.2.
+const REVIEWED = "cellaxon-code-map 0.3.2";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
