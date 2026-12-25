@@ -1,8 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// published 0.2.0 package with a small fictional project, sample-shop.
-const REVIEWED = "cellaxon-code-map 0.2.0";
+// published 0.2.0 package with a small fictional project, sample-shop, and look the same in
+// 0.2.1; the one of the settings is from 0.2.1.
+const REVIEWED = "cellaxon-code-map 0.2.1";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -56,8 +57,8 @@ const en: HavenHelpPageContent = {
             ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
             ["Application events", "publishEvent to @EventListener, @TransactionalEventListener, and ApplicationListener"],
             ["Calls", "Injected beans and the classes that implement them"],
-            ["Data access", "MyBatis XML and annotations, Spring Data repositories, JdbcTemplate, and EntityManager"],
-            ["Tables", "Table names in SQL and JPQL, and the tables of entities. Columns aren't tracked."],
+            ["Data access", "MyBatis XML and annotations, MyBatis-Plus, Spring Data repositories, JdbcTemplate, and EntityManager"],
+            ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. Columns aren't tracked."],
             ["Not on its own", "Filters, aspects, functional routes, Quartz jobs, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
           ],
@@ -151,7 +152,8 @@ const en: HavenHelpPageContent = {
         { id: "search-image", type: "image", ...shot("en", "search", "Search results for selectOrder, with the APIs that use the mapper method listed in the details.", "Three APIs use this mapper method.") },
         { id: "table-image", type: "image", ...shot("en", "table", "The orders table in the details, with the APIs that write to it, the APIs that only read it, and the SQL statements that use it.", "Three APIs and a scheduled job write to the orders table, and two APIs only read it.") },
         { id: "menu-image", type: "image", ...shot("en", "context-menu", "The editor's context menu on a Java method, with Show in Code Map at the top.", "Show in Code Map in the editor's context menu.") },
-        { id: "table-limits", type: "note", title: "What table search can miss", text: "A table name that is put together while the program runs is marked as uncertain. Tables changed through JPA cascades or the built-in methods of MyBatis-Plus aren't found yet." },
+        { id: "table-relation", type: "paragraph", text: "Saving or deleting a JPA entity can change other tables too, through a cascade, a join table, or an element collection. Those tables are marked “through a relation”." },
+        { id: "table-limits", type: "note", title: "What table search can miss", text: "A table name that is put together while the program runs is marked as uncertain. For MyBatis-Plus, a table prefix set in the configuration isn't added to the name, and tables joined in a wrapper aren't found. For JPA, changes saved without a call to save aren't found." },
       ],
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
@@ -334,8 +336,8 @@ const ko: HavenHelpPageContent = {
             ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
             ["애플리케이션 이벤트", "publishEvent에서 @EventListener, @TransactionalEventListener, ApplicationListener로 이어지는 연결"],
             ["호출", "주입받은 빈과 그 구현 클래스"],
-            ["데이터 접근", "MyBatis XML과 어노테이션, Spring Data Repository, JdbcTemplate, EntityManager"],
-            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블. 컬럼은 다루지 않습니다."],
+            ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, Spring Data Repository, JdbcTemplate, EntityManager"],
+            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. 컬럼은 다루지 않습니다."],
             ["자동으로 찾지 못하는 것", "필터, AOP, 함수형 라우트, Quartz 작업, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
           ],
@@ -429,7 +431,8 @@ const ko: HavenHelpPageContent = {
         { id: "search-image", type: "image", ...shot("ko", "search", "selectOrder 검색 결과와, 상세에 나온 이 Mapper 메서드를 거치는 API 목록", "이 Mapper 메서드를 거치는 API는 세 개입니다.") },
         { id: "table-image", type: "image", ...shot("ko", "table", "상세에 나온 orders 테이블. 쓰는 API, 읽기만 하는 API, 사용하는 SQL이 나뉘어 있습니다.", "orders 테이블에 쓰는 것은 API 세 개와 스케줄러 하나이고, API 두 개는 읽기만 합니다.") },
         { id: "menu-image", type: "image", ...shot("ko", "context-menu", "Java 메서드의 우클릭 메뉴 맨 위에 있는 ‘Code Map에서 보기’", "편집기 우클릭 메뉴의 ‘Code Map에서 보기’") },
-        { id: "table-limits", type: "note", title: "테이블 찾기에서 빠질 수 있는 것", text: "실행할 때 정해지는 테이블 이름은 ‘불확실’로 표시합니다. JPA의 연쇄 저장(cascade)이나 MyBatis-Plus가 기본으로 제공하는 메서드로 바뀌는 테이블은 아직 찾지 못합니다." },
+        { id: "table-relation", type: "paragraph", text: "JPA 엔티티를 저장하거나 지우면 연쇄 저장·삭제(cascade)나 조인 테이블, 컬렉션 테이블을 통해 다른 테이블도 바뀔 수 있습니다. 이런 테이블에는 ‘연관 관계로’라고 표시합니다." },
+        { id: "table-limits", type: "note", title: "테이블 찾기에서 빠질 수 있는 것", text: "실행할 때 정해지는 테이블 이름은 ‘불확실’로 표시합니다. MyBatis-Plus는 설정 파일에 지정한 테이블 접두사를 이름에 붙이지 않고, 래퍼 안에서 조인한 테이블은 찾지 못합니다. JPA는 save를 호출하지 않고 저장되는 변경을 찾지 못합니다." },
       ],
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
