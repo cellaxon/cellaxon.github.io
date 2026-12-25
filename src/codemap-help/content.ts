@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// published 0.2.0 package with a small fictional project, sample-shop, and look the same in
-// 0.2.1; the one of the settings is from 0.2.1.
-const REVIEWED = "cellaxon-code-map 0.2.1";
+// 0.3.1 package with a small fictional project, sample-shop. What is filled in there was added by
+// Claude Code, started with the button.
+const REVIEWED = "cellaxon-code-map 0.3.1";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -59,7 +59,7 @@ const en: HavenHelpPageContent = {
             ["Calls", "Injected beans and the classes that implement them"],
             ["Data access", "MyBatis XML and annotations, MyBatis-Plus, Spring Data repositories, JdbcTemplate, and EntityManager"],
             ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. Columns aren't tracked."],
-            ["Not on its own", "Filters, aspects, functional routes, Quartz jobs, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
+            ["Not on its own", "Filters, aspects, GraphQL resolvers, functional routes, Quartz jobs, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
           ],
         },
@@ -138,7 +138,7 @@ const en: HavenHelpPageContent = {
       label: "Find what uses your code",
       title: "Find which APIs use your code",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Before you change a query, a service method, or a table, check which APIs would be affected." },
+        { id: "summary", type: "paragraph", text: "Before you change a query, a service method, or a table, check which APIs would be affected. For changes you have already made, see Check your changes." },
         {
           id: "ways",
           type: "facts",
@@ -158,6 +158,28 @@ const en: HavenHelpPageContent = {
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
     {
+      id: "changes",
+      status: "published",
+      label: "Check your changes",
+      title: "See which APIs your changes affect",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "The Changes tab compares your files with an earlier version and lists the APIs whose path runs through what is different. Check it before you commit or open a pull request to see what to test." },
+        { id: "map-image", type: "image", ...shot("en", "changes", "The Changes tab lists four affected APIs, the changed code, and one file that is not followed. On the map, StockService.reserve and the selectOrder statement are outlined in yellow.", "Two changed steps on the path of POST /api/orders.") },
+        {
+          id: "parts",
+          type: "facts",
+          items: [
+            { id: "compare", title: "Choose what to compare with", body: "Not committed yet compares with the last commit. Pick a branch, such as main, to see everything since your work left it." },
+            { id: "apis", title: "Affected APIs", body: "Each API shows the changed code behind it. Select one to see its path, with the changed steps outlined in yellow. APIs that are new, moved, or removed are marked." },
+            { id: "code", title: "Changed code", body: "Methods, SQL statements, result maps, and data types that differ. Comments and formatting don’t count." },
+            { id: "others", title: "Not followed", body: "Changed files that Code Map doesn’t read, such as pom.xml or application.yml. Check yourself what they affect." },
+          ],
+        },
+        { id: "limits", type: "note", title: "What it needs, and what it can miss", text: "The project has to be in a Git repository, Git has to be installed, and you have to trust the folder. A changed constant is followed only within its own class. Changes to filters, interceptors, and @ControllerAdvice classes are listed as changed code but aren’t linked to APIs." },
+      ],
+      ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
+    },
+    {
       id: "gaps",
       status: "published",
       label: "Fill in gaps",
@@ -170,12 +192,12 @@ const en: HavenHelpPageContent = {
           type: "steps",
           title: "Fill in and check",
           items: [
-            { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map." },
-            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines." },
-            { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code." },
+            { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map. The first time in a folder, Claude Code asks whether you trust it. “No, exit” is selected, so choose “Yes” to go on." },
+            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines. It stops after about 30 gaps; select Continue filling in for the rest." },
+            { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code. Agents can miss something or judge it differently the next time, so this check matters." },
           ],
         },
-        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with two entries to confirm. The details show the evidence and the I checked the code button beside the Java file.", "After: a filter was added and is waiting to be confirmed.") },
+        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with four entries to confirm. The details show the evidence and the I checked the code button beside the Java file.", "After: Claude Code added four entries. Here the filter is waiting to be confirmed.") },
         { id: "stale", type: "note", title: "When the code changes later", text: "If the code behind an entry changes, Code Map marks the entry “needs another look” and lists it under Gaps again." },
         { id: "data", type: "warning", title: "Your agent has its own terms", text: "Code Map itself sends nothing, but the agent you start reads your code and may send it to its provider. Check that you're allowed to use it on the project." },
       ],
@@ -208,6 +230,7 @@ const en: HavenHelpPageContent = {
             ["list_endpoints", "Lists the APIs, scheduled jobs, and message listeners"],
             ["trace_endpoint", "Shows the path of an API and the tables it uses"],
             ["find_usages", "Finds the APIs that use a class, method, SQL statement, or table"],
+            ["find_impact", "Finds the APIs that changed code affects"],
             ["list_gaps", "Lists what the analysis couldn't follow"],
             ["add_entry_point, add_link", "Add a missing entry point or connection, with evidence"],
             ["remove_annotation", "Removes an entry that was added"],
@@ -259,9 +282,9 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "local", title: "Runs locally", body: "Your code is analyzed on your computer. The extension makes no network requests and needs no account." },
-            { id: "source", title: "Your source stays as it is", body: "The only file Code Map writes in your project is .codemap/links.json, and only when something is added, confirmed, or removed." },
+            { id: "source", title: "Your source stays as it is", body: "The only file Code Map writes in your project is .codemap/links.json, and only when something is added, confirmed, or removed. The Changes tab runs Git on your computer to read earlier versions of your files and changes nothing in the repository." },
             { id: "usage", title: "A usage note on your computer", body: "When you open a file from the map, look up a method, or confirm an entry, the extension notes the time, the action, and a short code that stands for the project. It contains no names or paths and is never sent. You can delete usage.jsonl in the extension's storage folder at any time." },
-            { id: "trust", title: "Untrusted folders", body: "In a workspace you haven't trusted, you can still view the map, but agents and external editors aren't started." },
+            { id: "trust", title: "Untrusted folders", body: "In a workspace you haven't trusted, you can still view the map, but changes aren't compared, and agents and external editors aren't started." },
           ],
         },
         { id: "contact", type: "paragraph", text: "For questions or to report a problem, email contact@cellaxon.com. Please don't include confidential source code." },
@@ -283,6 +306,8 @@ const en: HavenHelpPageContent = {
             ["An API's path stops early", "Look for a dashed line or a remark such as “no implementation found” on the last step. The called code may be in a library or another module that isn't in the folder."],
             ["The first analysis takes a long time", "Large projects on a slow disk can take a while. The number of files read shows that it's still working. If nothing moves, the time since the last progress is shown."],
             ["Claude Code isn't offered", "It's offered only if the claude command is on your PATH. Restart VS Code after installing it."],
+            ["Claude Code closes right away", "It asks whether you trust the folder, with “No, exit” selected. Start it again and choose “Yes”."],
+            ["The Changes tab can't compare", "Check that Git is installed, that the folder is in a Git repository, and that you trust the workspace."],
             ["Fill in with an agent says the workspace isn't trusted", "Trust the workspace first. In an untrusted one, only the map works."],
           ],
         },
@@ -338,7 +363,7 @@ const ko: HavenHelpPageContent = {
             ["호출", "주입받은 빈과 그 구현 클래스"],
             ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, Spring Data Repository, JdbcTemplate, EntityManager"],
             ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. 컬럼은 다루지 않습니다."],
-            ["자동으로 찾지 못하는 것", "필터, AOP, 함수형 라우트, Quartz 작업, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
+            ["자동으로 찾지 못하는 것", "필터, AOP, GraphQL 리졸버, 함수형 라우트, Quartz 작업, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
           ],
         },
@@ -417,7 +442,7 @@ const ko: HavenHelpPageContent = {
       label: "영향받는 API 찾기",
       title: "이 코드를 쓰는 API 찾기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "쿼리나 서비스 메서드, 테이블을 고치기 전에 어떤 API가 영향을 받는지 먼저 확인할 수 있습니다." },
+        { id: "summary", type: "paragraph", text: "쿼리나 서비스 메서드, 테이블을 고치기 전에 어떤 API가 영향을 받는지 먼저 확인할 수 있습니다. 이미 고친 코드는 ‘바뀐 코드의 영향’을 참고하세요." },
         {
           id: "ways",
           type: "facts",
@@ -437,6 +462,28 @@ const ko: HavenHelpPageContent = {
       ...evidence("side bar help: help.cursor", "README.md#use"),
     },
     {
+      id: "changes",
+      status: "published",
+      label: "바뀐 코드의 영향",
+      title: "고친 코드가 영향을 주는 API 보기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "‘변경’ 탭은 지금 파일을 이전 버전과 비교해, 달라진 코드를 거치는 API를 보여 줍니다. 커밋하거나 Pull Request를 올리기 전에 무엇을 테스트해야 하는지 확인하기 좋습니다." },
+        { id: "map-image", type: "image", ...shot("ko", "changes", "변경 탭에 영향받는 API 네 개와 바뀐 코드, 따라가지 못한 파일 하나가 보입니다. 지도에는 StockService.reserve와 selectOrder SQL에 노란 테두리가 있습니다.", "POST /api/orders의 경로에서 바뀐 두 단계") },
+        {
+          id: "parts",
+          type: "facts",
+          items: [
+            { id: "compare", title: "비교 대상 고르기", body: "‘커밋하지 않은 변경’은 마지막 커밋과 비교합니다. main 같은 브랜치를 고르면 그 브랜치에서 갈라진 뒤의 변경을 모두 봅니다." },
+            { id: "apis", title: "영향받는 API", body: "API마다 원인이 된 코드가 함께 나옵니다. API를 고르면 경로가 열리고 바뀐 단계에 노란 테두리가 생깁니다. 새로 생기거나, 주소가 바뀌거나, 사라진 API도 표시됩니다." },
+            { id: "code", title: "바뀐 코드", body: "달라진 메서드, SQL, resultMap, 데이터 타입입니다. 주석이나 줄 정리는 변경으로 세지 않습니다." },
+            { id: "others", title: "따라가지 못한 파일", body: "pom.xml이나 application.yml처럼 Code Map이 읽지 않는 파일입니다. 영향은 직접 확인해 주세요." },
+          ],
+        },
+        { id: "limits", type: "note", title: "필요한 것과 빠질 수 있는 것", text: "Git이 설치되어 있고, 프로젝트가 Git 저장소 안에 있으며, 폴더를 신뢰한 상태여야 합니다. 상수를 바꾸면 그 클래스 안에서만 영향을 따라갑니다. 필터, 인터셉터, @ControllerAdvice 클래스의 변경은 바뀐 코드에는 나오지만 API와 연결되지는 않습니다." },
+      ],
+      ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
+    },
+    {
       id: "gaps",
       status: "published",
       label: "빈 곳 채우기",
@@ -449,12 +496,12 @@ const ko: HavenHelpPageContent = {
           type: "steps",
           title: "채우고 확인하기",
           items: [
-            { id: "start", title: "‘에이전트로 채우기’ 누르기", body: "Claude Code가 설치되어 있으면 터미널에서 바로 실행할 수 있습니다. GitHub Copilot 같은 에이전트가 있다면 VS Code 채팅을 고르세요. 지도에 연결해 둔 다른 에이전트에는 지시문을 복사해 붙여 넣습니다." },
-            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다. 불확실한 호출에 연결을 추가하면 파선 대신 그 연결이 표시됩니다." },
-            { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다." },
+            { id: "start", title: "‘에이전트로 채우기’ 누르기", body: "Claude Code가 설치되어 있으면 터미널에서 바로 실행할 수 있습니다. GitHub Copilot 같은 에이전트가 있다면 VS Code 채팅을 고르세요. 지도에 연결해 둔 다른 에이전트에는 지시문을 복사해 붙여 넣습니다. 폴더에서 처음 실행하면 Claude Code가 이 폴더를 신뢰하는지 묻습니다. ‘No, exit’가 먼저 선택되어 있으니 ‘Yes’를 골라야 계속됩니다." },
+            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다. 불확실한 호출에 연결을 추가하면 파선 대신 그 연결이 표시됩니다. 30곳쯤 처리하면 멈추므로, 남은 곳은 ‘이어서 채우기’를 눌러 계속하세요." },
+            { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다. 에이전트도 빠뜨리거나 실행할 때마다 다르게 판단할 수 있으니 꼭 확인하세요." },
           ],
         },
-        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 두 개가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다.", "채운 뒤: 추가된 필터가 확인을 기다리고 있습니다.") },
+        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 네 개가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다.", "채운 뒤: Claude Code가 추가한 항목 네 개 가운데 필터가 확인을 기다리고 있습니다.") },
         { id: "stale", type: "note", title: "나중에 코드가 바뀌면", text: "근거가 된 코드가 바뀌면 그 항목에 ‘재확인 필요’가 붙고 ‘빈 곳’에 다시 나옵니다." },
         { id: "data", type: "warning", title: "에이전트의 데이터 정책은 따로 확인하세요", text: "Code Map은 아무것도 전송하지 않지만, 에이전트는 코드를 읽어 자신의 서비스로 보낼 수 있습니다. 해당 프로젝트에 써도 되는지 먼저 확인하세요." },
       ],
@@ -487,6 +534,7 @@ const ko: HavenHelpPageContent = {
             ["list_endpoints", "API, 스케줄러, 메시지 리스너 목록 조회"],
             ["trace_endpoint", "API 하나의 경로와 사용하는 테이블 조회"],
             ["find_usages", "클래스, 메서드, SQL, 테이블을 쓰는 API 찾기"],
+            ["find_impact", "바뀐 코드가 영향을 주는 API 찾기"],
             ["list_gaps", "분석이 따라가지 못한 곳 조회"],
             ["add_entry_point, add_link", "빠진 진입점이나 연결을 근거와 함께 추가"],
             ["remove_annotation", "추가한 항목 삭제"],
@@ -538,9 +586,9 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "local", title: "내 PC에서만 분석", body: "코드는 내 PC에서 분석합니다. 확장은 네트워크를 쓰지 않으며 계정도 필요 없습니다." },
-            { id: "source", title: "소스는 그대로", body: "프로젝트에 쓰는 파일은 .codemap/links.json 하나뿐이고, 항목을 추가·확인·삭제할 때만 바뀝니다." },
+            { id: "source", title: "소스는 그대로", body: "프로젝트에 쓰는 파일은 .codemap/links.json 하나뿐이고, 항목을 추가·확인·삭제할 때만 바뀝니다. ‘변경’ 탭은 이전 버전을 읽으려고 PC의 Git을 실행하지만 저장소는 바꾸지 않습니다." },
             { id: "usage", title: "내 PC에 남는 사용 기록", body: "지도에서 파일을 열거나, 메서드를 찾거나, 항목을 확인하면 시각과 동작, 프로젝트를 나타내는 짧은 코드를 PC에 기록합니다. 이름이나 경로는 넣지 않고 전송하지도 않습니다. 확장 저장 폴더의 usage.jsonl은 언제든 지워도 됩니다." },
-            { id: "trust", title: "신뢰하지 않는 폴더", body: "지도는 볼 수 있지만 에이전트와 외부 편집기는 실행하지 않습니다." },
+            { id: "trust", title: "신뢰하지 않는 폴더", body: "지도는 볼 수 있지만 변경을 비교하지 않고, 에이전트와 외부 편집기도 실행하지 않습니다." },
           ],
         },
         { id: "contact", type: "paragraph", text: "궁금한 점이나 문제는 contact@cellaxon.com으로 알려 주세요. 공개할 수 없는 소스 코드는 보내지 마세요." },
@@ -562,6 +610,8 @@ const ko: HavenHelpPageContent = {
             ["경로가 중간에 끊김", "마지막 항목에 파선이나 ‘구현 클래스를 찾지 못함’ 같은 설명이 있는지 보세요. 호출한 코드가 라이브러리나, 폴더에 없는 다른 모듈에 있을 수 있습니다."],
             ["첫 분석이 오래 걸림", "큰 프로젝트를 느린 디스크에서 열면 시간이 걸립니다. 읽은 파일 수가 늘고 있으면 진행 중입니다. 멈춰 있으면 얼마나 변화가 없었는지도 표시됩니다."],
             ["선택지에 Claude Code가 없음", "claude 명령이 PATH에 있어야 나옵니다. 설치한 뒤 VS Code를 다시 시작하세요."],
+            ["Claude Code가 바로 종료됨", "폴더를 신뢰하는지 묻는 질문에서 ‘No, exit’가 먼저 선택되어 있습니다. 다시 시작해 ‘Yes’를 고르세요."],
+            ["‘변경’ 탭에서 비교하지 못함", "Git이 설치되어 있는지, 폴더가 Git 저장소 안에 있는지, 작업 영역을 신뢰했는지 확인하세요."],
             ["에이전트를 시작할 수 없다고 나옴", "작업 영역을 신뢰하도록 설정하세요. 신뢰하지 않는 상태에서는 지도만 볼 수 있습니다."],
           ],
         },

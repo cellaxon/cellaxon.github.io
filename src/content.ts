@@ -77,7 +77,7 @@ export const copy = {
         statement: "Pick an API and see every step it takes, from the controller to the SQL.",
         points: [
           "Follow each endpoint through services, MyBatis mappers, and repositories, and open any step.",
-          "Before you change a mapper, query, or table, see which APIs use it.",
+          "See which APIs use a mapper, query, or table, and which ones your changes affect.",
           "Have a coding agent fill the gaps, confirm its evidence, and share the map through Git.",
         ],
         action: "View on VS Code Marketplace",
@@ -244,7 +244,7 @@ export const copy = {
         statement: "API를 고르면 컨트롤러부터 SQL까지 거치는 코드가 한눈에 보입니다.",
         points: [
           "서비스, MyBatis Mapper, Spring Data Repository를 거치는 경로를 그리고 코드를 바로 엽니다.",
-          "Mapper나 쿼리, 테이블을 고치기 전에 어떤 API가 쓰고 있는지 확인합니다.",
+          "Mapper나 쿼리, 테이블을 쓰는 API와, 고친 코드가 영향을 주는 API를 확인합니다.",
           "분석만으로 알 수 없는 연결은 코딩 에이전트로 채우고, 확인한 뒤 Git으로 공유합니다.",
         ],
         action: "VS Code Marketplace에서 보기",
