@@ -2,7 +2,7 @@
 
 ## Direction
 
-The company site uses a true-white editorial canvas with the official CELLAXON coral–magenta–violet signature. Product identities stay scoped: Ranvier keeps cyan/orange, while CELLAXON DevPulse, CELLAXON Code Map, and Haven Desktop keep their own dark UI palettes inside their screenshots and icons. Haven Desktop is presented as "in preparation" until its Microsoft Store listing is live.
+The company site uses a true-white editorial canvas with the official CELLAXON coral–magenta–violet signature. Product identities stay scoped: Ranvier keeps cyan/orange, while CELLAXON DevPulse, CELLAXON Code Map, and Haven Desktop keep their own dark UI palettes inside their screenshots and icons. Haven Desktop is listed under "Coming soon" until its Microsoft Store listing is live.
 
 ## Brand tokens
 
@@ -39,30 +39,34 @@ The gradient is a signature treatment for primary actions and selected display t
 
 ## Product hierarchy
 
-1. Ranvier is presented as one complete product. Supporting developer tooling is intentionally omitted from the company homepage to keep the portfolio legible.
-2. CELLAXON DevPulse is presented as a separate VS Code product covering local-first Git analytics.
-3. CELLAXON Code Map is presented as a VS Code product in preview: it follows Java Spring APIs to their SQL. Its screenshots show a fictional sample project, never a customer's code.
-4. Haven Desktop is presented as an unreleased product: an "in preparation" status, real screenshots from the app, no download link or Store badge, and the "not made or endorsed by Microsoft" disclaimer next to it. Copy describes only what the app does today (it manages `wslc` containers; it is not a Docker or Podman front end).
+Products are grouped by who they are for, in this order:
 
-Products are shown as full-width rows that alternate copy and media sides, each with a status, three concrete points, and one action.
+1. **Tools for VS Code** — CELLAXON DevPulse (local-first Git analytics), Haven for VS Code (WSL containers), and CELLAXON Code Map (Java Spring APIs to SQL). Code Map's status is "Preview", shown once in the status chip. Its screenshots show a fictional sample project, never a customer's code.
+2. **A library for Rust developers** — Ranvier. Supporting developer tooling is intentionally omitted to keep the portfolio legible.
+3. **Coming soon** — Haven Desktop, as a short entry without a large screenshot, download link, or Store badge until its Microsoft Store listing is live. Copy describes only what the app does today (it manages `wslc` containers; it is not a Docker or Podman front end).
+
+Both Haven products carry the "not affiliated with Microsoft" disclaimer.
+
+A "What are you working on?" guide above the groups links each task to its product. Available products are full-width rows that alternate copy and media sides, each with a status, a license, two or three concrete points, and its links. The license tag says "Free" until a product's source is public (`src/licenses.ts`).
 
 ## Interaction and accessibility
 
 - All core actions have visible text labels and keyboard focus rings.
 - Focus rings use opaque brand magenta rather than transparent color so the indicator remains distinct on white surfaces.
 - External destinations use an external-link icon and `target="_blank"` with `rel="noreferrer"`.
-- Motion is subtle and disabled when `prefers-reduced-motion` is active: the hero copy rises in, signal pulses travel along the hero artwork, sections reveal once on scroll, and the Haven Desktop screens cross-fade (auto-rotation stops as soon as a tab is chosen).
+- Motion is subtle and disabled when `prefers-reduced-motion` is active: the hero copy rises in, signal pulses travel along the hero artwork, sections reveal once on scroll, and tabbed product screens cross-fade (auto-rotation stops as soon as a tab is chosen).
 - Pulse positions in the hero are percentages of `neural-signal.png`; update them if the artwork changes.
 - Decorative imagery is hidden from assistive technology; meaningful product screenshots have descriptive alternative text.
 
 - Product screenshots are buttons that open an enlarged view (`<dialog>`); outbound links live in the text link beside them. On narrow screens the enlarged view fits the screen height and pans sideways.
-- On narrow screens each product's three points are collapsed behind a "show key features" toggle to keep the page short.
+- On narrow screens each product's points are collapsed behind a "show key features" toggle to keep the page short.
 
 ## Localization
 
 - Korean copy is rewritten for Korean readers, not translated sentence by sentence from English. Keep the meaning aligned between languages, not the sentence structure.
 
 - English is served at `/`; Korean is served at `/ko/`.
+- The build writes each language's home page body into its HTML, so it can be read without JavaScript. Link previews use a 1200×630 PNG per language (`npm run og`).
 - Both language routes expose their own title, description, Open Graph metadata, canonical URL, and `hreflang` alternates.
 - Runtime language switching keeps the current hash while replacing the route and localized metadata.
 - Navigation labels, skip links, and accessible control names are localized alongside visible copy.

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpenText,
@@ -13,6 +14,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { copy, type Language } from "./content";
+import { allSourceOpen, licenses } from "./licenses";
 
 const CONTACT_EMAIL = "contact@cellaxon.com";
 const RANVIER_URL = "https://ranvier.studio/";
@@ -22,27 +24,22 @@ const CODEMAP_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxo
 const CODEMAP_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-code-map";
 const HAVEN_VSCODE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.haven-vscode";
 const HAVEN_VSCODE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/haven-vscode";
-const HAVEN_ROTATE_MS = 6000;
+const SCREEN_ROTATE_MS = 6000;
 
 const languageMetadata = {
   en: {
     path: "/",
     locale: "en_US",
     title: "CELLAXON — Complex systems, made visible.",
-    description: "CELLAXON builds developer tools that make decision logic, API code paths, engineering activity, and container environments easy to inspect and verify.",
+    description: "CELLAXON builds developer tools that make engineering activity, API code paths, local containers, and workflows easy to inspect and verify.",
   },
   ko: {
     path: "/ko/",
     locale: "ko_KR",
     title: "CELLAXON — 복잡한 시스템을 한눈에.",
-    description: "CELLAXON은 의사결정 로직, API 경로, Git 활동 이력, 로컬 컨테이너 환경을 직관적으로 확인하고 검증하는 개발자 도구를 만듭니다.",
+    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 업무 흐름을 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
   },
 } as const;
-
-const havenScreens = [
-  { id: "containers", src: "/assets/products/haven-containers.png" },
-  { id: "files", src: "/assets/products/haven-files.png" },
-] as const;
 
 // 확장 화면은 글자가 언어마다 달라서 언어별 스크린샷을 쓴다(확장 매뉴얼의 데모 데이터 화면).
 const codemapScreenIds = ["overview", "search", "table", "filled"] as const;
@@ -54,15 +51,9 @@ function setMetaContent(selector: string, value: string) {
   document.querySelector<HTMLMetaElement>(selector)?.setAttribute("content", value);
 }
 
-function initialLanguage(): Language {
-  const params = new URLSearchParams(window.location.search);
-  const queryLanguage = params.get("lang");
-  if (queryLanguage === "ko" || queryLanguage === "en") return queryLanguage;
-  return window.location.pathname.startsWith("/ko") ? "ko" : "en";
-}
-
 function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 빌드할 때는 window가 없다. 이 값은 그려지는 내용에 영향을 주지 않는다.
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 // 스크롤로 나타나는 요소를 한 관찰자가 맡는다. 숨김 CSS는 관찰자가 실제로 만들어졌을 때
@@ -94,6 +85,11 @@ function getRevealObserver() {
 /** data-reveal 요소에 ref로 붙인다. 나중에 마운트되는 요소도 같은 방식으로 관찰된다. */
 function revealRef(element: HTMLElement | null) {
   if (!element) return;
+  // 미리 그려진 HTML에서 이미 보이던 내용은 숨겼다가 다시 나타나게 하지 않는다.
+  if (element.getBoundingClientRect().top < window.innerHeight) {
+    element.setAttribute("data-revealed", "");
+    return;
+  }
   const observer = getRevealObserver();
   if (!observer) return;
   observer.observe(element);
@@ -203,8 +199,9 @@ type ProductRowProps = {
   logoSrc: string;
   logoClassName?: string;
   name: string;
-  statusKind: "available" | "preparing";
+  statusKind: "available" | "preview";
   statusLabel: string;
+  license: string;
   subtitle: string;
   statement: string;
   points: readonly string[];
@@ -228,11 +225,14 @@ function ProductRow(props: ProductRowProps) {
         <div className="product-head">
           <img className={logoClassName} src={props.logoSrc} alt="" />
           <div>
-            <span className={`status-chip status-${props.statusKind}`}>
-              <span className="status-dot" aria-hidden="true" />
-              {props.statusLabel}
-            </span>
-            <h3>{props.name}</h3>
+            <div className="product-tags">
+              <span className={`status-chip status-${props.statusKind}`}>
+                <span className="status-dot" aria-hidden="true" />
+                {props.statusLabel}
+              </span>
+              <span className="license-tag">{props.license}</span>
+            </div>
+            <h4>{props.name}</h4>
           </div>
         </div>
         <p className="product-subtitle">{props.subtitle}</p>
@@ -264,6 +264,15 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
     <a className="text-link" href={href} target="_blank" rel="noreferrer">
       {children}
       <ExternalArrow />
+    </a>
+  );
+}
+
+function HelpLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="text-link" href={href}>
+      <BookOpenText aria-hidden="true" weight="bold" />
+      {children}
     </a>
   );
 }
@@ -348,7 +357,7 @@ function ScreenTabs({ screens, width, height, tabsLabel, labels }: {
 
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % screenCount), HAVEN_ROTATE_MS);
+    const timer = window.setInterval(() => setActive((index) => (index + 1) % screenCount), SCREEN_ROTATE_MS);
     return () => window.clearInterval(timer);
   }, [rotating, screenCount]);
 
@@ -399,21 +408,43 @@ function ScreenTabs({ screens, width, height, tabsLabel, labels }: {
   );
 }
 
+function ProductGuide({ language }: { language: Language }) {
+  const text = copy[language].products.guide;
+  const items = [
+    { href: "#devpulse", task: text.devpulse, name: "DevPulse", icon: "/assets/products/devpulse-icon.png" },
+    { href: "#haven-vscode", task: text.havenVscode, name: "Haven", icon: "/assets/products/haven-icon.svg" },
+    { href: "#code-map", task: text.codemap, name: "Code Map", icon: "/assets/products/code-map-icon.png" },
+    { href: "#ranvier", task: text.ranvier, name: "Ranvier", icon: "/assets/products/ranvier-logo.svg" },
+  ];
+
+  return (
+    <div className="product-guide" data-reveal ref={revealRef}>
+      <h3>{text.title}</h3>
+      <ul>
+        {items.map((item) => (
+          <li key={item.href}>
+            <a href={item.href}>
+              <strong>{item.task}</strong>
+              <span>
+                <img src={item.icon} alt="" width="24" height="24" />
+                {item.name}
+                <ArrowDown aria-hidden="true" weight="bold" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Products({ language }: { language: Language }) {
   const text = copy[language].products;
   const { ranvier, devpulse, codemap, haven, havenVscode } = text;
   const zoomLabels = { zoom: text.zoom, close: text.zoomClose };
   const pointsLabels = { pointsShowLabel: text.pointsShow, pointsHideLabel: text.pointsHide };
-  const havenHelpUrl = language === "ko" ? "/ko/products/haven-desktop/" : "/products/haven-desktop/";
-  const devpulseHelpUrl = language === "ko" ? "/ko/products/devpulse/" : "/products/devpulse/";
-  const codemapHelpUrl = language === "ko" ? "/ko/products/code-map/" : "/products/code-map/";
-  const havenVscodeHelpUrl = language === "ko" ? "/ko/products/haven-vscode/" : "/products/haven-vscode/";
-  const havenTabbedScreens = havenScreens.map((screen) => ({
-    id: screen.id,
-    src: screen.src,
-    tab: haven.tabs[screen.id],
-    alt: haven.mediaAlt[screen.id],
-  }));
+  const helpUrl = (product: string) => `${language === "ko" ? "/ko" : ""}/products/${product}/`;
+  const licenseLabel = (product: keyof typeof licenses) => (licenses[product] === "free" ? text.freeLabel : licenses[product]);
   const codemapTabbedScreens = codemapScreenIds.map((id) => ({
     id,
     src: `/assets/products/code-map/${id}-${language}.png`,
@@ -433,29 +464,19 @@ function Products({ language }: { language: Language }) {
         <div className="section-heading" data-reveal ref={revealRef}>
           <p className="section-label">{text.label}</p>
           <h2>{text.title}</h2>
-          <p>{text.body}</p>
+          <p>{allSourceOpen ? text.bodyOpenSource : text.body}</p>
         </div>
+        <ProductGuide language={language} />
+
+        <h3 className="product-group">{text.groups.vscode}</h3>
         <div className="product-list">
           <ProductRow
-            logoSrc="/assets/products/ranvier-logo.svg"
-            logoClassName="ranvier-logo"
-            name="Ranvier"
-            statusKind="available"
-            statusLabel={text.availableStatus}
-            {...pointsLabels}
-            subtitle={ranvier.subtitle}
-            statement={ranvier.statement}
-            points={ranvier.points}
-            footer={<ExternalLink href={RANVIER_URL}>{ranvier.action}</ExternalLink>}
-            media={<ZoomMedia src="/assets/products/ranvier-home.png" alt={ranvier.mediaAlt} width={1265} height={712} labels={zoomLabels} />}
-          />
-          <ProductRow
             id="devpulse"
-            reverse
             logoSrc="/assets/products/devpulse-icon.png"
             name="CELLAXON DevPulse"
             statusKind="available"
             statusLabel={text.availableStatus}
+            license={licenseLabel("devpulse")}
             {...pointsLabels}
             subtitle={devpulse.subtitle}
             statement={devpulse.statement}
@@ -464,83 +485,19 @@ function Products({ language }: { language: Language }) {
               <div className="product-links">
                 <ExternalLink href={DEVPULSE_URL}>{devpulse.action}</ExternalLink>
                 <ExternalLink href={DEVPULSE_OPENVSX_URL}>{devpulse.openVsxAction}</ExternalLink>
-                <a className="text-link" href={devpulseHelpUrl}>
-                  <BookOpenText aria-hidden="true" weight="bold" />
-                  {devpulse.helpAction}
-                </a>
+                <HelpLink href={helpUrl("devpulse")}>{devpulse.helpAction}</HelpLink>
               </div>
             }
             media={<ZoomMedia src="/assets/products/devpulse-dashboard.png" alt={devpulse.mediaAlt} width={1680} height={1211} labels={zoomLabels} />}
           />
           <ProductRow
-            id="code-map"
-            logoSrc="/assets/products/code-map-icon.png"
-            name="CELLAXON Code Map"
-            statusKind="available"
-            statusLabel={text.availableStatus}
-            {...pointsLabels}
-            subtitle={codemap.subtitle}
-            statement={codemap.statement}
-            points={codemap.points}
-            footer={
-              <>
-                <p className="product-note">{codemap.note}</p>
-                <div className="product-links">
-                  <ExternalLink href={CODEMAP_URL}>{codemap.action}</ExternalLink>
-                  <ExternalLink href={CODEMAP_OPENVSX_URL}>{codemap.openVsxAction}</ExternalLink>
-                  <a className="text-link" href={codemapHelpUrl}>
-                    <BookOpenText aria-hidden="true" weight="bold" />
-                    {codemap.helpAction}
-                  </a>
-                </div>
-              </>
-            }
-            media={
-              <ScreenTabs
-                key={language}
-                screens={codemapTabbedScreens}
-                width={1600}
-                height={1000}
-                tabsLabel={codemap.tabsLabel}
-                labels={zoomLabels}
-              />
-            }
-          />
-          <ProductRow
-            id="haven"
-            reverse
-            logoSrc="/assets/products/haven-icon.svg"
-            name="Haven Desktop"
-            statusKind="preparing"
-            statusLabel={text.preparingStatus}
-            {...pointsLabels}
-            subtitle={haven.subtitle}
-            statement={haven.statement}
-            points={haven.points}
-            footer={
-              <>
-                <p className="product-note">{haven.note}</p>
-                <div className="product-links">
-                  <a className="text-link" href={havenHelpUrl}>
-                    <BookOpenText aria-hidden="true" weight="bold" />
-                    {haven.helpAction}
-                  </a>
-                  <a className="text-link" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(haven.mailSubject)}`}>
-                    <EnvelopeSimple aria-hidden="true" weight="bold" />
-                    {haven.action}
-                  </a>
-                </div>
-                <p className="product-disclaimer">{haven.disclaimer}</p>
-              </>
-            }
-            media={<ScreenTabs screens={havenTabbedScreens} width={1536} height={1040} tabsLabel={haven.tabsLabel} labels={zoomLabels} />}
-          />
-          <ProductRow
             id="haven-vscode"
+            reverse
             logoSrc="/assets/products/haven-icon.svg"
             name="Haven for VS Code"
             statusKind="available"
             statusLabel={text.availableStatus}
+            license={licenseLabel("havenVscode")}
             {...pointsLabels}
             subtitle={havenVscode.subtitle}
             statement={havenVscode.statement}
@@ -550,10 +507,7 @@ function Products({ language }: { language: Language }) {
                 <div className="product-links">
                   <ExternalLink href={HAVEN_VSCODE_URL}>{havenVscode.action}</ExternalLink>
                   <ExternalLink href={HAVEN_VSCODE_OPENVSX_URL}>{havenVscode.openVsxAction}</ExternalLink>
-                  <a className="text-link" href={havenVscodeHelpUrl}>
-                    <BookOpenText aria-hidden="true" weight="bold" />
-                    {havenVscode.helpAction}
-                  </a>
+                  <HelpLink href={helpUrl("haven-vscode")}>{havenVscode.helpAction}</HelpLink>
                 </div>
                 <p className="product-disclaimer">{havenVscode.disclaimer}</p>
               </>
@@ -570,7 +524,79 @@ function Products({ language }: { language: Language }) {
               />
             }
           />
+          <ProductRow
+            id="code-map"
+            logoSrc="/assets/products/code-map-icon.png"
+            name="CELLAXON Code Map"
+            statusKind="preview"
+            statusLabel={text.previewStatus}
+            license={licenseLabel("codemap")}
+            {...pointsLabels}
+            subtitle={codemap.subtitle}
+            statement={codemap.statement}
+            points={codemap.points}
+            footer={
+              <div className="product-links">
+                <ExternalLink href={CODEMAP_URL}>{codemap.action}</ExternalLink>
+                <ExternalLink href={CODEMAP_OPENVSX_URL}>{codemap.openVsxAction}</ExternalLink>
+                <HelpLink href={helpUrl("code-map")}>{codemap.helpAction}</HelpLink>
+              </div>
+            }
+            media={
+              <ScreenTabs
+                key={language}
+                screens={codemapTabbedScreens}
+                width={1600}
+                height={1000}
+                tabsLabel={codemap.tabsLabel}
+                labels={zoomLabels}
+              />
+            }
+          />
         </div>
+
+        <h3 className="product-group">{text.groups.rust}</h3>
+        <div className="product-list">
+          <ProductRow
+            id="ranvier"
+            logoSrc="/assets/products/ranvier-logo.svg"
+            logoClassName="ranvier-logo"
+            name="Ranvier"
+            statusKind="available"
+            statusLabel={text.availableStatus}
+            license={licenseLabel("ranvier")}
+            {...pointsLabels}
+            subtitle={ranvier.subtitle}
+            statement={ranvier.statement}
+            points={ranvier.points}
+            footer={
+              <div className="product-links">
+                <ExternalLink href={RANVIER_URL}>{ranvier.action}</ExternalLink>
+              </div>
+            }
+            media={<ZoomMedia src={`/assets/products/ranvier/home-${language}.webp`} alt={ranvier.mediaAlt} width={1400} height={840} labels={zoomLabels} />}
+          />
+        </div>
+
+        <h3 className="product-group">{text.groups.preparing}</h3>
+        <article className="upcoming-product" id="haven" data-reveal ref={revealRef}>
+          <img className="product-logo" src="/assets/products/haven-icon.svg" alt="" />
+          <div>
+            <div className="upcoming-head">
+              <h4>Haven Desktop</h4>
+              <span className="license-tag">{haven.license}</span>
+            </div>
+            <p>{haven.body}</p>
+            <p className="product-disclaimer">{haven.disclaimer}</p>
+          </div>
+          <div className="product-links">
+            <HelpLink href={helpUrl("haven-desktop")}>{haven.helpAction}</HelpLink>
+            <a className="text-link" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(haven.mailSubject)}`}>
+              <EnvelopeSimple aria-hidden="true" weight="bold" />
+              {haven.action}
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );
@@ -662,7 +688,7 @@ function Footer({ language }: { language: Language }) {
   );
 }
 
-export default function App() {
+export default function App({ initialLanguage }: { initialLanguage: Language }) {
   const [language, setLanguage] = useState<Language>(initialLanguage);
 
   useEffect(() => {
@@ -678,6 +704,8 @@ export default function App() {
     setMetaContent('meta[property="og:description"]', metadata.description);
     setMetaContent('meta[property="og:locale"]', metadata.locale);
     setMetaContent('meta[property="og:url"]', `https://cellaxon.com${metadata.path}`);
+    setMetaContent('meta[property="og:image"]', `https://cellaxon.com/assets/og/home-${language}.png`);
+    setMetaContent('meta[property="og:image:alt"]', metadata.title);
     document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", `https://cellaxon.com${metadata.path}`);
   }, [language]);
 
