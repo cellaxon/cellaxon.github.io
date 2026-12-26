@@ -2,8 +2,8 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
 // 0.3.1 package with a small fictional project, sample-shop. What is filled in there was added by
-// Claude Code, started with the button. The same project looks the same in 0.3.2.
-const REVIEWED = "cellaxon-code-map 0.3.2";
+// Claude Code, started with the button. The same project looks the same in 0.3.3.
+const REVIEWED = "cellaxon-code-map 0.3.3";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -110,7 +110,7 @@ const en: HavenHelpPageContent = {
           columns: ["Line", "Meaning"],
           rows: [
             ["Solid", "Found in the code"],
-            ["Dashed", "Uncertain, for example because an interface has several implementations"],
+            ["Dashed", "Uncertain, for example because an interface has several implementations and the code doesn't settle which one Spring uses"],
             ["Thick", "Added by an agent or a person"],
             ["Dotted", "Request or response type"],
             ["Labeled “event”", "Goes from the code that publishes an event to a method that listens for it"],
@@ -193,7 +193,7 @@ const en: HavenHelpPageContent = {
           title: "Fill in and check",
           items: [
             { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map. The first time in a folder, Claude Code asks whether you trust it. “No, exit” is selected, so choose “Yes” to go on." },
-            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines. It stops after about 30 gaps; select Continue filling in for the rest." },
+            { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines, and also settles other calls marked as being on the same bean. It stops after about 30 gaps; select Continue filling in for the rest." },
             { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code. Agents can miss something or judge it differently the next time, so this check matters." },
           ],
         },
@@ -414,7 +414,7 @@ const ko: HavenHelpPageContent = {
           columns: ["선", "뜻"],
           rows: [
             ["실선", "코드에서 확인한 연결"],
-            ["파선", "확실하지 않은 연결. 예를 들어 인터페이스의 구현체가 여러 개일 때"],
+            ["파선", "확실하지 않은 연결. 예를 들어 인터페이스의 구현체가 여러 개인데 Spring이 어느 것을 쓸지 코드만으로 알 수 없을 때"],
             ["굵은 선", "에이전트나 사람이 추가한 연결"],
             ["점선", "요청·응답 타입"],
             ["‘이벤트’가 적힌 선", "이벤트를 발행하는 코드에서 그 이벤트를 받는 메서드로 이어지는 연결"],
@@ -497,7 +497,7 @@ const ko: HavenHelpPageContent = {
           title: "채우고 확인하기",
           items: [
             { id: "start", title: "‘에이전트로 채우기’ 누르기", body: "Claude Code가 설치되어 있으면 터미널에서 바로 실행할 수 있습니다. GitHub Copilot 같은 에이전트가 있다면 VS Code 채팅을 고르세요. 지도에 연결해 둔 다른 에이전트에는 지시문을 복사해 붙여 넣습니다. 폴더에서 처음 실행하면 Claude Code가 이 폴더를 신뢰하는지 묻습니다. ‘No, exit’가 먼저 선택되어 있으니 ‘Yes’를 골라야 계속됩니다." },
-            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다. 불확실한 호출에 연결을 추가하면 파선 대신 그 연결이 표시됩니다. 30곳쯤 처리하면 멈추므로, 남은 곳은 ‘이어서 채우기’를 눌러 계속하세요." },
+            { id: "wait", title: "에이전트가 채우는 동안", body: "코드로 증명되는 것만 이유와 함께 추가하고, 소스 파일은 고치지 말라고 지시합니다. 추가한 내용은 .codemap/links.json에 저장됩니다. 불확실한 호출에 연결을 추가하면 파선 대신 그 연결이 표시되고, 목록에 같은 빈을 쓴다고 표시된 다른 호출도 함께 정해집니다. 30곳쯤 처리하면 멈추므로, 남은 곳은 ‘이어서 채우기’를 눌러 계속하세요." },
             { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다. 에이전트도 빠뜨리거나 실행할 때마다 다르게 판단할 수 있으니 꼭 확인하세요." },
           ],
         },
