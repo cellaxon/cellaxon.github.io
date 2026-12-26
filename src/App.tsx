@@ -247,7 +247,7 @@ function ProductRow(props: ProductRowProps) {
           </div>
         </div>
         <p className="product-subtitle">{props.subtitle}</p>
-        <p className="product-statement">{props.statement}</p>
+        <p className="product-statement">{keepTogether(props.statement)}</p>
         <button
           className="points-toggle"
           type="button"
