@@ -163,7 +163,7 @@ const en: HavenHelpPageContent = {
       label: "Check your changes",
       title: "See which APIs your changes affect",
       blocks: [
-        { id: "summary", type: "paragraph", text: "The Changes tab compares your files with an earlier version and lists the APIs whose path runs through what is different. Check it before you commit or open a pull request to see what to test." },
+        { id: "summary", type: "paragraph", text: "The Changes tab compares your files with an earlier version and lists the APIs whose paths run through the changed code. Check it before you commit or open a pull request to see what to test." },
         { id: "map-image", type: "image", ...shot("en", "changes", "The Changes tab lists four affected APIs, the changed code, and one file that is not followed. On the map, StockService.reserve and the selectOrder statement are outlined in yellow.", "Two changed steps on the path of POST /api/orders.") },
         {
           id: "parts",
@@ -192,7 +192,7 @@ const en: HavenHelpPageContent = {
           type: "steps",
           title: "Fill in and check",
           items: [
-            { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map. The first time in a folder, Claude Code asks whether you trust it. “No, exit” is selected, so choose “Yes” to go on." },
+            { id: "start", title: "Select Fill in with an agent", body: "Choose Claude Code to run it in a terminal (offered if it's installed), or the VS Code chat, which needs an agent such as GitHub Copilot. You can also copy the instructions for another agent that is connected to the map. The first time you run Claude Code in a folder, it asks whether you trust the folder. “No, exit” is selected by default, so choose “Yes” to continue." },
             { id: "wait", title: "Let the agent work", body: "It is asked to add only what the code proves, to note why, and to leave your source files alone. What it adds goes into .codemap/links.json. A connection added for an uncertain call replaces the dashed lines, and also resolves the other calls that the list marks as using the same bean. It stops after about 30 gaps; select Continue filling in for the rest." },
             { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code. Agents can miss something or judge it differently the next time, so this check matters." },
           ],
@@ -284,7 +284,7 @@ const en: HavenHelpPageContent = {
             { id: "local", title: "Runs locally", body: "Your code is analyzed on your computer. The extension makes no network requests and needs no account." },
             { id: "source", title: "Your source stays as it is", body: "The only file Code Map writes in your project is .codemap/links.json, and only when something is added, confirmed, or removed. The Changes tab runs Git on your computer to read earlier versions of your files and changes nothing in the repository." },
             { id: "usage", title: "A local usage log", body: "When you open a file from the map, look up a method, or confirm an entry, the extension records the time, the action, and a short code that stands for the project. The log contains no names or paths and is never sent. You can delete usage.jsonl in the extension's storage folder at any time." },
-            { id: "trust", title: "Untrusted folders", body: "In a workspace you haven't trusted, you can still view the map, but changes aren't compared, and agents and external editors aren't started." },
+            { id: "trust", title: "Untrusted folders", body: "In a workspace you haven't trusted, you can still view the map, but changes aren't compared, agents and external editors aren't started, and the MCP server isn't offered." },
           ],
         },
         { id: "contact", type: "paragraph", text: "For questions or to report a problem, email contact@cellaxon.com. Please don't include confidential source code." },
@@ -386,7 +386,7 @@ const ko: HavenHelpPageContent = {
             { id: "agent", title: "코딩 에이전트(선택)", body: "빈 곳을 채우거나 에이전트가 지도를 조회하게 할 때만 필요합니다." },
           ],
         },
-        { id: "platforms", type: "note", title: "확인한 환경", text: "이번 미리 보기 버전은 Windows에서 확인했습니다. macOS, Linux, WSL, Remote SSH, Dev Container에서는 아직 충분히 확인하지 못했습니다." },
+        { id: "platforms", type: "note", title: "검증한 환경", text: "이번 미리 보기 버전은 Windows에서 검증했습니다. macOS, Linux, WSL, Remote SSH, Dev Container에서는 아직 충분히 검증하지 않았습니다." },
         {
           id: "install",
           type: "steps",
@@ -407,7 +407,7 @@ const ko: HavenHelpPageContent = {
       title: "지도 읽기",
       blocks: [
         { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어지고, 가로로 다 들어가지 않으면 위에서 아래로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, 닿는 데이터, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다." },
-        { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어지고 아래쪽에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로") },
+        { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어지고 아래쪽에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로입니다.") },
         {
           id: "lines",
           type: "table",
@@ -455,7 +455,7 @@ const ko: HavenHelpPageContent = {
         },
         { id: "search-image", type: "image", ...shot("ko", "search", "selectOrder 검색 결과와, 상세에 나온 이 Mapper 메서드를 거치는 API 목록", "이 Mapper 메서드를 거치는 API는 세 개입니다.") },
         { id: "table-image", type: "image", ...shot("ko", "table", "상세에 나온 orders 테이블. 쓰는 API, 읽기만 하는 API, 사용하는 SQL이 나뉘어 있습니다.", "orders 테이블에 쓰는 것은 API 세 개와 스케줄러 하나이고, API 두 개는 읽기만 합니다.") },
-        { id: "menu-image", type: "image", ...shot("ko", "context-menu", "Java 메서드의 우클릭 메뉴 맨 위에 있는 ‘Code Map에서 보기’", "편집기 우클릭 메뉴의 ‘Code Map에서 보기’") },
+        { id: "menu-image", type: "image", ...shot("ko", "context-menu", "Java 메서드의 우클릭 메뉴 맨 위에 있는 ‘Code Map에서 보기’", "편집기 우클릭 메뉴의 ‘Code Map에서 보기’입니다.") },
         { id: "table-relation", type: "paragraph", text: "JPA 엔티티를 저장하거나 지우면 연쇄 저장·삭제(cascade)나 조인 테이블, 컬렉션 테이블을 통해 다른 테이블도 바뀔 수 있습니다. 이런 테이블에는 ‘연관 관계로’라고 표시합니다." },
         { id: "table-limits", type: "note", title: "테이블 찾기에서 빠질 수 있는 것", text: "실행할 때 정해지는 테이블 이름은 ‘불확실’로 표시합니다. MyBatis-Plus는 설정 파일에 지정한 테이블 접두사를 이름에 붙이지 않고, 래퍼 안에서 조인한 테이블은 찾지 못합니다. JPA는 save를 호출하지 않고 저장되는 변경을 찾지 못합니다." },
       ],
@@ -468,7 +468,7 @@ const ko: HavenHelpPageContent = {
       title: "고친 코드가 영향을 주는 API 보기",
       blocks: [
         { id: "summary", type: "paragraph", text: "‘변경’ 탭은 지금 파일을 이전 버전과 비교해, 달라진 코드를 거치는 API를 보여 줍니다. 커밋하거나 Pull Request를 올리기 전에 무엇을 테스트해야 하는지 확인하기 좋습니다." },
-        { id: "map-image", type: "image", ...shot("ko", "changes", "변경 탭에 영향받는 API 네 개와 바뀐 코드, 따라가지 못한 파일 하나가 보입니다. 지도에는 StockService.reserve와 selectOrder SQL에 노란 테두리가 있습니다.", "POST /api/orders의 경로에서 바뀐 두 단계") },
+        { id: "map-image", type: "image", ...shot("ko", "changes", "변경 탭에 영향받는 API 네 개와 바뀐 코드, 따라가지 못한 파일 하나가 보입니다. 지도에는 StockService.reserve와 selectOrder SQL에 노란 테두리가 있습니다.", "POST /api/orders의 경로에서 바뀐 두 단계입니다.") },
         {
           id: "parts",
           type: "facts",
@@ -562,7 +562,7 @@ const ko: HavenHelpPageContent = {
         },
         { id: "light", type: "image", ...shot("ko", "overview-light", "밝은 테마의 VS Code에서 경로 아래쪽에 상세를 둔 Code Map", "색은 VS Code 테마를 따릅니다. 상세를 아래로 옮기면 옆으로 넓은 경로를 보기 좋습니다.") },
         { id: "summary", type: "paragraph", text: "사이드바 위쪽의 톱니바퀴를 누르면 설정이 열립니다. 맨 위에서 프로젝트 폴더, 추가한 내용의 저장 위치, 그 파일을 추적하는 Git 저장소를 확인할 수 있습니다." },
-        { id: "screenshot", type: "image", ...shot("ko", "settings", "Code Map 사이드바의 설정. 프로젝트 폴더, links.json 위치, Git 저장소, 코드를 여는 곳이 보입니다.", "사이드바에서 연 설정") },
+        { id: "screenshot", type: "image", ...shot("ko", "settings", "Code Map 사이드바의 설정. 프로젝트 폴더, links.json 위치, Git 저장소, 코드를 여는 곳이 보입니다.", "사이드바에서 연 설정입니다.") },
         {
           id: "table",
           type: "table",
@@ -588,7 +588,7 @@ const ko: HavenHelpPageContent = {
             { id: "local", title: "내 PC에서만 분석", body: "코드는 내 PC에서 분석합니다. 확장은 네트워크를 쓰지 않으며 계정도 필요 없습니다." },
             { id: "source", title: "소스는 그대로", body: "프로젝트에 쓰는 파일은 .codemap/links.json 하나뿐이고, 항목을 추가·확인·삭제할 때만 바뀝니다. ‘변경’ 탭은 이전 버전을 읽으려고 PC의 Git을 실행하지만 저장소는 바꾸지 않습니다." },
             { id: "usage", title: "내 PC에 남는 사용 기록", body: "지도에서 파일을 열거나, 메서드를 찾거나, 항목을 확인하면 시각과 동작, 프로젝트를 나타내는 짧은 코드를 PC에 기록합니다. 이름이나 경로는 넣지 않고 전송하지도 않습니다. 확장 저장 폴더의 usage.jsonl은 언제든 지워도 됩니다." },
-            { id: "trust", title: "신뢰하지 않는 폴더", body: "지도는 볼 수 있지만 변경을 비교하지 않고, 에이전트와 외부 편집기도 실행하지 않습니다." },
+            { id: "trust", title: "신뢰하지 않는 폴더", body: "지도는 볼 수 있지만 변경을 비교하지 않고, 에이전트와 외부 편집기도 실행하지 않습니다. MCP 서버도 제공하지 않습니다." },
           ],
         },
         { id: "contact", type: "paragraph", text: "궁금한 점이나 문제는 contact@cellaxon.com으로 알려 주세요. 공개할 수 없는 소스 코드는 보내지 마세요." },
@@ -604,7 +604,7 @@ const ko: HavenHelpPageContent = {
         {
           id: "problems",
           type: "table",
-          columns: ["증상", "확인할 것"],
+          columns: ["증상", "해결 방법"],
           rows: [
             ["API가 하나도 나오지 않음", "연 폴더 안에 @Controller나 @RestController가 있는 Java 소스가 있는지 확인하세요. 폴더가 여러 개인 작업 영역이라면 사이드바 위쪽의 ‘프로젝트 바꾸기’를 누르세요."],
             ["경로가 중간에 끊김", "마지막 항목에 파선이나 ‘구현 클래스를 찾지 못함’ 같은 설명이 있는지 보세요. 호출한 코드가 라이브러리나, 폴더에 없는 다른 모듈에 있을 수 있습니다."],

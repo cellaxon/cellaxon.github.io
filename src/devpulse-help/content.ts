@@ -270,7 +270,7 @@ const en: HavenHelpPageContent = {
             ["CSV detailed data", "Every period row, hour-of-day, day-of-week, and weekday × hour distributions, and every language and directory, for further analysis in a spreadsheet."],
           ],
         },
-        { id: "matches-screen", type: "note", title: "Reports match the screen", text: "Reports contain the same values you see and list the file patterns excluded from line and file statistics. If you've changed the dates but haven't selected Apply period yet, Export stays disabled until you do." },
+        { id: "matches-screen", type: "note", title: "Reports match the screen", text: "Reports contain the same values you see and list the file patterns excluded from line and file statistics. If you've changed the dates, Export stays disabled until you select Apply period or Discard changes." },
         { id: "directory-names", type: "note", title: "Directory names in reports", text: "Markdown and CSV reports include names of directories in your repository, up to two levels deep. Check them before sharing a report outside your team. The PDF report doesn't include them." },
       ],
       ...evidence("en", "exporting-reports"),
@@ -300,7 +300,7 @@ const en: HavenHelpPageContent = {
       id: "theme-language",
       status: "published",
       label: "Theme and language",
-      title: "Themes and languages",
+      title: "Theme and language",
       blocks: [
         { id: "theme", type: "paragraph", text: "DevPulse follows your VS Code color theme, including dark, light, and high-contrast themes." },
         { id: "light-image", type: "image", ...shot("en", "overview-light", "Repository Statistics in a light VS Code color theme.", "DevPulse in a light theme.") },
@@ -321,7 +321,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Setting", "Default", "What it does"],
           rows: [
-            ["cellaxonDevPulse.analysis.excludePatterns", "Lockfiles, dist, build", "Glob patterns, relative to the repository root, for files to leave out of line and file statistics. Commits that only touch excluded files still count as commits. Supports **, *, and ?, for example **/dist/**."],
+            ["cellaxonDevPulse.analysis.excludePatterns", "package-lock.json, pnpm-lock.yaml, yarn.lock, dist, build", "Glob patterns, relative to the repository root, for files to leave out of line and file statistics. Commits that only touch excluded files still count as commits. Supports **, *, and ?, for example **/dist/**."],
             ["cellaxonDevPulse.cache.enabled", "true", "Store analysis results in the local cache and reuse them. Reload the window after changing this."],
             ["cellaxonDevPulse.cache.autoPrune", "true", "Remove old and least recently used cache entries when the extension starts."],
             ["cellaxonDevPulse.cache.maxAgeDays", "30", "Remove cache entries that haven't been used for this many days."],
@@ -501,7 +501,7 @@ const ko: HavenHelpPageContent = {
           items: [
             { id: "rolling", title: "이동 기간", body: "오늘을 기준으로 한 최근 기간입니다. 단위에 따라 고를 수 있는 기간이 다릅니다. 시간 단위는 최근 7일·14일, 일 단위는 30일·90일·365일, 주 단위는 90일·365일, 월 단위는 365일, 연간 단위는 365일과 ‘전체’입니다." },
             { id: "calendar", title: "달력 기간", body: "이번 주, 지난주, 이번 달, 지난달, 올해, 지난해 중에서 고릅니다. 한 주는 월요일에 시작합니다." },
-            { id: "custom", title: "기간 직접 지정", body: "시작일과 종료일을 고른 뒤 ‘기간 적용’을 누릅니다. 종료일은 오늘 이후로 정할 수 없습니다." },
+            { id: "custom", title: "맞춤 기간", body: "시작일과 종료일을 고른 뒤 ‘기간 적용’을 누릅니다. 종료일은 오늘 이후로 정할 수 없습니다." },
             { id: "unit", title: "단위", body: "시간, 일, 주, 월, 연간 중에서 고릅니다. 단위마다 볼 수 있는 최대 기간이 다릅니다(시간 14일, 일 366일, 주 5년, 월 20년, 연간은 제한 없음). 지금 단위의 최대 기간은 기간 버튼 위에 표시됩니다." },
             { id: "scope", title: "범위", body: "‘현재 브랜치’는 HEAD에서 거슬러 올라갈 수 있는 커밋만, ‘모든 ref’는 모든 브랜치와 태그의 커밋을 셉니다." },
             { id: "merge", title: "병합 커밋", body: "병합 커밋을 뺄지(merge 제외) 넣을지(merge 포함) 고릅니다." },
@@ -635,7 +635,7 @@ const ko: HavenHelpPageContent = {
             ["CSV 상세 데이터", "기간별 행 전체, 시간대별·요일별·요일×시간대 분포, 모든 언어·디렉터리. 스프레드시트에서 추가로 분석할 때 씁니다."],
           ],
         },
-        { id: "matches-screen", type: "note", title: "리포트는 화면과 같습니다", text: "리포트에는 화면과 같은 수치가 들어가고, 줄·파일 통계에서 제외한 파일 패턴도 함께 적힙니다. 날짜를 바꾸고 아직 ‘기간 적용’을 누르지 않았다면, 화면과 리포트가 어긋나지 않도록 내보내기를 할 수 없습니다." },
+        { id: "matches-screen", type: "note", title: "리포트는 화면과 같습니다", text: "리포트에는 화면과 같은 수치가 들어가고, 줄·파일 통계에서 제외한 파일 패턴도 함께 적힙니다. 날짜를 바꿨다면 ‘기간 적용’이나 ‘변경 취소’를 누른 뒤에 내보낼 수 있습니다. 화면과 리포트가 어긋나지 않게 하려는 것입니다." },
         { id: "directory-names", type: "note", title: "리포트에 들어가는 디렉터리 이름", text: "Markdown과 CSV 리포트에는 저장소의 디렉터리 이름이 두 단계까지 들어갑니다. 팀 밖으로 공유하기 전에 확인하세요. PDF 리포트에는 들어가지 않습니다." },
       ],
       ...evidence("ko", "리포트-내보내기"),
@@ -686,7 +686,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["설정", "기본값", "설명"],
           rows: [
-            ["cellaxonDevPulse.analysis.excludePatterns", "lockfile, dist, build", "줄·파일 통계에서 뺄 파일의 경로 패턴(저장소 루트 기준). 제외한 파일만 바꾼 커밋도 커밋 수에는 들어갑니다. **, *, ?를 쓸 수 있습니다. 예: **/dist/**"],
+            ["cellaxonDevPulse.analysis.excludePatterns", "package-lock.json, pnpm-lock.yaml, yarn.lock, dist, build", "줄·파일 통계에서 뺄 파일의 경로 패턴(저장소 루트 기준). 제외한 파일만 바꾼 커밋도 커밋 수에는 들어갑니다. **, *, ?를 쓸 수 있습니다. 예: **/dist/**"],
             ["cellaxonDevPulse.cache.enabled", "true", "분석 결과를 로컬 캐시에 저장해 다시 쓸지 여부. 바꾼 뒤에는 창을 다시 로드해야 합니다."],
             ["cellaxonDevPulse.cache.autoPrune", "true", "확장이 시작될 때 오래되었거나 한동안 쓰지 않은 캐시를 자동으로 정리합니다."],
             ["cellaxonDevPulse.cache.maxAgeDays", "30", "이 기간(일) 동안 쓰지 않은 캐시를 정리합니다."],

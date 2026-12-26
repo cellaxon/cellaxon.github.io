@@ -796,8 +796,11 @@ html[lang="ko"] .help-section-label {
 }
 
 .help-table tbody th {
+  min-width: 7.5em;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  /* Ordinary words stay whole. Setting keys carry <wbr> after their dots. */
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .help-table tbody tr:last-child th,

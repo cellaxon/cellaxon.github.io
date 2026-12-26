@@ -15,6 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import { copy, type Language } from "./content";
 import { allSourceOpen, licenses } from "./licenses";
+import { keepTogether } from "./text";
 
 const CONTACT_EMAIL = "contact@cellaxon.com";
 const GITHUB_URL = "https://github.com/cellaxon";
@@ -36,7 +37,7 @@ const languageMetadata = {
     path: "/",
     locale: "en_US",
     title: "CELLAXON — Complex systems, made visible.",
-    description: "CELLAXON builds developer tools that make engineering activity, API code paths, local containers, and workflows easy to inspect and verify.",
+    description: "CELLAXON builds developer tools that make Git activity, API code paths, local containers, and workflows easy to inspect and verify.",
   },
   ko: {
     path: "/ko/",
@@ -49,7 +50,7 @@ const languageMetadata = {
 // 확장 화면은 글자가 언어마다 달라서 언어별 스크린샷을 쓴다(확장 매뉴얼의 데모 데이터 화면).
 const codemapScreenIds = ["overview", "search", "table", "filled"] as const;
 const devpulseScreens = {
-  en: { src: "/assets/products/devpulse-dashboard.png", width: 1680, height: 1211 },
+  en: { src: "/assets/products/devpulse/overview-en.png", width: 1600, height: 1000 },
   ko: { src: "/assets/products/devpulse/overview-ko.png", width: 1600, height: 1000 },
 } as const;
 const havenVscodeScreenIds = ["containers", "logs", "files"] as const;
@@ -242,7 +243,7 @@ function ProductRow(props: ProductRowProps) {
               </span>
               <span className="license-tag">{props.license}</span>
             </div>
-            <h4>{props.name}</h4>
+            <h4>{keepTogether(props.name)}</h4>
           </div>
         </div>
         <p className="product-subtitle">{props.subtitle}</p>
@@ -422,7 +423,7 @@ function ProductGuide({ language }: { language: Language }) {
   const text = copy[language].products.guide;
   const items = [
     { href: "#devpulse", task: text.devpulse, name: "DevPulse", icon: "/assets/products/devpulse-icon.png" },
-    { href: "#haven-vscode", task: text.havenVscode, name: "Haven", icon: "/assets/products/haven-icon.svg" },
+    { href: "#haven-vscode", task: text.havenVscode, name: "Haven for VS Code", icon: "/assets/products/haven-icon.svg" },
     { href: "#code-map", task: text.codemap, name: "Code Map", icon: "/assets/products/code-map-icon.png" },
     { href: "#ranvier", task: text.ranvier, name: "Ranvier", icon: "/assets/products/ranvier-logo.svg" },
   ];
@@ -478,7 +479,7 @@ function Products({ language }: { language: Language }) {
         </div>
         <ProductGuide language={language} />
 
-        <h3 className="product-group">{text.groups.vscode}</h3>
+        <h3 className="product-group">{keepTogether(text.groups.vscode)}</h3>
         <div className="product-list">
           <ProductRow
             id="devpulse"

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, EnvelopeSimple, MagnifyingGlassPlus, ShieldCheck, X } from "@phosphor-icons/react";
 import type { HavenHelpBlock, HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "./content";
+import { keepTogether } from "../text";
 
 type Localized = Record<HavenHelpLanguage, string>;
 
@@ -103,6 +104,12 @@ function ZoomableImage({ image, labels, className }: { image: HavenHelpImage; la
   );
 }
 
+// Lets a long setting key wrap after its dots only. <wbr> adds no character, so a copied key stays exact.
+function rowHeader(text: string) {
+  if (!/^\w+(\.\w+)+$/.test(text)) return text;
+  return text.split(/(?<=\.)/).map((part, index) => <Fragment key={index}>{index > 0 ? <wbr /> : null}{part}</Fragment>);
+}
+
 function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabels }) {
   switch (block.type) {
     case "paragraph":
@@ -112,7 +119,7 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
         <ul className="help-card-grid">
           {block.items.map((item) => (
             <li key={item.id}>
-              <h3>{item.title}</h3>
+              <h3>{keepTogether(item.title)}</h3>
               <p>{item.body}</p>
             </li>
           ))}
@@ -121,11 +128,11 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
     case "steps":
       return (
         <div className="help-steps-block">
-          <h3>{block.title}</h3>
+          <h3>{keepTogether(block.title)}</h3>
           <ol className="help-steps">
             {block.items.map((item) => (
               <li key={item.id}>
-                <h4>{item.title}</h4>
+                <h4>{keepTogether(item.title)}</h4>
                 <p>{item.body}</p>
                 {item.image ? <ZoomableImage image={item.image} labels={labels} className="help-step-image" /> : null}
               </li>
@@ -137,7 +144,7 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
     case "warning":
       return (
         <aside className={`help-callout help-callout-${block.type}`}>
-          <h3>{block.title}</h3>
+          <h3>{keepTogether(block.title)}</h3>
           <p>{block.text}</p>
         </aside>
       );
@@ -160,7 +167,7 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
             <tbody>
               {block.rows.map((row) => (
                 <tr key={row[0]}>
-                  {row.map((cell, index) => (index === 0 ? <th scope="row" key={index}>{cell}</th> : <td key={index}>{cell}</td>))}
+                  {row.map((cell, index) => (index === 0 ? <th scope="row" key={index}>{rowHeader(cell)}</th> : <td key={index}>{cell}</td>))}
                 </tr>
               ))}
             </tbody>
@@ -215,7 +222,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
                 <img src={product.icon} alt="" width="80" height="80" />
                 <span>{content.hero.status}</span>
               </div>
-              <h1>{content.hero.title}</h1>
+              <h1>{keepTogether(content.hero.title)}</h1>
               <p className="help-hero-lead">{content.hero.lead}</p>
               <p className="help-release-note">{content.hero.note}</p>
               {product.links ? (
@@ -251,7 +258,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
             {sections.map((section) => (
               <section className="help-section" id={section.id} key={section.id}>
                 <p className="help-section-label">{section.label}</p>
-                <h2>{section.title}</h2>
+                <h2>{keepTogether(section.title)}</h2>
                 {section.blocks.map((block) => <HelpBlock block={block} labels={content.meta} key={block.id} />)}
                 {section.id === product.contactSectionId ? (
                   <a className="button button-outline help-contact" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}`}>
@@ -266,7 +273,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
               <aside className="help-boundary-note">
                 <ShieldCheck aria-hidden="true" weight="duotone" />
                 <div>
-                  <h2>{content.boundary.title}</h2>
+                  <h2>{keepTogether(content.boundary.title)}</h2>
                   <p>{content.boundary.body}</p>
                 </div>
               </aside>
