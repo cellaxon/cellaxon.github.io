@@ -19,6 +19,7 @@ import { keepTogether } from "./text";
 
 const CONTACT_EMAIL = "contact@cellaxon.com";
 const GITHUB_URL = "https://github.com/cellaxon";
+const SEOGO_URL = "https://github.com/cellaxon/seogo";
 const RANVIER_URL = "https://ranvier.studio/";
 const DEVPULSE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse";
 const DEVPULSE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-devpulse";
@@ -37,13 +38,13 @@ const languageMetadata = {
     path: "/",
     locale: "en_US",
     title: "CELLAXON — Complex systems, made visible.",
-    description: "CELLAXON builds developer tools that make Git activity, API code paths, local containers, and workflows easy to inspect and verify.",
+    description: "CELLAXON builds developer tools that make Git activity, API code paths, local containers, and workflows easy to inspect and verify, plus seogo, a place to hear from several AI personas.",
   },
   ko: {
     path: "/ko/",
     locale: "ko_KR",
     title: "CELLAXON — 복잡한 시스템을 한눈에.",
-    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 워크플로를 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
+    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 워크플로를 직접 확인하고 검증할 수 있는 개발자 도구와, 여러 AI 인물에게 의견을 듣는 seogo를 만듭니다.",
   },
 } as const;
 
@@ -419,12 +420,62 @@ function ScreenTabs({ screens, width, height, tabsLabel, labels }: {
   );
 }
 
+type PersonaLine = { persona: "sora" | "ben" | "seorangi"; name: string; role: string; line: string };
+
+function PersonaAnswer({ answer }: { answer: PersonaLine }) {
+  return (
+    <div className="persona-answer">
+      <span className={`persona-avatar persona-${answer.persona}`} aria-hidden="true">
+        {answer.persona === "seorangi"
+          ? <img src="/assets/products/seogo-icon.webp" alt="" width="38" height="38" loading="lazy" />
+          : answer.persona === "sora" ? "🐰" : "🐻"}
+      </span>
+      <div>
+        <p className="persona-name"><strong>{answer.name}</strong> <small>{answer.role}</small></p>
+        <p className="chat-bubble">{answer.line}</p>
+      </div>
+    </div>
+  );
+}
+
+/** seogo의 쓰임을 그린 대화 그림. 실제 화면이 아니므로 캡션을 빼지 않는다. */
+function PersonaChat({ language }: { language: Language }) {
+  const text = copy[language].products.seogo.chat;
+  const [mockupTitle, ...mockupButtons] = text.mockup;
+
+  return (
+    <figure className="persona-chat">
+      <p className="chat-room">{text.room}</p>
+      <p className="chat-bubble chat-mine">{text.question}</p>
+      <div className="chat-mockup">
+        <p>{mockupTitle}</p>
+        <ul>
+          {mockupButtons.map((button) => <li key={button}>{button}</li>)}
+        </ul>
+      </div>
+      {text.answers.map((answer) => <PersonaAnswer key={answer.persona} answer={answer} />)}
+      <p className="chat-bubble chat-mine chat-follow-up">{text.followUp}</p>
+      <PersonaAnswer answer={text.followUpAnswer} />
+      <dl className="chat-traits">
+        {text.traits.map((trait) => (
+          <div key={trait.label}>
+            <dt>{trait.label}</dt>
+            {trait.items.map((item) => <dd key={item}>{item}</dd>)}
+          </div>
+        ))}
+      </dl>
+      <figcaption>{text.caption}</figcaption>
+    </figure>
+  );
+}
+
 function ProductGuide({ language }: { language: Language }) {
   const text = copy[language].products.guide;
   const items = [
     { href: "#devpulse", task: text.devpulse, name: "DevPulse", icon: "/assets/products/devpulse-icon.png" },
     { href: "#haven-vscode", task: text.havenVscode, name: "Haven for VS Code", icon: "/assets/products/haven-icon.svg" },
     { href: "#code-map", task: text.codemap, name: "Code Map", icon: "/assets/products/code-map-icon.png" },
+    { href: "#seogo", task: text.seogo, name: "seogo", icon: "/assets/products/seogo-icon.webp" },
     { href: "#ranvier", task: text.ranvier, name: "Ranvier", icon: "/assets/products/ranvier-logo.svg" },
   ];
 
@@ -451,7 +502,7 @@ function ProductGuide({ language }: { language: Language }) {
 
 function Products({ language }: { language: Language }) {
   const text = copy[language].products;
-  const { ranvier, devpulse, codemap, haven, havenVscode } = text;
+  const { ranvier, seogo, devpulse, codemap, haven, havenVscode } = text;
   const zoomLabels = { zoom: text.zoom, close: text.zoomClose };
   const pointsLabels = { pointsShowLabel: text.pointsShow, pointsHideLabel: text.pointsHide };
   const helpUrl = (product: string) => `${language === "ko" ? "/ko" : ""}/products/${product}/`;
@@ -566,6 +617,33 @@ function Products({ language }: { language: Language }) {
                 labels={zoomLabels}
               />
             }
+          />
+        </div>
+
+        <h3 className="product-group">{text.groups.agents}</h3>
+        <div className="product-list">
+          <ProductRow
+            id="seogo"
+            logoSrc="/assets/products/seogo-icon.webp"
+            logoClassName="seogo-logo"
+            name={seogo.name}
+            statusKind="preview"
+            statusLabel={text.previewStatus}
+            license={licenseLabel("seogo")}
+            {...pointsLabels}
+            subtitle={seogo.subtitle}
+            statement={seogo.statement}
+            points={seogo.points}
+            footer={
+              <>
+                <p className="product-origin">{seogo.origin}</p>
+                <div className="product-links">
+                  <ExternalLink href={SEOGO_URL}>{seogo.action}</ExternalLink>
+                </div>
+                <p className="product-disclaimer">{seogo.disclaimer}</p>
+              </>
+            }
+            media={<PersonaChat language={language} />}
           />
         </div>
 

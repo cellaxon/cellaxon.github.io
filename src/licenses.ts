@@ -4,11 +4,12 @@
  * "free"가 하나도 없으면 제품 목록 위의 문장이 소스 공개를 알리는 문장으로 나온다.
  * 링크 공유 이미지는 그림 파일이므로 값을 바꾼 뒤 `npm run og`로 다시 만든다.
  */
-export const licenses: Record<"devpulse" | "havenVscode" | "havenDesktop" | "codemap" | "ranvier", string> = {
+export const licenses: Record<"devpulse" | "havenVscode" | "havenDesktop" | "codemap" | "seogo" | "ranvier", string> = {
   devpulse: "MIT",
   havenVscode: "MIT",
   havenDesktop: "MIT",
   codemap: "MIT",
+  seogo: "MIT / Apache-2.0",
   ranvier: "MIT / Apache-2.0",
 };
 

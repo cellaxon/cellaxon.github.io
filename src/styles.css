@@ -465,7 +465,7 @@ img {
 
 .product-guide ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -629,6 +629,11 @@ img {
   background: var(--color-white);
 }
 
+.seogo-logo {
+  border: 1px solid var(--color-border);
+  background: #fff4e4;
+}
+
 .points-toggle {
   display: none;
 }
@@ -736,6 +741,19 @@ img {
   margin: 18px 0 0;
   color: var(--color-muted);
   font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+#seogo .product-statement {
+  text-wrap: balance;
+}
+
+.product-origin {
+  margin: 20px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid rgba(195, 0, 118, 0.28);
+  color: var(--color-muted);
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
@@ -955,6 +973,185 @@ img {
 
 .haven-screens img.is-active {
   opacity: 1;
+}
+
+/* seogo의 대화 그림. 실제 화면이 아니라 HTML로 그린 예다. */
+.persona-chat {
+  min-width: 0;
+  margin: 0;
+  padding: 24px clamp(16px, 2.4vw, 30px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, #f6effa, #fdf1f7 60%, #fff6ea);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.persona-chat p,
+.persona-chat ul,
+.persona-chat dd {
+  margin: 0;
+}
+
+.chat-room {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-violet);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chat-room::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  content: "";
+}
+
+.chat-bubble {
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px 14px 14px;
+  background: var(--color-white);
+}
+
+.persona-chat .chat-mine {
+  max-width: 86%;
+  margin: 10px 0 0 auto;
+  border-color: transparent;
+  border-radius: 14px 14px 4px;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.persona-chat .chat-follow-up {
+  margin-top: 16px;
+}
+
+.chat-mockup {
+  width: 190px;
+  max-width: 100%;
+  margin: 8px 0 0 auto;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.chat-mockup p {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chat-mockup ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-mockup li {
+  padding: 4px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+}
+
+.persona-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.persona-answer > div {
+  min-width: 0;
+}
+
+.persona-avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(53, 27, 52, 0.12);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.persona-avatar img {
+  width: 38px;
+  height: 38px;
+  margin-top: 3px;
+}
+
+.persona-sora {
+  background: #ffdbe9;
+}
+
+.persona-ben {
+  background: #dcebdc;
+}
+
+.persona-seorangi {
+  background: #ffe9c9;
+}
+
+.persona-chat .persona-name {
+  margin: 0 0 3px 2px;
+  font-size: 0.86rem;
+}
+
+.persona-name small {
+  margin-left: 4px;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.chat-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border-strong);
+  font-size: 0.8rem;
+}
+
+.chat-traits div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-traits dt {
+  margin-right: 2px;
+  color: var(--color-violet);
+  font-weight: 700;
+}
+
+.chat-traits dd {
+  padding: 1px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-white);
+}
+
+.persona-chat figcaption {
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  text-align: center;
 }
 
 .approach-section {
@@ -1274,8 +1471,17 @@ img {
     padding-block: 60px;
   }
 
+  /* 다섯 카드를 세 장과 두 장으로 나누어 줄마다 폭을 채운다. */
   .product-guide ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .product-guide li {
+    grid-column: span 2;
+  }
+
+  .product-guide li:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .approach-grid li {
@@ -1409,6 +1615,19 @@ img {
     margin-bottom: 52px;
   }
 
+  .product-guide ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-guide li,
+  .product-guide li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .product-guide li:last-child {
+    grid-column: 1 / -1;
+  }
+
   .upcoming-product {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -1481,7 +1700,7 @@ img {
   }
 
   .product-guide ul {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -1666,6 +1885,17 @@ html[lang="ko"] .cta-inner h2 {
 @media print {
   .points-toggle,
   .zoom-hint {
+    display: none;
+  }
+
+  .product-points.is-collapsed {
+    display: grid;
+  }
+}
+
+/* 스크립트가 없으면 접은 목록을 펼 수 없으므로 처음부터 보여 준다. */
+@media (scripting: none) {
+  .points-toggle {
     display: none;
   }
 
