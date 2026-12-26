@@ -611,7 +611,7 @@ function Products({ language }: { language: Language }) {
             </a>
           </div>
           <figure className="upcoming-media">
-            <ZoomMedia src={`/assets/products/haven-help/containers-find-${language}.png`} alt={haven.mediaAlt} width={1096} height={294} labels={zoomLabels} />
+            <ZoomMedia src={`/assets/products/haven-desktop/containers-${language}.webp`} alt={haven.mediaAlt} width={2348} height={526} labels={zoomLabels} />
             <figcaption>{haven.mediaCaption}</figcaption>
           </figure>
         </article>

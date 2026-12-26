@@ -100,7 +100,7 @@ export const copy = {
       haven: {
         body: "A Windows app for managing WSL containers, images, and logs in one place. Coming to the Microsoft Store.",
         disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft.",
-        mediaAlt: "Haven Desktop container list with the search box and the Group by project switch outlined",
+        mediaAlt: "Haven Desktop container list grouped by project, with each container's image, state, and action buttons",
         mediaCaption: "Prerelease screen with sample containers. Not available to download yet.",
         helpAction: "Help & documentation",
         action: "Inquire about the release",
@@ -269,7 +269,7 @@ export const copy = {
       haven: {
         body: "Windows에서 WSL 컨테이너, 이미지, 로그를 한 화면에서 관리하는 앱입니다. Microsoft Store 출시를 준비하고 있습니다.",
         disclaimer: "Haven Desktop은 CELLAXON이 독자 개발한 앱으로, Microsoft와 무관하며 Microsoft가 보증하거나 지원하는 제품이 아닙니다.",
-        mediaAlt: "검색창과 ‘프로젝트별로 묶기’ 스위치에 테두리를 표시한 Haven Desktop의 컨테이너 목록",
+        mediaAlt: "프로젝트별로 묶은 컨테이너의 이미지, 상태, 동작 버튼이 나온 Haven Desktop의 컨테이너 목록",
         mediaCaption: "출시 전 화면이며 예제 컨테이너로 만들었습니다. 아직 다운로드할 수 없습니다.",
         helpAction: "문서 및 도움말",
         action: "출시 일정 문의하기",
