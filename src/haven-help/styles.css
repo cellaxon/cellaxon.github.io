@@ -222,6 +222,11 @@
   text-transform: uppercase;
 }
 
+/* 한국어 화면에서 Compose 같은 고유 이름만 대문자로 바뀌지 않게 한다. */
+html[lang="ko"] .help-section-label {
+  text-transform: none;
+}
+
 .help-section h2,
 .help-boundary-note h2 {
   margin: 0;

@@ -17,10 +17,12 @@ import { copy, type Language } from "./content";
 import { allSourceOpen, licenses } from "./licenses";
 
 const CONTACT_EMAIL = "contact@cellaxon.com";
+const GITHUB_URL = "https://github.com/cellaxon";
 const RANVIER_URL = "https://ranvier.studio/";
 const DEVPULSE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse";
 const DEVPULSE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-devpulse";
 const DEVPULSE_SOURCE_URL = "https://github.com/cellaxon/cellaxon-devpulse";
+const CODEMAP_SOURCE_URL = "https://github.com/cellaxon/code-map";
 const CODEMAP_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-code-map";
 const CODEMAP_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-code-map";
 const HAVEN_VSCODE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.haven-vscode";
@@ -40,12 +42,16 @@ const languageMetadata = {
     path: "/ko/",
     locale: "ko_KR",
     title: "CELLAXON — 복잡한 시스템을 한눈에.",
-    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 업무 흐름을 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
+    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 워크플로를 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
   },
 } as const;
 
 // 확장 화면은 글자가 언어마다 달라서 언어별 스크린샷을 쓴다(확장 매뉴얼의 데모 데이터 화면).
 const codemapScreenIds = ["overview", "search", "table", "filled"] as const;
+const devpulseScreens = {
+  en: { src: "/assets/products/devpulse-dashboard.png", width: 1680, height: 1211 },
+  ko: { src: "/assets/products/devpulse/overview-ko.png", width: 1600, height: 1000 },
+} as const;
 const havenVscodeScreenIds = ["containers", "logs", "files"] as const;
 
 const approachIcons = [Eye, HardDrives, SealCheck] as const;
@@ -147,13 +153,14 @@ function Header({ language, onLanguageChange }: { language: Language; onLanguage
           <a href="#products" onClick={closeMenu}>{text.products}</a>
           <a href="#approach" onClick={closeMenu}>{text.approach}</a>
           <a href="#company" onClick={closeMenu}>{text.company}</a>
+          <a className="nav-contact" href={`mailto:${CONTACT_EMAIL}`} onClick={closeMenu}>{text.contact}</a>
         </nav>
 
-        <div className={menuOpen ? "header-actions is-open" : "header-actions"}>
-          <div className="language-control" aria-label={text.languageLabel}>
-            <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => { onLanguageChange("en"); closeMenu(); }}>EN</button>
+        <div className="header-actions">
+          <div className="language-control" role="group" aria-label={text.languageLabel}>
+            <button type="button" lang="en" aria-label="English" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => { onLanguageChange("en"); closeMenu(); }}>EN</button>
             <span aria-hidden="true">/</span>
-            <button type="button" className={language === "ko" ? "is-active" : ""} aria-pressed={language === "ko"} onClick={() => { onLanguageChange("ko"); closeMenu(); }}>KR</button>
+            <button type="button" lang="ko" className={language === "ko" ? "is-active" : ""} aria-pressed={language === "ko"} onClick={() => { onLanguageChange("ko"); closeMenu(); }}>한국어</button>
           </div>
           <a className="button button-outline button-compact" href={`mailto:${CONTACT_EMAIL}`} onClick={closeMenu}>{text.contact}</a>
         </div>
@@ -492,7 +499,7 @@ function Products({ language }: { language: Language }) {
                 <HelpLink href={helpUrl("devpulse")}>{devpulse.helpAction}</HelpLink>
               </div>
             }
-            media={<ZoomMedia src="/assets/products/devpulse-dashboard.png" alt={devpulse.mediaAlt} width={1680} height={1211} labels={zoomLabels} />}
+            media={<ZoomMedia {...devpulseScreens[language]} alt={devpulse.mediaAlt} labels={zoomLabels} />}
           />
           <ProductRow
             id="haven-vscode"
@@ -544,6 +551,7 @@ function Products({ language }: { language: Language }) {
               <div className="product-links">
                 <ExternalLink href={CODEMAP_URL}>{codemap.action}</ExternalLink>
                 <ExternalLink href={CODEMAP_OPENVSX_URL}>{codemap.openVsxAction}</ExternalLink>
+                <ExternalLink href={CODEMAP_SOURCE_URL}>{text.sourceAction}</ExternalLink>
                 <HelpLink href={helpUrl("code-map")}>{codemap.helpAction}</HelpLink>
               </div>
             }
@@ -579,7 +587,7 @@ function Products({ language }: { language: Language }) {
                 <ExternalLink href={RANVIER_URL}>{ranvier.action}</ExternalLink>
               </div>
             }
-            media={<ZoomMedia src={`/assets/products/ranvier/home-${language}.webp`} alt={ranvier.mediaAlt} width={1400} height={840} labels={zoomLabels} />}
+            media={<ZoomMedia src="/assets/products/ranvier/code-schematic.webp" alt={ranvier.mediaAlt} width={1720} height={906} labels={zoomLabels} />}
           />
         </div>
 
@@ -602,6 +610,10 @@ function Products({ language }: { language: Language }) {
               {haven.action}
             </a>
           </div>
+          <figure className="upcoming-media">
+            <ZoomMedia src={`/assets/products/haven-desktop/containers-${language}.webp`} alt={haven.mediaAlt} width={2348} height={526} labels={zoomLabels} />
+            <figcaption>{haven.mediaCaption}</figcaption>
+          </figure>
         </article>
       </div>
     </section>
@@ -652,7 +664,7 @@ function Company({ language }: { language: Language }) {
         <div>
           <span>{text.linksLabel}</span>
           <div className="company-links">
-            <a href="/shortcuts/">{text.shortcuts}</a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer">{text.github}<ExternalArrow /></a>
             <a href="https://blog.cellaxon.com" target="_blank" rel="noreferrer">{text.blog}<ExternalArrow /></a>
             <a href="https://www.linkedin.com/company/cellaxon" target="_blank" rel="noreferrer">{text.linkedin}<ExternalArrow /></a>
           </div>
