@@ -22,15 +22,11 @@ export type HelpProduct = {
 
 const CONTACT_EMAIL = "contact@cellaxon.com";
 
-function getLanguage(): HavenHelpLanguage {
-  return window.location.pathname.startsWith("/ko/") ? "ko" : "en";
-}
-
 function assertNever(value: never): never {
   throw new Error(`Unsupported Haven help block: ${JSON.stringify(value)}`);
 }
 
-// The page renders on the client, so the browser cannot scroll to a #section on first load by itself.
+// The dev server renders on the client, so the browser cannot scroll to a #section on first load by itself.
 function scrollToInitialHash() {
   const id = decodeURIComponent(window.location.hash.slice(1));
   if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
@@ -176,13 +172,12 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
   }
 }
 
-export default function HavenHelpApp({ product }: { product: HelpProduct }) {
-  const language = getLanguage();
+export default function HavenHelpApp({ product, language }: { product: HelpProduct; language: HavenHelpLanguage }) {
   const content = product.content[language];
   const sections = content.sections.filter((section) => section.status === "published");
   const homePath = language === "ko" ? "/ko/" : "/";
   const alternatePath = language === "ko" ? product.path : `/ko${product.path}`;
-  const alternateLabel = language === "ko" ? "EN" : "KR";
+  const alternateLabel = language === "ko" ? "EN" : "한국어";
   const mailSubject = product.mailSubject[language];
   const heroImage = product.heroImage[language];
 
@@ -205,7 +200,7 @@ export default function HavenHelpApp({ product }: { product: HelpProduct }) {
               <ArrowLeft aria-hidden="true" weight="bold" />
               {language === "ko" ? "제품 소개로 돌아가기" : "Back to product overview"}
             </a>
-            <a className="help-language-link" href={alternatePath} onClick={keepPlace} lang={language === "ko" ? "en" : "ko"}>
+            <a className="help-language-link" href={alternatePath} onClick={keepPlace} lang={language === "ko" ? "en" : "ko"} hrefLang={language === "ko" ? "en" : "ko"} aria-label={language === "ko" ? "English" : undefined}>
               {alternateLabel}
             </a>
           </nav>

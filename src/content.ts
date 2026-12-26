@@ -53,11 +53,11 @@ export const copy = {
         subtitle: "Workflow library for Rust",
         statement: "Know where a workflow stopped. Act on it safely.",
         points: [
-          "Write multi-step workflows as chains of typed steps, and journal every run.",
+          "Write workflows as chains of typed steps, and journal every run.",
           "Extract the structure as a Schematic and diff changed paths in CI.",
         ],
         action: "Explore Ranvier",
-        mediaAlt: "Ranvier home page with the headline about knowing where a workflow stopped, next to a workflow diagram",
+        mediaAlt: "Rust code that defines a payment workflow with Ranvier, next to the schematic of its steps",
       },
       devpulse: {
         subtitle: "Local-first Git analytics for VS Code",
@@ -78,7 +78,7 @@ export const copy = {
         points: [
           "Follow each endpoint through services, MyBatis mappers, and repositories, and open any step.",
           "See which APIs use a mapper, query, or table, and which ones your changes affect.",
-          "Have a coding agent fill the gaps, confirm its evidence, and share the map through Git.",
+          "Have a coding agent fill the gaps, review the supporting code before you confirm each link, and share the map through Git.",
         ],
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
@@ -99,7 +99,9 @@ export const copy = {
       },
       haven: {
         body: "A Windows app for managing WSL containers, images, and logs in one place. Coming to the Microsoft Store.",
-        disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed, or supported by Microsoft.",
+        disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft.",
+        mediaAlt: "Haven Desktop container list with the search box and the Group by project switch outlined",
+        mediaCaption: "Prerelease screen with sample containers. Not available to download yet.",
         helpAction: "Help & documentation",
         action: "Inquire about the release",
         mailSubject: "Haven Desktop release",
@@ -112,7 +114,7 @@ export const copy = {
           "Open a container in an editor tab to follow its logs, CPU, and memory.",
           "Bring up Compose projects and open container shells in the VS Code terminal.",
         ],
-        disclaimer: "Haven for VS Code is an independent CELLAXON product. It is not affiliated with, endorsed, or supported by Microsoft.",
+        disclaimer: "Haven for VS Code is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft.",
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
         helpAction: "Help & documentation",
@@ -139,7 +141,7 @@ export const copy = {
         },
         {
           title: "Local-first",
-          body: "Your data stays on your machine. DevPulse and Code Map upload nothing, and both Haven apps drive the wslc already on your PC, going online only for registry tasks you start, such as pulling an image.",
+          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps use your existing installation of wslc, WSL's container CLI, and go online only for registry tasks you start, such as pulling an image.",
         },
         {
           title: "Verifiable",
@@ -156,7 +158,7 @@ export const copy = {
       emailLabel: "Email",
       phoneLabel: "Phone",
       linksLabel: "Links",
-      shortcuts: "Shortcuts",
+      github: "GitHub",
       blog: "Blog",
       linkedin: "LinkedIn",
     },
@@ -186,7 +188,7 @@ export const copy = {
     hero: {
       titleLead: "복잡한 시스템을",
       titleAccent: "한눈에.",
-      body: "Git 활동 이력과 API 경로부터 로컬 컨테이너와 업무 흐름까지, 평소에는 잘 보이지 않던 흐름을 직접 확인하고 검증할 수 있는 개발자 도구를 만듭니다.",
+      body: "Git 활동 이력과 API 경로부터 로컬 컨테이너와 워크플로까지, 평소에는 잘 보이지 않던 개발 활동과 실행 상태를 직접 확인하고 검증하는 개발자 도구를 만듭니다.",
       primary: "제품 살펴보기",
       secondary: "문의하기",
       visualAlt: "CELLAXON을 상징하는 코랄, 마젠타, 바이올렛 색상의 신경 신호 그래픽",
@@ -205,7 +207,7 @@ export const copy = {
         devpulse: "저장소가 어떻게 바뀌어 왔는지 볼 때",
         havenVscode: "WSL 컨테이너를 관리할 때",
         codemap: "Java API를 고치기 전에 영향을 확인할 때",
-        ranvier: "Rust로 여러 단계의 업무 흐름을 만들 때",
+        ranvier: "Rust로 여러 단계의 워크플로를 만들 때",
       },
       groups: {
         vscode: "VS Code에서 바로 쓰는 도구",
@@ -217,17 +219,17 @@ export const copy = {
       zoom: "크게 보기",
       zoomClose: "크게 보기 닫기",
       ranvier: {
-        subtitle: "Rust용 업무 흐름 라이브러리",
-        statement: "업무 흐름이 어디서 멈췄는지 알고, 안전하게 조치합니다.",
+        subtitle: "Rust용 워크플로 라이브러리",
+        statement: "워크플로가 어디서 멈췄는지 확인하고, 안전하게 조치합니다.",
         points: [
-          "여러 단계의 업무 흐름을 타입이 있는 단계로 이어 쓰고, 모든 실행을 저널에 남깁니다.",
-          "흐름의 구조를 Schematic으로 추출해, 바뀐 경로를 CI에서 diff로 비교합니다.",
+          "타입이 있는 단계를 이어 워크플로를 작성하고, 모든 실행을 저널에 남깁니다.",
+          "워크플로의 구조를 Schematic으로 추출해, 바뀐 경로를 CI에서 diff로 비교합니다.",
         ],
         action: "Ranvier 살펴보기",
-        mediaAlt: "업무 흐름이 어디서 멈췄는지 알려 준다는 제목과 흐름 구조도가 나온 Ranvier 홈페이지",
+        mediaAlt: "Ranvier로 결제 워크플로를 정의한 Rust 코드와 각 단계를 그린 구조도",
       },
       devpulse: {
-        subtitle: "VS Code용 로컬 우선 Git 활동 분석 확장",
+        subtitle: "Git 활동을 내 PC에서 분석하는 VS Code 확장",
         statement: "저장소가 기간별로 어떻게 바뀌고 누가 기여했는지 VS Code 안에서 바로 확인합니다.",
         points: [
           "기간별 추이와 참여자·그룹별 활동을 차트, 히트맵, 표로 비교합니다.",
@@ -237,7 +239,7 @@ export const copy = {
         action: "VS Code Marketplace에서 보기",
         openVsxAction: "Open VSX에서 보기",
         helpAction: "문서 및 도움말",
-        mediaAlt: "참여자 그룹, 일별 Git 추이, 요일·시간대 커밋 히트맵이 표시된 CELLAXON DevPulse 대시보드",
+        mediaAlt: "참여자 목록, 요약 수치, 일별 커밋과 줄 수 차트가 표시된 CELLAXON DevPulse 저장소 통계 화면",
       },
       codemap: {
         subtitle: "VS Code용 Java Spring API 경로 지도 확장",
@@ -267,6 +269,8 @@ export const copy = {
       haven: {
         body: "Windows에서 WSL 컨테이너, 이미지, 로그를 한 화면에서 관리하는 앱입니다. Microsoft Store 출시를 준비하고 있습니다.",
         disclaimer: "Haven Desktop은 CELLAXON이 독자 개발한 앱으로, Microsoft와 무관하며 Microsoft가 보증하거나 지원하는 제품이 아닙니다.",
+        mediaAlt: "검색창과 ‘프로젝트별로 묶기’ 스위치에 테두리를 표시한 Haven Desktop의 컨테이너 목록",
+        mediaCaption: "출시 전 화면이며 예제 컨테이너로 만들었습니다. 아직 다운로드할 수 없습니다.",
         helpAction: "문서 및 도움말",
         action: "출시 일정 문의하기",
         mailSubject: "Haven Desktop 출시 문의",
@@ -306,7 +310,7 @@ export const copy = {
         },
         {
           title: "데이터는 내 PC에",
-          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc로 동작하며, 이미지 받기처럼 사용자가 시작한 레지스트리 작업에만 네트워크를 씁니다.",
+          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)로 동작하며, 이미지 받기처럼 사용자가 시작한 레지스트리 작업에만 네트워크를 씁니다.",
         },
         {
           title: "확인할 수 있게",
@@ -323,13 +327,13 @@ export const copy = {
       emailLabel: "이메일",
       phoneLabel: "전화",
       linksLabel: "링크",
-      shortcuts: "바로가기 모음",
+      github: "GitHub",
       blog: "블로그",
       linkedin: "LinkedIn",
     },
     cta: {
       title: "궁금한 점이 있으신가요?",
-      body: "제품 도입, 협업, Haven Desktop 출시 일정까지 편하게 문의해 주세요.",
+      body: "제품 도입이나 협업, Haven Desktop 출시 일정에 대해 편하게 문의해 주세요.",
       action: "메일 보내기",
     },
     footer: {

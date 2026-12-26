@@ -177,7 +177,7 @@ const en: HavenHelpPageContent = {
       label: "Compose",
       title: "Bring up a Compose project",
       blocks: [
-        { id: "summary", type: "paragraph", text: "wslc has no Compose, so Haven reads the Compose file and runs the equivalent network create, volume create, and run commands in order, with Docker Compose labels. It waits for depends_on health and completion conditions, and builds images from build: entries." },
+        { id: "summary", type: "paragraph", text: "wslc doesn't support Compose files, so Haven reads the Compose file and runs the equivalent network create, volume create, and run commands in order, with Docker Compose labels. It waits for depends_on health and completion conditions, and builds images from build: entries." },
         { id: "screenshot", type: "image", ...shot("en", "compose", "Compose up panel for the shop project listing three services in start order, a tools profile, and one warning about an unsupported restart value.", "Review the services, profiles, and warnings before anything runs.") },
         {
           id: "procedure",
@@ -317,7 +317,7 @@ const en: HavenHelpPageContent = {
             ["haven.logs.tail", "500", "Log lines to load first"],
             ["haven.details.revealEnvironment", "false", "Show environment variable values"],
             ["haven.statusBar", "true", "Show the running count in the status bar"],
-            ["haven.dockerEngines", "[]", "WSL distributions whose Docker Engine to show"],
+            ["haven.dockerEngines", "[]", "WSL distributions whose Docker Engine resources appear in Haven"],
           ],
         },
       ],
@@ -418,7 +418,7 @@ const ko: HavenHelpPageContent = {
           title: "설치하고 Haven 열기",
           items: [
             { id: "install-extension", title: "확장 설치하기", body: "확장 보기에서 ‘Haven for VS Code’를 검색해 설치합니다. VS Code Marketplace와 Open VSX에 모두 올라와 있습니다. .vsix 파일을 받았다면 확장 보기의 … 메뉴에서 ‘VSIX에서 설치’를 선택합니다." },
-            { id: "open-sidebar", title: "Haven 사이드바 열기", body: "왼쪽 작업 표시줄(Activity Bar)의 Haven 아이콘을 누릅니다." },
+            { id: "open-sidebar", title: "Haven 사이드바 열기", body: "작업 표시줄(Activity Bar)의 Haven 아이콘을 누릅니다." },
             { id: "check-wslc", title: "wslc 확인하기", body: "wslc를 찾으면 컨테이너 목록이 바로 나옵니다. 찾지 못하거나 버전이 낮으면 사이드바에 설치 안내가 나옵니다. 다른 위치에 있는 wslc를 쓰려면 haven.wslcPath 설정에 전체 경로를 적습니다. Haven Desktop과 함께 쓰는 환경 변수 HAVEN_DESKTOP_WSLC에 적어도 됩니다." },
           ],
         },
@@ -523,7 +523,7 @@ const ko: HavenHelpPageContent = {
       label: "Compose",
       title: "Compose 프로젝트 올리기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "wslc에는 Compose가 없습니다. 그래서 Haven이 Compose 파일을 읽고, 같은 일을 하는 network create, volume create, run 명령을 차례로 실행합니다. Docker Compose 라벨도 붙입니다. depends_on에 적은 상태 검사와 완료 조건을 기다리고, build:가 있으면 이미지를 빌드합니다." },
+        { id: "summary", type: "paragraph", text: "wslc에는 Compose 기능이 없습니다. 그래서 Haven이 Compose 파일을 읽고, 같은 일을 하는 network create, volume create, run 명령을 차례로 실행합니다. Docker Compose 라벨도 붙입니다. depends_on에 적은 상태 검사와 완료 조건을 기다리고, build:가 있으면 이미지를 빌드합니다." },
         { id: "screenshot", type: "image", ...shot("ko", "compose", "shop 프로젝트의 Compose 올리기 화면. 서비스 세 개가 시작 순서대로 나오고, tools 프로필과 지원하지 않는 restart 값에 대한 안내 하나가 보입니다.", "실행하기 전에 서비스, 프로필, 안내를 먼저 확인합니다.") },
         {
           id: "procedure",
@@ -692,11 +692,11 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["증상", "해결 방법"],
           rows: [
-            ["사이드바에 설치 안내만 나온다", "wslc --version이 3.0.5 이상인지 확인합니다. wslc가 다른 위치에 있으면 haven.wslcPath를 지정합니다."],
-            ["‘Live’ 대신 ‘폴링’이 보인다", "이벤트 연결이 끊겨 몇 초마다 목록을 다시 읽는 중입니다. 기능은 그대로 동작하고, 확장이 간격을 늘려 가며 스스로 다시 연결합니다."],
-            ["원하는 세션이 아니다", "haven.session에 세션 이름을 적습니다. 실행 중인 세션은 시스템 탭에서 볼 수 있습니다."],
-            ["어떤 명령이 실행됐는지 알고 싶다", "시스템 탭에서 ‘진단 기록 보기’를 선택합니다(출력 채널 Haven)."],
-            ["문제를 신고하고 싶다", "시스템 탭에서 ‘보낼 사본 만들기’로 개인 정보를 가린 기록을 만들어 첨부합니다."],
+            ["사이드바에 설치 안내만 나옴", "wslc --version이 3.0.5 이상인지 확인하세요. wslc가 다른 위치에 있으면 haven.wslcPath를 지정하세요."],
+            ["‘Live’ 대신 ‘폴링’이 보임", "이벤트 연결이 끊겨 몇 초마다 목록을 다시 읽는 중입니다. 기능은 그대로 동작하고, 확장이 간격을 늘려 가며 스스로 다시 연결합니다."],
+            ["원하는 세션이 아님", "haven.session에 세션 이름을 적으세요. 실행 중인 세션은 시스템 탭에서 볼 수 있습니다."],
+            ["어떤 명령이 실행됐는지 알고 싶을 때", "시스템 탭에서 ‘진단 기록 보기’를 선택하세요(출력 채널 Haven)."],
+            ["문제를 신고하고 싶을 때", "시스템 탭에서 ‘보낼 사본 만들기’로 개인 정보를 가린 기록을 만들어 첨부하세요."],
           ],
         },
       ],
