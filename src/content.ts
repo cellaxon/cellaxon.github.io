@@ -19,7 +19,7 @@ export const copy = {
     hero: {
       titleLead: "Complex systems,",
       titleAccent: "made visible.",
-      body: "CELLAXON builds developer tools that make engineering activity, API code paths, local containers, and workflows easy to inspect and verify.",
+      body: "CELLAXON builds developer tools that make Git activity, API code paths, local containers, and workflows easy to inspect and verify.",
       primary: "Explore our products",
       secondary: "Get in touch",
       visualAlt: "An abstract neural signal in CELLAXON's coral, magenta, and violet colors.",
@@ -70,7 +70,7 @@ export const copy = {
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
         helpAction: "Help & documentation",
-        mediaAlt: "CELLAXON DevPulse dashboard showing participant groups, daily Git trends, and a weekday-by-hour commit heatmap",
+        mediaAlt: "CELLAXON DevPulse Repository Statistics, with the contributor list, summary values, and daily commit and line charts",
       },
       codemap: {
         subtitle: "API-to-SQL code map for Java Spring in VS Code",
@@ -99,7 +99,7 @@ export const copy = {
       },
       haven: {
         body: "A Windows app for managing WSL containers, images, and logs in one place. Coming to the Microsoft Store.",
-        disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft.",
+        disclaimer: "Haven Desktop is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft or Docker.",
         mediaAlt: "Haven Desktop container list grouped by project, with each container's image, state, and action buttons",
         mediaCaption: "Prerelease screen with sample containers. Not available to download yet.",
         helpAction: "Help & documentation",
@@ -114,7 +114,7 @@ export const copy = {
           "Open a container in an editor tab to follow its logs, CPU, and memory.",
           "Bring up Compose projects and open container shells in the VS Code terminal.",
         ],
-        disclaimer: "Haven for VS Code is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft.",
+        disclaimer: "Haven for VS Code is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft or Docker.",
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
         helpAction: "Help & documentation",
@@ -137,11 +137,11 @@ export const copy = {
       items: [
         {
           title: "Visible",
-          body: "Decision flow, engineering activity, and runtime state belong in plain sight—not buried in code paths or terminal scrollback.",
+          body: "Decision flow, Git activity, and runtime state belong in plain sight—not buried in code paths or terminal scrollback.",
         },
         {
           title: "Local-first",
-          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps use your existing installation of wslc, WSL's container CLI, and go online only for registry tasks you start, such as pulling an image.",
+          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version.",
         },
         {
           title: "Verifiable",
@@ -152,7 +152,7 @@ export const copy = {
     company: {
       label: "Company",
       title: "Making complex software clear.",
-      body: "Based in Hwaseong, South Korea, CELLAXON builds software that turns opaque workflows into systems you can clearly see and verify.",
+      body: "CELLAXON is a software company based in Hwaseong, South Korea. We build tools that help developers see what their code, containers, and workflows are doing, and verify it for themselves.",
       addressLabel: "Address",
       address: "202-2409, 143 Dongtangambaesan-ro, Hwaseong-si, Gyeonggi-do, Republic of Korea",
       emailLabel: "Email",
@@ -188,7 +188,7 @@ export const copy = {
     hero: {
       titleLead: "복잡한 시스템을",
       titleAccent: "한눈에.",
-      body: "Git 활동 이력과 API 경로부터 로컬 컨테이너와 워크플로까지, 평소에는 잘 보이지 않던 개발 활동과 실행 상태를 직접 확인하고 검증하는 개발자 도구를 만듭니다.",
+      body: "Git 이력부터 API 경로, 로컬 컨테이너, 워크플로까지, 잘 보이지 않던 개발 활동과 실행 상태를 직접 확인하고 검증하는 도구를 만듭니다.",
       primary: "제품 살펴보기",
       secondary: "문의하기",
       visualAlt: "CELLAXON을 상징하는 코랄, 마젠타, 바이올렛 색상의 신경 신호 그래픽",
@@ -268,7 +268,7 @@ export const copy = {
       },
       haven: {
         body: "Windows에서 WSL 컨테이너, 이미지, 로그를 한 화면에서 관리하는 앱입니다. Microsoft Store 출시를 준비하고 있습니다.",
-        disclaimer: "Haven Desktop은 CELLAXON이 독자 개발한 앱으로, Microsoft와 무관하며 Microsoft가 보증하거나 지원하는 제품이 아닙니다.",
+        disclaimer: "Haven Desktop은 CELLAXON이 독자 개발한 앱으로, Microsoft나 Docker와 무관하며 두 회사가 보증하거나 지원하는 제품이 아닙니다.",
         mediaAlt: "프로젝트별로 묶은 컨테이너의 이미지, 상태, 동작 버튼이 나온 Haven Desktop의 컨테이너 목록",
         mediaCaption: "출시 전 화면이며 예제 컨테이너로 만들었습니다. 아직 다운로드할 수 없습니다.",
         helpAction: "문서 및 도움말",
@@ -283,7 +283,7 @@ export const copy = {
           "컨테이너를 편집기 탭으로 열어 로그와 CPU·메모리 사용량을 봅니다.",
           "Compose 프로젝트를 바로 올리고, VS Code 터미널에서 컨테이너 셸을 엽니다.",
         ],
-        disclaimer: "Haven for VS Code는 CELLAXON이 독자 개발한 확장으로, Microsoft와 무관하며 Microsoft가 보증하거나 지원하는 제품이 아닙니다.",
+        disclaimer: "Haven for VS Code는 CELLAXON이 독자 개발한 확장으로, Microsoft나 Docker와 무관하며 두 회사가 보증하거나 지원하는 제품이 아닙니다.",
         action: "VS Code Marketplace에서 보기",
         openVsxAction: "Open VSX에서 보기",
         helpAction: "문서 및 도움말",
@@ -310,7 +310,7 @@ export const copy = {
         },
         {
           title: "데이터는 내 PC에",
-          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)로 동작하며, 이미지 받기처럼 사용자가 시작한 레지스트리 작업에만 네트워크를 씁니다.",
+          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)와, 사용자가 켠 WSL 배포판의 Docker Engine으로 동작합니다. 네트워크는 이미지를 받거나 새 버전을 확인할 때처럼 사용자가 시작한 작업에만 씁니다.",
         },
         {
           title: "확인할 수 있게",
