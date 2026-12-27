@@ -17,7 +17,7 @@ const en: HavenHelpPageContent = {
   language: "en",
   meta: {
     homeLabel: "CELLAXON home",
-    languageLabel: "Language",
+    headerNavLabel: "Help navigation",
     skipLabel: "Skip to help content",
     tocLabel: "On this page",
     tocTitle: "Help topics",
@@ -335,7 +335,7 @@ const ko: HavenHelpPageContent = {
   language: "ko",
   meta: {
     homeLabel: "CELLAXON 홈",
-    languageLabel: "언어 선택",
+    headerNavLabel: "도움말 탐색",
     skipLabel: "도움말 본문으로 건너뛰기",
     tocLabel: "도움말 목차",
     tocTitle: "도움말 목차",

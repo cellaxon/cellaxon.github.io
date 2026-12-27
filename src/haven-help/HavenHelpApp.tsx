@@ -53,7 +53,7 @@ function currentSectionHash() {
 type ZoomLabels = { zoomLabel: string; closeLabel: string };
 type BlockLabels = ZoomLabels & { sendLabel?: string; copyLabel?: string; copiedLabel?: string };
 
-function CopyButton({ text, labels }: { text: string; labels: BlockLabels }) {
+function CopyButton({ text, name, labels }: { text: string; name: string; labels: BlockLabels }) {
   // Copying needs JavaScript, so the button is added after the page has started.
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -75,19 +75,22 @@ function CopyButton({ text, labels }: { text: string; labels: BlockLabels }) {
   };
 
   return (
-    <button type="button" className="help-copy-button" onClick={copy}>
-      {copied ? <Check aria-hidden="true" weight="bold" /> : <Copy aria-hidden="true" weight="bold" />}
-      <span aria-live="polite">{copied ? labels.copiedLabel : labels.copyLabel}</span>
-    </button>
+    <>
+      <button type="button" className="help-copy-button" onClick={copy} aria-label={`${labels.copyLabel}: ${name}`}>
+        {copied ? <Check aria-hidden="true" weight="bold" /> : <Copy aria-hidden="true" weight="bold" />}
+        {copied ? labels.copiedLabel : labels.copyLabel}
+      </button>
+      <span className="help-visually-hidden" role="status">{copied ? labels.copiedLabel : null}</span>
+    </>
   );
 }
 
 /** Text to copy: a sentence for a chat, or a command when it has a language. */
-function CopyBlock({ text, caption, language, labels }: { text: string; caption?: string; language?: string; labels: BlockLabels }) {
+function CopyBlock({ text, name, caption, language, labels }: { text: string; name: string; caption?: string; language?: string; labels: BlockLabels }) {
   return (
     <figure className={`help-code-block help-copy-block${language ? "" : " help-send-block"}`}>
       <figcaption>{caption}</figcaption>
-      <CopyButton text={text} labels={labels} />
+      <CopyButton text={text} name={name} labels={labels} />
       <pre><code data-language={language}>{text}</code></pre>
     </figure>
   );
@@ -95,7 +98,7 @@ function CopyBlock({ text, caption, language, labels }: { text: string; caption?
 
 // A screenshot that opens enlarged in a modal dialog. The native <dialog> traps focus, closes on Escape
 // and returns focus to the button that opened it.
-function ZoomableImage({ image, labels, className }: { image: HavenHelpImage; labels: ZoomLabels; className: string }) {
+function ZoomableImage({ image, labels, className, eager }: { image: HavenHelpImage; labels: ZoomLabels; className: string; eager?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const close = () => dialogRef.current?.close();
 
@@ -108,7 +111,7 @@ function ZoomableImage({ image, labels, className }: { image: HavenHelpImage; la
         aria-label={`${labels.zoomLabel}: ${image.alt}`}
         onClick={() => dialogRef.current?.showModal()}
       >
-        <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt="" width={image.width} height={image.height} loading="lazy" />
+        <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt="" width={image.width} height={image.height} loading={eager ? undefined : "lazy"} />
         <span className="help-zoom-badge" aria-hidden="true">
           <MagnifyingGlassPlus weight="bold" />
         </span>
@@ -116,7 +119,8 @@ function ZoomableImage({ image, labels, className }: { image: HavenHelpImage; la
       {image.caption ? <figcaption>{image.caption}</figcaption> : null}
       <dialog
         ref={dialogRef}
-        className="help-zoom-dialog"
+        // Fitting a tall picture to the screen's height would shrink it, so that one scrolls instead.
+        className={`help-zoom-dialog${image.width / image.height < 0.8 ? " help-zoom-tall" : ""}`}
         aria-label={image.alt}
         onClick={(event) => {
           // A click on the backdrop lands on the dialog element itself.
@@ -151,10 +155,20 @@ function rowHeader(text: string) {
   return text.split(/(?<=\.)/).map((part, index) => <Fragment key={index}>{index > 0 ? <wbr /> : null}{part}</Fragment>);
 }
 
+// Turns `code` and [links](https://…) in a text into elements.
+function richText(text: string) {
+  return text.split(/(`[^`]+`|\[[^\]]+\]\(https:[^)]+\))/).map((part, index) => {
+    if (index % 2 === 0) return part;
+    if (part.startsWith("`")) return <code className="help-inline-code" key={index}>{part.slice(1, -1)}</code>;
+    const [label, href] = part.slice(1, -1).split("](");
+    return <a className="help-inline-link" href={href} target="_blank" rel="noreferrer" key={index}>{label}</a>;
+  });
+}
+
 function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: BlockLabels }) {
   switch (block.type) {
     case "paragraph":
-      return <p className="help-section-intro">{block.text}</p>;
+      return <p className="help-section-intro">{richText(block.text)}</p>;
     case "facts":
       return (
         <ul className="help-card-grid">
@@ -174,9 +188,10 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: BlockLabe
             {block.items.map((item) => (
               <li key={item.id}>
                 <h4>{keepTogether(item.title)}</h4>
-                <p>{item.body}</p>
-                {item.send ? <CopyBlock text={item.send} caption={labels.sendLabel} labels={labels} /> : null}
-                {item.image ? <ZoomableImage image={item.image} labels={labels} className="help-step-image" /> : null}
+                <p>{richText(item.body)}</p>
+                {item.send ? <CopyBlock text={item.send} name={item.title} caption={labels.sendLabel} labels={labels} /> : null}
+                {item.commands?.map((command) => <CopyBlock text={command.code} name={command.caption} caption={command.caption} language={command.language} labels={labels} key={command.code} />)}
+                {(item.images ?? (item.image ? [item.image] : [])).map((image) => <ZoomableImage image={image} labels={labels} className="help-step-image" key={image.src} />)}
               </li>
             ))}
           </ol>
@@ -187,11 +202,11 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: BlockLabe
       return (
         <aside className={`help-callout help-callout-${block.type}`}>
           <h3>{keepTogether(block.title)}</h3>
-          <p>{block.text}</p>
+          <p>{richText(block.text)}</p>
         </aside>
       );
     case "code":
-      if (block.copy) return <CopyBlock text={block.code} caption={block.caption} language={block.language} labels={labels} />;
+      if (block.copy) return <CopyBlock text={block.code} name={block.caption ?? block.code} caption={block.caption} language={block.language} labels={labels} />;
       return (
         <figure className="help-code-block">
           {block.caption ? <figcaption>{block.caption}</figcaption> : null}
@@ -203,14 +218,15 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: BlockLabe
     case "table":
       return (
         <div className="help-table-wrap">
-          <table className="help-table">
-            <thead>
-              <tr>{block.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr>
+          {/* Narrow screens stack the cells with CSS, which would drop the table's meaning: hence the roles. */}
+          <table className={`help-table${block.columns.length > 2 ? " help-table-labelled" : ""}`} role="table">
+            <thead role="rowgroup">
+              <tr role="row">{block.columns.map((column) => <th scope="col" role="columnheader" key={column}>{column}</th>)}</tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {block.rows.map((row) => (
-                <tr key={row[0]}>
-                  {row.map((cell, index) => (index === 0 ? <th scope="row" key={index}>{rowHeader(cell)}</th> : <td key={index}>{cell}</td>))}
+                <tr role="row" key={row[0]}>
+                  {row.map((cell, index) => (index === 0 ? <th scope="row" role="rowheader" key={index}>{rowHeader(cell)}</th> : <td role="cell" data-label={block.columns[index]} key={index}>{richText(cell)}</td>))}
                 </tr>
               ))}
             </tbody>
@@ -245,7 +261,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
           <a className="help-brand" href={homePath} aria-label={content.meta.homeLabel}>
             <img src="/assets/brand/cellaxon-lockup.png" alt="CELLAXON" width="416" height="74" />
           </a>
-          <nav className="help-header-actions" aria-label={content.meta.languageLabel}>
+          <nav className="help-header-actions" aria-label={content.meta.headerNavLabel}>
             <a className="help-home-link" href={`${homePath}${product.overviewAnchor}`}>
               <ArrowLeft aria-hidden="true" weight="bold" />
               {language === "ko" ? "제품 소개로 돌아가기" : "Back to product overview"}
@@ -279,23 +295,21 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
                 </div>
               ) : null}
             </div>
-            <figure className="help-hero-media">
-              <img src={heroImage.src} srcSet={heroImage.srcSet} sizes={heroImage.sizes} alt={content.hero.mediaAlt} width={heroImage.width} height={heroImage.height} />
-            </figure>
+            <ZoomableImage image={{ ...heroImage, alt: content.hero.mediaAlt }} labels={content.meta} className="help-hero-media" eager />
           </div>
         </section>
 
         <div className="shell help-layout">
-          <aside className="help-toc" aria-label={content.meta.tocLabel}>
+          <div className="help-toc">
             <p>{content.meta.tocTitle}</p>
-            <nav>
+            <nav aria-label={content.meta.tocLabel}>
               <ol>
                 {sections.map((section) => (
                   <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>
                 ))}
               </ol>
             </nav>
-          </aside>
+          </div>
 
           <div className="help-sections">
             {sections.map((section) => (

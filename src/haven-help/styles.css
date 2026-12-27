@@ -313,6 +313,7 @@ html[lang="ko"] .help-section-label {
 
 .help-steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin: 18px 0 0;
   padding-left: 32px;
@@ -423,12 +424,13 @@ html[lang="ko"] .help-section-label {
 }
 
 .help-zoom-badge {
+  /* Under the picture, so that it never hides a button in a screenshot. */
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  top: calc(100% + 6px);
+  left: 0;
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   border: 1px solid var(--color-border);
   border-radius: 999px;
@@ -523,14 +525,6 @@ html[lang="ko"] .help-section-label {
 /* On a phone the fitted image is no larger than the inline one, so show it at its own size and let the
    reader pan across it. */
 @media (max-width: 640px) {
-  .help-zoom-badge {
-    right: 6px;
-    bottom: 6px;
-    width: 28px;
-    height: 28px;
-    font-size: 0.9rem;
-  }
-
   .help-zoom-frame {
     width: 96vw;
     padding: 52px 10px 12px;
@@ -808,10 +802,115 @@ html[lang="ko"] .help-section-label {
   border-bottom: 0;
 }
 
-@media (max-width: 560px) {
-  .help-table {
-    min-width: 520px;
+/* On a phone every row becomes a small block: its header, then its cells. */
+@media (max-width: 640px) {
+  .help-table,
+  .help-table tbody,
+  .help-table tr,
+  .help-table tbody th,
+  .help-table td {
+    display: block;
   }
+
+  .help-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .help-table tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .help-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .help-table tbody th,
+  .help-table td {
+    padding: 0;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .help-table td {
+    margin-top: 6px;
+  }
+
+  .help-table-labelled td::before {
+    content: attr(data-label) / "";
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+}
+
+.help-zoom-trigger ~ figcaption,
+.help-step-image .help-zoom-trigger ~ figcaption,
+.help-content-image .help-zoom-trigger ~ figcaption {
+  min-height: 30px;
+  margin-top: 8px;
+  padding: 3px 0 0 40px;
+}
+
+.help-step-image:not(:has(figcaption)),
+.help-content-image:not(:has(figcaption)) {
+  padding-bottom: 38px;
+}
+
+.help-hero-media .help-zoom-trigger {
+  width: 100%;
+  border-radius: inherit;
+}
+
+.help-hero-media .help-zoom-trigger img {
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+}
+
+@media (min-width: 641px) {
+  .help-zoom-tall .help-zoom-scroll {
+    max-height: calc(94vh - 130px);
+  }
+
+  .help-zoom-tall .help-zoom-frame img {
+    width: min(calc(var(--zoom-natural-width) * 1.75), calc(96vw - 52px));
+  }
+}
+
+.help-inline-code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--color-blush-soft);
+  color: var(--color-ink);
+  font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.help-inline-link {
+  color: var(--color-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.help-inline-link:hover,
+.help-inline-link:focus-visible {
+  color: var(--color-magenta);
+}
+
+.help-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* A lead picture taller than it is wide: the title stays at the top instead of the middle. */
@@ -832,6 +931,7 @@ html[lang="ko"] .help-section-label {
 .help-copy-block figcaption {
   min-height: 48px;
   padding: 12px 124px 12px 18px;
+  overflow-wrap: anywhere;
 }
 
 .help-copy-button {

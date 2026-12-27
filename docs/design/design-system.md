@@ -59,8 +59,9 @@ A "What are you working on?" guide above the groups links each task to its produ
 - Pulse positions in the hero are percentages of `neural-signal.png`; update them if the artwork changes.
 - Decorative imagery is hidden from assistive technology; meaningful product screenshots have descriptive alternative text.
 
-- Product screenshots are buttons that open an enlarged view (`<dialog>`); outbound links live in the text link beside them. On narrow screens the enlarged view fits the screen height and pans sideways. Large help screenshots come with smaller files (`srcset`) for narrow screens.
+- Product screenshots are buttons that open an enlarged view (`<dialog>`); outbound links live in the text link beside them. On narrow screens the enlarged view fits the screen height and pans sideways. Large help screenshots come with smaller files (`srcset`) for narrow screens. The enlarge badge sits under the picture, never on it.
 - On help pages, sentences and commands to copy sit in the dark code block with a copy button. The button appears only when JavaScript runs.
+- Help tables stack each row into a block up to 640px and keep their table roles.
 - On narrow screens each product's points are collapsed behind a "show key features" toggle to keep the page short.
 
 ## Localization

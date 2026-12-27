@@ -23,13 +23,20 @@ export type HavenHelpImage = {
   caption?: string;
 };
 
+export type HavenHelpCommand = { code: string; language: string; caption: string };
+
+// Paragraphs, step and note texts, and table cells may contain `code` and [links](https://…).
 export type HavenHelpStep = {
   id: string;
   title: string;
   body: string;
   /** A sentence to send as it is, shown with a copy button. */
   send?: string;
+  /** Commands for a terminal, each with a copy button. */
+  commands?: readonly HavenHelpCommand[];
   image?: HavenHelpImage;
+  /** Instead of `image`, when a step needs more than one. */
+  images?: readonly HavenHelpImage[];
 };
 
 type HavenHelpBlockBase = { id: string };
@@ -74,7 +81,7 @@ export type HavenHelpPageContent = {
   language: HavenHelpLanguage;
   meta: {
     homeLabel: string;
-    languageLabel: string;
+    headerNavLabel: string;
     skipLabel: string;
     tocLabel: string;
     tocTitle: string;
@@ -96,7 +103,7 @@ export const havenHelpContent: Record<HavenHelpLanguage, HavenHelpPageContent> =
     language: "en",
     meta: {
       homeLabel: "CELLAXON home",
-      languageLabel: "Language",
+      headerNavLabel: "Help navigation",
       skipLabel: "Skip to help content",
       tocLabel: "On this page",
       tocTitle: "Help topics",
@@ -277,7 +284,7 @@ export const havenHelpContent: Record<HavenHelpLanguage, HavenHelpPageContent> =
     language: "ko",
     meta: {
       homeLabel: "CELLAXON 홈",
-      languageLabel: "언어 선택",
+      headerNavLabel: "도움말 탐색",
       skipLabel: "도움말 본문으로 건너뛰기",
       tocLabel: "도움말 목차",
       tocTitle: "도움말 목차",
