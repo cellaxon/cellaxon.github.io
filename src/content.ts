@@ -129,7 +129,7 @@ export const copy = {
           overview: "Code Map in VS Code showing the path of an order API from controller to SQL",
           search: "Code Map search results with the APIs that use a mapper method",
           table: "The orders table in Code Map, with the APIs that write to it and the APIs that only read it",
-          filled: "A filter added to the map by an agent, with its evidence and a button to confirm it",
+          filled: "A connection added to the map by an agent, with its evidence and a button to confirm it",
         },
       },
       haven: {
@@ -333,7 +333,7 @@ export const copy = {
           overview: "주문 API가 컨트롤러에서 SQL까지 거치는 경로가 나온 VS Code의 Code Map",
           search: "Mapper 메서드를 거치는 API가 나온 Code Map 검색 화면",
           table: "orders 테이블에 쓰는 API와 읽기만 하는 API가 나온 Code Map 화면",
-          filled: "에이전트가 추가한 필터의 근거와 확인 버튼이 나온 Code Map 화면",
+          filled: "에이전트가 추가한 연결의 근거와 확인 버튼이 나온 Code Map 화면",
         },
       },
       haven: {

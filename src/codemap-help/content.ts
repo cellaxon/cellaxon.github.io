@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.4.0 package with a small fictional project, sample-shop. What is filled in there was added by
+// 0.5.0 package with a small fictional project, sample-shop. What is filled in there was added by
 // Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.4.0";
+const REVIEWED = "cellaxon-code-map 0.5.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -46,24 +46,25 @@ const en: HavenHelpPageContent = {
       label: "Overview",
       title: "Follow an API down to its SQL",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper, SQL statement, or table to see which APIs use it before you change it. Requests to other services and messages the code sends are on the path too. Scheduled jobs, message listeners, and code that runs at startup are in the same list as the APIs." },
+        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper, SQL statement, or table to see which APIs use it before you change it. Requests to other services and messages the code sends are on the path too. If the listener of a message or the other service is in the same project, the path continues there. Scheduled jobs, message listeners, filters, interceptors, and code that runs at startup are in the same list as the APIs." },
         {
           id: "support",
           type: "table",
           columns: ["Area", "What Code Map follows"],
           rows: [
             ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping, including paths written with constants"],
-            ["Scheduled jobs", "Methods with @Scheduled"],
+            ["Scheduled jobs", "Methods with @Scheduled, and Quartz jobs with the time they run at if the source tells it"],
             ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
+            ["Filters and interceptors", "Servlet, Spring Security, and WebFlux filters and HandlerInterceptor classes that lead to data. They're listed separately, because the source doesn't always show which requests they run on."],
             ["Startup code", "@PostConstruct, ApplicationRunner, CommandLineRunner, InitializingBean, and SmartInitializingSingleton"],
             ["Application events", "publishEvent to @EventListener, @TransactionalEventListener, and ApplicationListener"],
             ["Calls", "Injected beans and the classes that implement them, and methods inherited from a base class"],
             ["Transactions", "@Transactional on methods and classes, shown on each step"],
             ["Data access", "MyBatis XML and annotations, MyBatis-Plus, Spring Data repositories, JdbcTemplate, and EntityManager"],
             ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. Columns aren't tracked."],
-            ["Requests to other services", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, the HTTP clients of Java and Apache, and OkHttp"],
-            ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail"],
-            ["Not on its own", "Filters, aspects, GraphQL resolvers, functional routes, Quartz jobs, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
+            ["Requests to other services", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, the HTTP clients of Java and Apache, and OkHttp. The path continues in the controller of another module if exactly one matches."],
+            ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail. For Kafka, RabbitMQ, JMS, SQS, and Pulsar, the path continues in the project's own listeners of that topic or queue."],
+            ["Not on its own", "Aspects, GraphQL resolvers, functional routes, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
           ],
         },
@@ -134,8 +135,8 @@ const en: HavenHelpPageContent = {
         },
         { id: "code", type: "image", ...shot("en", "code", "The map on the left and OrderController.java open on the right at the selected method.", "Code opens beside the map.") },
         { id: "event", type: "image", ...shot("en", "event", "The path of POST /api/orders/{orderId}/ship. A line labeled event leads from OrderServiceImpl.ship to OrderShippedListener.onShipped, and on to the SQL that updates orders.", "The service publishes an event, and the path continues in its listener.") },
-        { id: "external", type: "image", ...shot("en", "external", "The path of POST /api/orders/{orderId}/cancel. Next to the mappers, OrderServiceImpl.cancel leads to PaymentClient.refund and KafkaTemplate.send, both marked as external calls.", "Canceling an order also calls the payment service and sends a message to the order-canceled topic.") },
-        { id: "external-limits", type: "note", title: "Addresses of other services", text: "Addresses and topics are shown as far as the source tells them. A value from a configuration file stays as its placeholder, such as ${payment.url}." },
+        { id: "external", type: "image", ...shot("en", "external", "The path of POST /api/orders/{orderId}/cancel. Next to the mappers, OrderServiceImpl.cancel leads to PaymentClient.refund and KafkaTemplate.send, both marked as external calls. From KafkaTemplate.send the path goes on to OrderCanceledListener.onCanceled.", "Canceling an order also calls the payment service and sends a message. The path continues in the listener of the order-canceled topic.") },
+        { id: "external-limits", type: "note", title: "Addresses of other services", text: "Addresses and topics are shown as far as the source tells them. A value from a configuration file stays as its placeholder, such as ${payment.url}. If the source doesn't tell the name of a topic, or several services match a request, the path ends there." },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
     },
@@ -158,7 +159,7 @@ const en: HavenHelpPageContent = {
           ],
         },
         { id: "search-image", type: "image", ...shot("en", "search", "Search results for selectOrder, with the APIs that use the mapper method listed in the details.", "Three APIs use this mapper method.") },
-        { id: "table-image", type: "image", ...shot("en", "table", "The orders table in the details, with the APIs that write to it, the APIs that only read it, and the SQL statements that use it.", "Three APIs and a scheduled job write to the orders table, and two APIs only read it.") },
+        { id: "table-image", type: "image", ...shot("en", "table", "The orders table in the details, with the APIs that write to it, the APIs that only read it, and the SQL statements that use it.", "Three APIs, a message listener, and a scheduled job write to the orders table, and two APIs only read it.") },
         { id: "menu-image", type: "image", ...shot("en", "context-menu", "The editor's context menu on a Java method, with Show in Code Map at the top.", "Show in Code Map in the editor's context menu.") },
         { id: "table-relation", type: "paragraph", text: "Saving or deleting a JPA entity can change other tables too, through a cascade, a join table, or an element collection. Those tables are marked “through a relation”." },
         { id: "table-limits", type: "note", title: "What table search can miss", text: "A table name that is put together while the program runs is marked as uncertain. For MyBatis-Plus, a table prefix set in the configuration isn't added to the name, and tables joined in a wrapper aren't found. For JPA, changes saved without a call to save aren't found." },
@@ -183,7 +184,7 @@ const en: HavenHelpPageContent = {
             { id: "others", title: "Not followed", body: "Changed files that Code Map doesn’t read, such as pom.xml or application.yml. Check yourself what they affect." },
           ],
         },
-        { id: "limits", type: "note", title: "What it needs, and what it can miss", text: "The project has to be in a Git repository, Git has to be installed, and you have to trust the folder. A changed constant is followed only within its own class. Changes to filters, interceptors, and @ControllerAdvice classes are listed as changed code but aren’t linked to APIs." },
+        { id: "limits", type: "note", title: "What it needs, and what it can miss", text: "The project has to be in a Git repository, Git has to be installed, and you have to trust the folder. A changed constant is followed only within its own class. A changed filter or interceptor is listed itself, but not the APIs it runs on. Changes to @ControllerAdvice classes are listed as changed code but aren’t linked to APIs." },
       ],
       ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
     },
@@ -193,8 +194,8 @@ const en: HavenHelpPageContent = {
       label: "Fill in gaps",
       title: "Fill in gaps with a coding agent",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Some code runs without anything in the source calling it directly, such as a filter or a Quartz job. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
-        { id: "before", type: "image", ...shot("en", "gaps", "The Gaps tab before anything is filled in, with a short explanation, the Fill in with an agent button, and the open gaps.", "Before: three open gaps.") },
+        { id: "summary", type: "paragraph", text: "Some code runs without anything in the source calling it directly, such as an aspect. The Gaps tab lists these methods along with uncertain connections and files that couldn't be read. A coding agent can read the code and add what's missing." },
+        { id: "before", type: "image", ...shot("en", "gaps", "The Gaps tab before anything is filled in, with a short explanation, the Fill in with an agent button, and the open gaps.", "Before: two open gaps, each with a ✓ button for “nothing to add”.") },
         {
           id: "steps",
           type: "steps",
@@ -205,8 +206,8 @@ const en: HavenHelpPageContent = {
             { id: "confirm", title: "Check and confirm", body: "New entries are marked “to confirm”. Pick one, compare it with the line of code it's based on, and select I checked the code. Agents can miss something or judge it differently the next time, so this check matters." },
           ],
         },
-        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with two entries to confirm and one method that needs nothing. The details show the evidence and the I checked the code button beside the Java file.", "After: Claude Code added the filter and the Quartz job, and noted that nothing calls the import. Here the filter is waiting to be confirmed.") },
-        { id: "nothing", type: "note", title: "Places that need nothing", text: "Where there is nothing to add, such as a method nobody calls anymore, the agent notes the reason. These are listed under Looked at, nothing to add, and aren’t counted as gaps unless their code changes." },
+        { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with one entry to confirm and one method that needs nothing. The details show the evidence and the I checked the code button beside the Java file, and the map shows the added connection as a thick line.", "After: Claude Code connected the aspect to the method it runs after, and noted that nothing calls the import. The connection is waiting to be confirmed.") },
+        { id: "nothing", type: "note", title: "Places that need nothing", text: "Where there is nothing to add, such as a method nobody calls anymore, the agent notes the reason. These are listed under Looked at, nothing to add, and aren’t counted as gaps unless their code changes. If you know the code yourself, select the ✓ button of a gap to note the same, with a reason if you like. The arrow button in that list takes a note back." },
         { id: "stale", type: "note", title: "When the code changes later", text: "If the code behind an entry changes, Code Map marks the entry “needs another look” and lists it under Gaps again." },
         { id: "data", type: "warning", title: "Your agent has its own terms", text: "Code Map itself sends nothing, but the agent you start reads your code and may send it to its provider. Check that you're allowed to use it on the project." },
       ],
@@ -237,7 +238,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Tool", "What it does"],
           rows: [
-            ["list_endpoints", "Lists the APIs, scheduled jobs, message listeners, and startup code"],
+            ["list_endpoints", "Lists the APIs, scheduled jobs, message listeners, filters, interceptors, and startup code"],
             ["trace_endpoint", "Shows the path of an API, the tables it uses, and its calls to other services"],
             ["find_usages", "Finds the APIs that use a class, method, SQL statement, or table"],
             ["find_impact", "Finds the APIs that changed code affects"],
@@ -295,7 +296,7 @@ const en: HavenHelpPageContent = {
           items: [
             { id: "local", title: "Runs locally", body: "Your code is analyzed on your computer. The extension makes no network requests and needs no account." },
             { id: "source", title: "Your source stays as it is", body: "The only file Code Map writes in your project is .codemap/links.json, and only when something is added, confirmed, or removed. The Changes tab runs Git on your computer to read earlier versions of your files and changes nothing in the repository." },
-            { id: "usage", title: "A local usage log", body: "When you open a file from the map, look up a method, or confirm an entry, the extension records the time, the action, and a short code that stands for the project. The log contains no names or paths and is never sent. You can delete usage.jsonl in the extension's storage folder at any time." },
+            { id: "usage", title: "A local usage log", body: "When you open a file from the map, look up a method, confirm an entry, or note that a gap needs nothing, the extension records the time, the action, and a short code that stands for the project. The log contains no names or paths and is never sent. You can delete usage.jsonl in the extension's storage folder at any time." },
             { id: "trust", title: "Untrusted folders", body: "In a workspace you haven't trusted, you can still view the map, but changes aren't compared, agents and external editors aren't started, and the MCP server isn't offered." },
           ],
         },
@@ -363,14 +364,15 @@ const ko: HavenHelpPageContent = {
       label: "소개",
       title: "API에서 SQL까지 한 번에 따라가기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL, 테이블을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 다른 서비스 호출과 보내는 메시지도 경로에 나옵니다. 스케줄러, 메시지 리스너, 시작할 때 실행되는 코드는 API와 같은 목록에 있습니다." },
+        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL, 테이블을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 다른 서비스 호출과 보내는 메시지도 경로에 나옵니다. 메시지를 받는 리스너나 호출하는 서비스가 같은 프로젝트에 있으면 경로가 그리로 이어집니다. 스케줄러, 메시지 리스너, 필터, 인터셉터, 시작할 때 실행되는 코드는 API와 같은 목록에 있습니다." },
         {
           id: "support",
           type: "table",
           columns: ["구분", "지원 범위"],
           rows: [
             ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등). 상수로 쓴 경로도 읽습니다."],
-            ["스케줄러", "@Scheduled가 붙은 메서드"],
+            ["스케줄러", "@Scheduled가 붙은 메서드와 Quartz 작업. Quartz 작업은 소스에서 알 수 있으면 실행 시각도 표시"],
+            ["필터와 인터셉터", "데이터에 닿는 서블릿·Spring Security·WebFlux 필터와 HandlerInterceptor. 어느 요청에 실행되는지는 소스만으로 확실하지 않아 목록에 따로 나옵니다."],
             ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
             ["시작할 때 실행되는 코드", "@PostConstruct, ApplicationRunner, CommandLineRunner, InitializingBean, SmartInitializingSingleton"],
             ["애플리케이션 이벤트", "publishEvent에서 @EventListener, @TransactionalEventListener, ApplicationListener로 이어지는 연결"],
@@ -378,9 +380,9 @@ const ko: HavenHelpPageContent = {
             ["트랜잭션", "메서드와 클래스의 @Transactional. 경로의 항목마다 표시합니다."],
             ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, Spring Data Repository, JdbcTemplate, EntityManager"],
             ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. 컬럼은 다루지 않습니다."],
-            ["다른 서비스 호출", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Java와 Apache의 HTTP 클라이언트, OkHttp"],
-            ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일"],
-            ["자동으로 찾지 못하는 것", "필터, AOP, GraphQL 리졸버, 함수형 라우트, Quartz 작업, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
+            ["다른 서비스 호출", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, Java와 Apache의 HTTP 클라이언트, OkHttp. 다른 모듈에 맞는 컨트롤러가 하나뿐이면 경로가 그리로 이어집니다."],
+            ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일. Kafka, RabbitMQ, JMS, SQS, Pulsar는 프로젝트 안에서 그 토픽이나 큐를 받는 리스너로 경로가 이어집니다."],
+            ["자동으로 찾지 못하는 것", "AOP, GraphQL 리졸버, 함수형 라우트, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
           ],
         },
@@ -451,8 +453,8 @@ const ko: HavenHelpPageContent = {
         },
         { id: "code", type: "image", ...shot("ko", "code", "왼쪽에 지도, 오른쪽에 고른 메서드 위치로 열린 OrderController.java", "코드는 지도 옆에 열립니다.") },
         { id: "event", type: "image", ...shot("ko", "event", "POST /api/orders/{orderId}/ship의 경로. OrderServiceImpl.ship에서 ‘이벤트’가 적힌 선이 OrderShippedListener.onShipped로 이어지고, orders를 수정하는 SQL까지 닿습니다.", "서비스가 이벤트를 발행하면, 경로는 그 이벤트를 받는 리스너로 이어집니다.") },
-        { id: "external", type: "image", ...shot("ko", "external", "POST /api/orders/{orderId}/cancel의 경로. OrderServiceImpl.cancel에서 Mapper들과 함께 ‘외부 호출’로 표시된 PaymentClient.refund와 KafkaTemplate.send로 이어집니다.", "주문을 취소하면 결제 서비스를 호출하고 order-canceled 토픽으로 메시지도 보냅니다.") },
-        { id: "external-limits", type: "note", title: "다른 서비스의 주소", text: "주소와 토픽은 소스에서 알 수 있는 만큼만 보여 줍니다. 설정 파일에서 읽는 값은 ${payment.url}처럼 자리 표시 그대로 나옵니다." },
+        { id: "external", type: "image", ...shot("ko", "external", "POST /api/orders/{orderId}/cancel의 경로. OrderServiceImpl.cancel에서 Mapper들과 함께 ‘외부 호출’로 표시된 PaymentClient.refund와 KafkaTemplate.send로 이어지고, KafkaTemplate.send에서 OrderCanceledListener.onCanceled로 이어집니다.", "주문을 취소하면 결제 서비스를 호출하고 메시지도 보냅니다. 경로는 order-canceled 토픽을 받는 리스너로 이어집니다.") },
+        { id: "external-limits", type: "note", title: "다른 서비스의 주소", text: "주소와 토픽은 소스에서 알 수 있는 만큼만 보여 줍니다. 설정 파일에서 읽는 값은 ${payment.url}처럼 자리 표시 그대로 나옵니다. 토픽 이름을 소스에서 알 수 없거나 요청에 맞는 서비스가 여럿이면 경로는 거기서 끝납니다." },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
     },
@@ -475,7 +477,7 @@ const ko: HavenHelpPageContent = {
           ],
         },
         { id: "search-image", type: "image", ...shot("ko", "search", "selectOrder 검색 결과와, 상세에 나온 이 Mapper 메서드를 거치는 API 목록", "이 Mapper 메서드를 거치는 API는 세 개입니다.") },
-        { id: "table-image", type: "image", ...shot("ko", "table", "상세에 나온 orders 테이블. 쓰는 API, 읽기만 하는 API, 사용하는 SQL이 나뉘어 있습니다.", "orders 테이블에 쓰는 것은 API 세 개와 스케줄러 하나이고, API 두 개는 읽기만 합니다.") },
+        { id: "table-image", type: "image", ...shot("ko", "table", "상세에 나온 orders 테이블. 쓰는 API, 읽기만 하는 API, 사용하는 SQL이 나뉘어 있습니다.", "orders 테이블에 쓰는 것은 API 세 개와 메시지 리스너 하나, 스케줄러 하나이고, API 두 개는 읽기만 합니다.") },
         { id: "menu-image", type: "image", ...shot("ko", "context-menu", "Java 메서드의 우클릭 메뉴 맨 위에 있는 ‘Code Map에서 보기’", "편집기 우클릭 메뉴의 ‘Code Map에서 보기’입니다.") },
         { id: "table-relation", type: "paragraph", text: "JPA 엔티티를 저장하거나 지우면 연쇄 저장·삭제(cascade)나 조인 테이블, 컬렉션 테이블을 통해 다른 테이블도 바뀔 수 있습니다. 이런 테이블에는 ‘연관 관계로’라고 표시합니다." },
         { id: "table-limits", type: "note", title: "테이블 찾기에서 빠질 수 있는 것", text: "실행할 때 정해지는 테이블 이름은 ‘불확실’로 표시합니다. MyBatis-Plus는 설정 파일에 지정한 테이블 접두사를 이름에 붙이지 않고, 래퍼 안에서 조인한 테이블은 찾지 못합니다. JPA는 save를 호출하지 않고 저장되는 변경을 찾지 못합니다." },
@@ -500,7 +502,7 @@ const ko: HavenHelpPageContent = {
             { id: "others", title: "따라가지 못한 파일", body: "pom.xml이나 application.yml처럼 Code Map이 읽지 않는 파일입니다. 영향은 직접 확인하세요." },
           ],
         },
-        { id: "limits", type: "note", title: "필요한 것과 빠질 수 있는 것", text: "Git이 설치되어 있고, 프로젝트가 Git 저장소 안에 있으며, 폴더를 신뢰한 상태여야 합니다. 상수를 바꾸면 그 클래스 안에서만 영향을 따라갑니다. 필터, 인터셉터, @ControllerAdvice 클래스의 변경은 바뀐 코드에는 나오지만 API와 연결되지는 않습니다." },
+        { id: "limits", type: "note", title: "필요한 것과 빠질 수 있는 것", text: "Git이 설치되어 있고, 프로젝트가 Git 저장소 안에 있으며, 폴더를 신뢰한 상태여야 합니다. 상수를 바꾸면 그 클래스 안에서만 영향을 따라갑니다. 필터나 인터셉터를 바꾸면 그 항목은 나오지만, 그것이 실행되는 API는 나오지 않습니다. @ControllerAdvice 클래스의 변경은 바뀐 코드에는 나오지만 API와 연결되지는 않습니다." },
       ],
       ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
     },
@@ -510,8 +512,8 @@ const ko: HavenHelpPageContent = {
       label: "빈 곳 채우기",
       title: "에이전트로 빈 곳 채우기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "필터나 Quartz 작업처럼, 소스에서 직접 호출하는 곳이 보이지 않는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
-        { id: "before", type: "image", ...shot("ko", "gaps", "채우기 전의 빈 곳 탭. 안내 문구와 ‘에이전트로 채우기’ 버튼, 빈 곳 목록이 보입니다.", "채우기 전: 빈 곳이 세 개 있습니다.") },
+        { id: "summary", type: "paragraph", text: "AOP처럼, 소스에서 직접 호출하는 곳이 보이지 않는 코드가 있습니다. ‘빈 곳’ 탭에는 이런 메서드와 확실하지 않은 연결, 다 읽지 못한 파일이 나옵니다. 코딩 에이전트에게 맡기면 코드를 읽고 빠진 연결을 채워 줍니다." },
+        { id: "before", type: "image", ...shot("ko", "gaps", "채우기 전의 빈 곳 탭. 안내 문구와 ‘에이전트로 채우기’ 버튼, 빈 곳 목록이 보입니다.", "채우기 전: 빈 곳이 두 개 있고, 옆에 ‘넣을 것 없음’을 기록하는 ✓ 버튼이 있습니다.") },
         {
           id: "steps",
           type: "steps",
@@ -522,8 +524,8 @@ const ko: HavenHelpPageContent = {
             { id: "confirm", title: "근거를 보고 확인하기", body: "새로 추가된 항목에는 ‘확인 필요’가 붙습니다. 항목을 골라 근거가 된 코드와 비교한 뒤 ‘코드를 보고 확인함’을 누릅니다. 에이전트도 빠뜨리거나 실행할 때마다 다르게 판단할 수 있으니 꼭 확인하세요." },
           ],
         },
-        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 두 개와 넣을 것이 없는 메서드 하나가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다.", "채운 뒤: Claude Code가 필터와 Quartz 작업을 추가하고, 가져오기 메서드는 부르는 곳이 없다고 적었습니다. 필터가 확인을 기다리고 있습니다.") },
-        { id: "nothing", type: "note", title: "넣을 것이 없는 곳", text: "이제 아무도 부르지 않는 메서드처럼 넣을 것이 없는 곳은 에이전트가 이유를 적어 둡니다. ‘확인했고 넣을 것 없음’에 따로 나오고, 코드가 바뀌기 전까지 빈 곳으로 세지 않습니다." },
+        { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 하나와 넣을 것이 없는 메서드 하나가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다. 지도에는 추가된 연결이 굵은 선으로 나옵니다.", "채운 뒤: Claude Code가 Aspect를 그것이 실행되는 메서드에 잇고, 가져오기 메서드는 부르는 곳이 없다고 적었습니다. 추가된 연결이 확인을 기다리고 있습니다.") },
+        { id: "nothing", type: "note", title: "넣을 것이 없는 곳", text: "이제 아무도 부르지 않는 메서드처럼 넣을 것이 없는 곳은 에이전트가 이유를 적어 둡니다. ‘확인했고 넣을 것 없음’에 따로 나오고, 코드가 바뀌기 전까지 빈 곳으로 세지 않습니다. 직접 확인한 곳은 빈 곳 옆의 ✓ 버튼으로 같은 기록을 남길 수 있고, 이유는 적지 않아도 됩니다. 그 목록의 화살표 버튼을 누르면 되돌립니다." },
         { id: "stale", type: "note", title: "나중에 코드가 바뀌면", text: "근거가 된 코드가 바뀌면 그 항목에 ‘재확인 필요’가 붙고 ‘빈 곳’에 다시 나옵니다." },
         { id: "data", type: "warning", title: "에이전트의 데이터 정책은 따로 확인하세요", text: "Code Map은 아무것도 전송하지 않지만, 에이전트는 코드를 읽어 자신의 서비스로 보낼 수 있습니다. 해당 프로젝트에 써도 되는지 먼저 확인하세요." },
       ],
@@ -554,7 +556,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["도구", "하는 일"],
           rows: [
-            ["list_endpoints", "API, 스케줄러, 메시지 리스너, 시작할 때 실행되는 코드 목록 조회"],
+            ["list_endpoints", "API, 스케줄러, 메시지 리스너, 필터, 인터셉터, 시작할 때 실행되는 코드 목록 조회"],
             ["trace_endpoint", "API 하나의 경로와 사용하는 테이블, 다른 서비스 호출 조회"],
             ["find_usages", "클래스, 메서드, SQL, 테이블을 쓰는 API 찾기"],
             ["find_impact", "바뀐 코드가 영향을 주는 API 찾기"],
@@ -612,7 +614,7 @@ const ko: HavenHelpPageContent = {
           items: [
             { id: "local", title: "내 PC에서만 분석", body: "코드는 내 PC에서 분석합니다. 확장은 네트워크를 쓰지 않으며 계정도 필요 없습니다." },
             { id: "source", title: "소스는 그대로", body: "프로젝트에 쓰는 파일은 .codemap/links.json 하나뿐이고, 항목을 추가·확인·삭제할 때만 바뀝니다. ‘변경’ 탭은 이전 버전을 읽으려고 PC의 Git을 실행하지만 저장소는 바꾸지 않습니다." },
-            { id: "usage", title: "내 PC에 남는 사용 기록", body: "지도에서 파일을 열거나, 메서드를 찾거나, 항목을 확인하면 시각과 동작, 프로젝트를 나타내는 짧은 코드를 PC에 기록합니다. 이름이나 경로는 넣지 않고 전송하지도 않습니다. 확장 저장 폴더의 usage.jsonl은 언제든 지워도 됩니다." },
+            { id: "usage", title: "내 PC에 남는 사용 기록", body: "지도에서 파일을 열거나, 메서드를 찾거나, 항목을 확인하거나, 빈 곳에 넣을 것이 없다고 기록하면 시각과 동작, 프로젝트를 나타내는 짧은 코드를 PC에 기록합니다. 이름이나 경로는 넣지 않고 전송하지도 않습니다. 확장 저장 폴더의 usage.jsonl은 언제든 지워도 됩니다." },
             { id: "trust", title: "신뢰하지 않는 폴더", body: "지도는 볼 수 있지만 변경을 비교하지 않고, 에이전트와 외부 편집기도 실행하지 않습니다. MCP 서버도 제공하지 않습니다." },
           ],
         },
