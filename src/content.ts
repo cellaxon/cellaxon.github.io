@@ -43,7 +43,7 @@ export const copy = {
       },
       groups: {
         vscode: "Tools for VS Code",
-        agents: "Tools for AI agents",
+        agents: "A tool for AI agents",
         rust: "A library for Rust developers",
         preparing: "Coming soon",
       },
@@ -57,11 +57,11 @@ export const copy = {
         statement: "Ask one question. Hear several points of view.",
         points: [
           "Every persona has its own role, voice, and memory.",
-          "Call a name and that persona answers. Each room has its own members and rules.",
+          "Call a persona by name and they answer. Each room has its own members and rules.",
           "Write a decision down and it carries over to new chats.",
-          "It is all plain files on your PC that you can read and edit.",
+          "Personas, rules, and memories are stored as files on your machine that you can read and edit.",
         ],
-        origin: "It began with asking many personas about a single product.",
+        origin: "seogo grew out of asking many personas about a single product.",
         action: "View on GitHub",
         disclaimer: "Tested on Windows and Linux. Answers are written by the AI model you connect, and what it reads may be sent to that AI service.",
         chat: {
@@ -79,7 +79,7 @@ export const copy = {
             { label: "Each persona’s own", items: ["Role", "Voice", "Memory"] },
             { label: "Shared in the room", items: ["Rules", "Members"] },
           ],
-          caption: "An illustrated example.",
+          caption: "An illustrated example. Conversations happen in the AI tool you connect to seogo, such as Claude Code or Cursor.",
         },
       },
       ranvier: {
@@ -174,7 +174,7 @@ export const copy = {
         },
         {
           title: "Local-first",
-          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo keeps plain files on your PC, but what your AI model reads may be sent to that AI service.",
+          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo also keeps its data on your machine, but what your AI model reads may be sent to that AI service.",
         },
         {
           title: "Verifiable",
@@ -245,7 +245,7 @@ export const copy = {
       },
       groups: {
         vscode: "VS Code에서 바로 쓰는 도구",
-        agents: "AI 에이전트를 위한 도구",
+        agents: "AI 에이전트에 연결해 쓰는 도구",
         rust: "Rust 개발자를 위한 라이브러리",
         preparing: "준비 중",
       },
@@ -261,27 +261,27 @@ export const copy = {
           "인물마다 역할과 말투, 기억이 따로 있습니다.",
           "이름을 부르면 그 인물이 답합니다. 방마다 함께할 인물과 규칙을 정합니다.",
           "정한 것을 적어 두면 새 대화에서도 이어 갑니다.",
-          "모두 내 PC의 평범한 파일이라 직접 읽고 고칠 수 있습니다.",
+          "인물, 규칙, 기억은 내 PC에 파일로 저장되어 직접 읽고 고칠 수 있습니다.",
         ],
         origin: "하나의 제품을 두고 여러 인물의 의견을 묻던 일에서 시작했습니다.",
         action: "GitHub에서 보기",
-        disclaimer: "Windows와 Linux에서 시험했습니다. 답은 연결한 AI 모델이 쓰며, 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
+        disclaimer: "Windows와 Linux에서 시험했습니다. 답은 연결한 AI 모델이 작성하며, 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
         chat: {
           room: "방: 제품 회의",
           question: "소라, 벤, 서랑이, 새 가입 화면 어때?",
           mockup: ["가입하기", "이메일로 계속", "Google로 계속", "Apple로 계속"],
           answers: [
             { persona: "sora", name: "소라", role: "디자이너", line: "세 버튼이 똑같이 생겨서 어디를 누를지 헷갈려요. 하나만 크게 두면 어때요?" },
-            { persona: "ben", name: "벤", role: "엔지니어", line: "Google 로그인이 실패하면 어디로 가죠? 그 길부터 정해야 해요." },
+            { persona: "ben", name: "벤", role: "엔지니어", line: "Google 로그인이 실패하면 어디로 가죠? 그 흐름부터 정해야 해요." },
             { persona: "seorangi", name: "서랑이", role: "사서", line: "정하면 이유까지 적어 둬. 적지 않은 건 사라져." },
           ],
           followUp: "소라, 그럼 어떤 버튼을 크게 할까?",
           followUpAnswer: { persona: "sora", name: "소라", role: "디자이너", line: "이메일이요. 나머지 둘은 아래에 작게 둘게요." },
           traits: [
             { label: "인물마다 따로", items: ["역할", "말투", "기억"] },
-            { label: "방에서 함께", items: ["규칙", "함께하는 사람"] },
+            { label: "방에서 함께", items: ["규칙", "참여 인물"] },
           ],
-          caption: "사용 예를 그린 그림입니다.",
+          caption: "사용 예를 그린 그림입니다. 대화는 Claude Code나 Cursor처럼 seogo를 연결한 AI 도구에서 합니다.",
         },
       },
       ranvier: {
@@ -376,7 +376,7 @@ export const copy = {
         },
         {
           title: "데이터는 내 PC에",
-          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)와, 사용자가 켠 WSL 배포판의 Docker Engine으로 동작합니다. 네트워크는 이미지를 받거나 새 버전을 확인할 때처럼 사용자가 시작한 작업에만 씁니다. seogo도 내 PC에 평범한 파일로 보관하지만, 연결한 AI 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
+          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)와, 사용자가 켠 WSL 배포판의 Docker Engine으로 동작합니다. 네트워크는 이미지를 받거나 새 버전을 확인할 때처럼 사용자가 시작한 작업에만 씁니다. seogo도 데이터를 사용자의 PC에 보관하지만, 연결한 AI 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
         },
         {
           title: "확인할 수 있게",

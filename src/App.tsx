@@ -38,13 +38,13 @@ const languageMetadata = {
     path: "/",
     locale: "en_US",
     title: "CELLAXON — Complex systems, made visible.",
-    description: "CELLAXON builds developer tools that make Git activity, API code paths, local containers, and workflows easy to inspect and verify, plus seogo, a place to hear from several AI personas.",
+    description: "CELLAXON builds developer tools for Git activity, API paths, local containers, and workflows, plus seogo, a place to hear from several AI personas.",
   },
   ko: {
     path: "/ko/",
     locale: "ko_KR",
     title: "CELLAXON — 복잡한 시스템을 한눈에.",
-    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 워크플로를 직접 확인하고 검증할 수 있는 개발자 도구와, 여러 AI 인물에게 의견을 듣는 seogo를 만듭니다.",
+    description: "CELLAXON은 Git 활동 이력, API 경로, 로컬 컨테이너, 워크플로를 직접 확인하고 검증할 수 있는 개발자 도구와 여러 AI 인물에게 의견을 듣는 seogo를 만듭니다.",
   },
 } as const;
 
