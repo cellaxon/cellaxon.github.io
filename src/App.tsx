@@ -20,6 +20,10 @@ import { keepTogether } from "./text";
 const CONTACT_EMAIL = "contact@cellaxon.com";
 const GITHUB_URL = "https://github.com/cellaxon";
 const SEOGO_URL = "https://github.com/cellaxon/seogo";
+const SEOGO_START_URL = {
+  en: `${SEOGO_URL}/blob/main/README.md#start-in-orca`,
+  ko: `${SEOGO_URL}/blob/main/README.ko.md#orca에서-시작하기`,
+};
 const RANVIER_URL = "https://ranvier.studio/";
 const DEVPULSE_URL = "https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse";
 const DEVPULSE_OPENVSX_URL = "https://open-vsx.org/extension/cellaxon/cellaxon-devpulse";
@@ -638,6 +642,7 @@ function Products({ language }: { language: Language }) {
               <>
                 <p className="product-origin">{seogo.origin}</p>
                 <div className="product-links">
+                  <ExternalLink href={SEOGO_START_URL[language]}>{seogo.startAction}</ExternalLink>
                   <ExternalLink href={SEOGO_URL}>{seogo.action}</ExternalLink>
                 </div>
                 <p className="product-disclaimer">{seogo.disclaimer}</p>

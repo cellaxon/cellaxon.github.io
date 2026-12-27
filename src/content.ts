@@ -43,7 +43,7 @@ export const copy = {
       },
       groups: {
         vscode: "Tools for VS Code",
-        agents: "A tool for AI agents",
+        agents: "A tool for Orca",
         rust: "A library for Rust developers",
         preparing: "Coming soon",
       },
@@ -56,14 +56,16 @@ export const copy = {
         subtitle: "A place to hear from several AI personas (MCP server)",
         statement: "Ask one question. Hear several points of view.",
         points: [
-          "Every persona has its own role, voice, and memory.",
+          "Every persona has their own role, voice, and memory.",
+          "In Orca, each chat is a room, and you can call a persona by clicking a face in the side panel.",
           "Call a persona by name and they answer. Each room has its own members and rules.",
           "Write a decision down and it carries over to new chats.",
           "Personas, rules, and memories are stored as files on your machine that you can read and edit.",
         ],
         origin: "seogo grew out of asking many personas about a single product.",
+        startAction: "Start in Orca",
         action: "View on GitHub",
-        disclaimer: "Tested on Windows and Linux. Answers are written by the AI model you connect, and what it reads may be sent to that AI service.",
+        disclaimer: "Built for Orca. It is designed to connect to other AI tools that support MCP, but that is not fully tested, and some features work only in Orca. Orca is not a CELLAXON product. Tested on Windows and Linux. Answers are written by the AI model you connect, and what it reads may be sent to that AI service.",
         chat: {
           room: "Room: Product review",
           question: "Sora, Ben, Seorangi, what do you think of the new sign-up page?",
@@ -79,7 +81,7 @@ export const copy = {
             { label: "Each persona’s own", items: ["Role", "Voice", "Memory"] },
             { label: "Shared in the room", items: ["Rules", "Members"] },
           ],
-          caption: "An illustrated example. Conversations happen in the AI tool you connect to seogo, such as Claude Code or Cursor.",
+          caption: "An illustrated example. Conversations happen in Orca chats connected to seogo.",
         },
       },
       ranvier: {
@@ -245,7 +247,7 @@ export const copy = {
       },
       groups: {
         vscode: "VS Code에서 바로 쓰는 도구",
-        agents: "AI 에이전트에 연결해 쓰는 도구",
+        agents: "Orca와 함께 쓰는 도구",
         rust: "Rust 개발자를 위한 라이브러리",
         preparing: "준비 중",
       },
@@ -259,13 +261,15 @@ export const copy = {
         statement: "하나를 물으면, 여러 인물이 저마다의 눈으로 답합니다.",
         points: [
           "인물마다 역할과 말투, 기억이 따로 있습니다.",
+          "Orca에서는 채팅 하나가 방 하나가 되고, 옆 패널에서 얼굴을 눌러 부를 수 있습니다.",
           "이름을 부르면 그 인물이 답합니다. 방마다 함께할 인물과 규칙을 정합니다.",
           "정한 것을 적어 두면 새 대화에서도 이어 갑니다.",
           "인물, 규칙, 기억은 내 PC에 파일로 저장되어 직접 읽고 고칠 수 있습니다.",
         ],
         origin: "하나의 제품을 두고 여러 인물의 의견을 묻던 일에서 시작했습니다.",
+        startAction: "Orca에서 시작하기",
         action: "GitHub에서 보기",
-        disclaimer: "Windows와 Linux에서 시험했습니다. 답은 연결한 AI 모델이 작성하며, 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
+        disclaimer: "Orca에 맞춰 만들었습니다. MCP를 지원하는 다른 AI 도구에도 연결할 수 있게 했지만 충분히 시험하지 않았고, 일부 기능은 Orca에서만 됩니다. Orca는 CELLAXON의 제품이 아닙니다. Windows와 Linux에서 시험했습니다. 답은 연결한 AI 모델이 작성하며, 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
         chat: {
           room: "방: 제품 회의",
           question: "소라, 벤, 서랑이, 새 가입 화면 어때?",
@@ -281,7 +285,7 @@ export const copy = {
             { label: "인물마다 따로", items: ["역할", "말투", "기억"] },
             { label: "방에서 함께", items: ["규칙", "참여 인물"] },
           ],
-          caption: "사용 예를 그린 그림입니다. 대화는 Claude Code나 Cursor처럼 seogo를 연결한 AI 도구에서 합니다.",
+          caption: "사용 예를 그린 그림입니다. 대화는 seogo를 연결한 Orca의 채팅에서 합니다.",
         },
       },
       ranvier: {
