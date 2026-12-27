@@ -60,4 +60,16 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://cellaxon.com/ko/products/code-map/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cellaxon.com/products/code-map/" />
   </url>
+  <url>
+    <loc>https://cellaxon.com/products/seogo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cellaxon.com/products/seogo/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cellaxon.com/ko/products/seogo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cellaxon.com/products/seogo/" />
+  </url>
+  <url>
+    <loc>https://cellaxon.com/ko/products/seogo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cellaxon.com/products/seogo/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://cellaxon.com/ko/products/seogo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cellaxon.com/products/seogo/" />
+  </url>
 </urlset>

@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, EnvelopeSimple, MagnifyingGlassPlus, ShieldCheck, X } from "@phosphor-icons/react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, EnvelopeSimple, MagnifyingGlassPlus, ShieldCheck, X } from "@phosphor-icons/react";
 import type { HavenHelpBlock, HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "./content";
 import { keepTogether } from "../text";
 
@@ -13,7 +13,7 @@ export type HelpProduct = {
   /** Anchor of the product on the home page, for the "back" link. */
   overviewAnchor: string;
   icon: string;
-  heroImage: Record<HavenHelpLanguage, { src: string; width: number; height: number }>;
+  heroImage: Record<HavenHelpLanguage, { src: string; width: number; height: number; srcSet?: string; sizes?: string }>;
   mailSubject: Localized;
   /** Section that ends with the contact button. */
   contactSectionId: string;
@@ -51,6 +51,47 @@ function currentSectionHash() {
 }
 
 type ZoomLabels = { zoomLabel: string; closeLabel: string };
+type BlockLabels = ZoomLabels & { sendLabel?: string; copyLabel?: string; copiedLabel?: string };
+
+function CopyButton({ text, labels }: { text: string; labels: BlockLabels }) {
+  // Copying needs JavaScript, so the button is added after the page has started.
+  const [ready, setReady] = useState(false);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+  if (!ready) return null;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      // Without permission to the clipboard the text can still be selected by hand.
+    }
+  };
+
+  return (
+    <button type="button" className="help-copy-button" onClick={copy}>
+      {copied ? <Check aria-hidden="true" weight="bold" /> : <Copy aria-hidden="true" weight="bold" />}
+      <span aria-live="polite">{copied ? labels.copiedLabel : labels.copyLabel}</span>
+    </button>
+  );
+}
+
+/** Text to copy: a sentence for a chat, or a command when it has a language. */
+function CopyBlock({ text, caption, language, labels }: { text: string; caption?: string; language?: string; labels: BlockLabels }) {
+  return (
+    <figure className={`help-code-block help-copy-block${language ? "" : " help-send-block"}`}>
+      <figcaption>{caption}</figcaption>
+      <CopyButton text={text} labels={labels} />
+      <pre><code data-language={language}>{text}</code></pre>
+    </figure>
+  );
+}
 
 // A screenshot that opens enlarged in a modal dialog. The native <dialog> traps focus, closes on Escape
 // and returns focus to the button that opened it.
@@ -67,7 +108,7 @@ function ZoomableImage({ image, labels, className }: { image: HavenHelpImage; la
         aria-label={`${labels.zoomLabel}: ${image.alt}`}
         onClick={() => dialogRef.current?.showModal()}
       >
-        <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" />
+        <img src={image.src} srcSet={image.srcSet} sizes={image.sizes} alt="" width={image.width} height={image.height} loading="lazy" />
         <span className="help-zoom-badge" aria-hidden="true">
           <MagnifyingGlassPlus weight="bold" />
         </span>
@@ -110,7 +151,7 @@ function rowHeader(text: string) {
   return text.split(/(?<=\.)/).map((part, index) => <Fragment key={index}>{index > 0 ? <wbr /> : null}{part}</Fragment>);
 }
 
-function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabels }) {
+function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: BlockLabels }) {
   switch (block.type) {
     case "paragraph":
       return <p className="help-section-intro">{block.text}</p>;
@@ -134,6 +175,7 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
               <li key={item.id}>
                 <h4>{keepTogether(item.title)}</h4>
                 <p>{item.body}</p>
+                {item.send ? <CopyBlock text={item.send} caption={labels.sendLabel} labels={labels} /> : null}
                 {item.image ? <ZoomableImage image={item.image} labels={labels} className="help-step-image" /> : null}
               </li>
             ))}
@@ -149,6 +191,7 @@ function HelpBlock({ block, labels }: { block: HavenHelpBlock; labels: ZoomLabel
         </aside>
       );
     case "code":
+      if (block.copy) return <CopyBlock text={block.code} caption={block.caption} language={block.language} labels={labels} />;
       return (
         <figure className="help-code-block">
           {block.caption ? <figcaption>{block.caption}</figcaption> : null}
@@ -216,7 +259,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
 
       <main id="help-content">
         <section className="help-hero">
-          <div className="shell help-hero-inner">
+          <div className={`shell help-hero-inner${heroImage.height > heroImage.width ? " help-hero-tall" : ""}`}>
             <div className="help-hero-copy">
               <div className="help-product-mark">
                 <img src={product.icon} alt="" width="80" height="80" />
@@ -237,7 +280,7 @@ export default function HavenHelpApp({ product, language }: { product: HelpProdu
               ) : null}
             </div>
             <figure className="help-hero-media">
-              <img src={heroImage.src} alt={content.hero.mediaAlt} width={heroImage.width} height={heroImage.height} />
+              <img src={heroImage.src} srcSet={heroImage.srcSet} sizes={heroImage.sizes} alt={content.hero.mediaAlt} width={heroImage.width} height={heroImage.height} />
             </figure>
           </div>
         </section>

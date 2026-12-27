@@ -17,6 +17,9 @@ export type HavenHelpImage = {
   alt: string;
   width: number;
   height: number;
+  /** Smaller files for narrow screens. The enlarged view always opens `src`. */
+  srcSet?: string;
+  sizes?: string;
   caption?: string;
 };
 
@@ -24,6 +27,8 @@ export type HavenHelpStep = {
   id: string;
   title: string;
   body: string;
+  /** A sentence to send as it is, shown with a copy button. */
+  send?: string;
   image?: HavenHelpImage;
 };
 
@@ -35,7 +40,7 @@ export type HavenHelpBlock =
   | (HavenHelpBlockBase & { type: "steps"; title: string; items: readonly HavenHelpStep[] })
   | (HavenHelpBlockBase & { type: "note"; title: string; text: string })
   | (HavenHelpBlockBase & { type: "warning"; title: string; text: string })
-  | (HavenHelpBlockBase & { type: "code"; code: string; language?: string; caption?: string })
+  | (HavenHelpBlockBase & { type: "code"; code: string; language?: string; caption?: string; copy?: boolean })
   | (HavenHelpBlockBase & HavenHelpImage & { type: "image" })
   // The first cell of each row is its header and must be unique within the table.
   | (HavenHelpBlockBase & { type: "table"; columns: readonly string[]; rows: readonly (readonly string[])[] });
@@ -76,6 +81,10 @@ export type HavenHelpPageContent = {
     contactLabel: string;
     zoomLabel: string;
     closeLabel: string;
+    // For pages with text to copy.
+    sendLabel?: string;
+    copyLabel?: string;
+    copiedLabel?: string;
   };
   hero: HavenHelpHero;
   boundary: HavenHelpBoundary;

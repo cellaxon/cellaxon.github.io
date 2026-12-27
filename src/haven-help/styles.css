@@ -813,3 +813,66 @@ html[lang="ko"] .help-section-label {
     min-width: 520px;
   }
 }
+
+/* A lead picture taller than it is wide: the title stays at the top instead of the middle. */
+.help-hero-tall {
+  align-items: start;
+}
+
+.help-hero-tall .help-hero-media {
+  background: var(--color-white);
+}
+
+.help-copy-block {
+  position: relative;
+  margin: 14px 0 4px;
+}
+
+/* Keeps the caption clear of the copy button, which appears once the page has started. */
+.help-copy-block figcaption {
+  min-height: 48px;
+  padding: 12px 124px 12px 18px;
+}
+
+.help-copy-button {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.help-copy-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.help-copy-button:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.help-copy-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.help-send-block code {
+  font-family: "Noto Sans KR Variable", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.98rem;
+}
+
+@media print {
+  .help-copy-button {
+    display: none;
+  }
+}

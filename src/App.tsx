@@ -644,6 +644,7 @@ function Products({ language }: { language: Language }) {
                 <div className="product-links">
                   <ExternalLink href={SEOGO_START_URL[language]}>{seogo.startAction}</ExternalLink>
                   <ExternalLink href={SEOGO_URL}>{seogo.action}</ExternalLink>
+                  <HelpLink href={helpUrl("seogo")}>{seogo.helpAction}</HelpLink>
                 </div>
                 <p className="product-disclaimer">{seogo.disclaimer}</p>
               </>

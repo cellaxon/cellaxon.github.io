@@ -4,6 +4,7 @@ import App from "./App";
 import type { Language } from "./content";
 import HavenHelpApp from "./haven-help/HavenHelpApp";
 import { codemap } from "./codemap-help/product";
+import { seogo } from "./seogo-help/product";
 import { devpulse } from "./devpulse-help/product";
 import { havenDesktop } from "./haven-help/product";
 import { havenVscode } from "./haven-vscode-help/product";
@@ -16,7 +17,7 @@ export function renderPages() {
   ];
   return languages.flatMap(({ language, prefix }) => [
     { path: `${prefix}/`, body: renderToString(<StrictMode><App initialLanguage={language} /></StrictMode>) },
-    ...[devpulse, havenVscode, codemap, havenDesktop].map((product) => ({
+    ...[devpulse, havenVscode, codemap, seogo, havenDesktop].map((product) => ({
       path: `${prefix}${product.path}`,
       body: renderToString(<StrictMode><HavenHelpApp product={product} language={language} /></StrictMode>),
     })),

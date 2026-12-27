@@ -64,6 +64,7 @@ export const copy = {
         ],
         origin: "seogo grew out of asking many personas about a single product.",
         startAction: "Start in Orca",
+        helpAction: "Help & documentation",
         action: "View on GitHub",
         disclaimer: "Built for Orca. It is designed to connect to other AI tools that support MCP, but that is not fully tested, and some features work only in Orca. Orca is not a CELLAXON product. Tested on Windows and Linux. Answers are written by the AI model you connect, and what it reads may be sent to that AI service.",
         chat: {
@@ -268,6 +269,7 @@ export const copy = {
         ],
         origin: "하나의 제품을 두고 여러 인물의 의견을 묻던 일에서 시작했습니다.",
         startAction: "Orca에서 시작하기",
+        helpAction: "문서 및 도움말",
         action: "GitHub에서 보기",
         disclaimer: "Orca에 맞춰 만들었습니다. MCP를 지원하는 다른 AI 도구에도 연결할 수 있게 했지만 충분히 시험하지 않았고, 일부 기능은 Orca에서만 됩니다. Orca는 CELLAXON의 제품이 아닙니다. Windows와 Linux에서 시험했습니다. 답은 연결한 AI 모델이 작성하며, 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
         chat: {

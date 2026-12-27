@@ -1,0 +1,526 @@
+import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
+import { screenshot, type shots } from "./screenshots";
+
+// Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
+// Windows, starting from an empty folder. The two languages were done separately, so the answers in
+// them differ; describe each screenshot as it is.
+const REVIEWED = "seogo 0.6.0";
+
+function evidence(...sources: string[]) {
+  return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
+}
+
+function shot(language: HavenHelpLanguage, name: keyof typeof shots, alt: string, caption?: string): HavenHelpImage {
+  return { ...screenshot(name, language), alt, caption };
+}
+
+const INSTALL_WINDOWS = "irm https://github.com/cellaxon/seogo/releases/latest/download/install.ps1 | iex";
+const INSTALL_UNIX = "curl -fsSL https://github.com/cellaxon/seogo/releases/latest/download/install.sh | sh";
+
+const en: HavenHelpPageContent = {
+  language: "en",
+  meta: {
+    homeLabel: "CELLAXON home",
+    languageLabel: "Language",
+    skipLabel: "Skip to help content",
+    tocLabel: "On this page",
+    tocTitle: "Help topics",
+    contactLabel: "Contact seogo support",
+    zoomLabel: "Enlarge image",
+    closeLabel: "Close",
+    sendLabel: "Send this",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+  },
+  hero: {
+    id: "hero",
+    status: "Preview available",
+    title: "seogo help",
+    lead: "seogo gives a bot in Orca a small team of AI personas, the rooms they talk in, and a memory they share. This guide takes you from an empty start to your first conversations.",
+    note: "You set it up and use it by chatting. The bot's answers are different every time, so yours won't match the screenshots word for word.",
+    mediaAlt: "One question in an Orca chat, answered in turn by Seorangi the cat, Bori the dog, and Dduktak the beaver",
+    ...evidence("README.md#start-in-orca"),
+  },
+  boundary: {
+    id: "product-boundary",
+    title: "About seogo and Orca",
+    body: "seogo is an independent CELLAXON project. Orca is a separate product that CELLAXON does not make.",
+    footerLine: "seogo is developed independently by CELLAXON.",
+    ...evidence("README.md#orca-and-other-tools"),
+  },
+  sections: [
+    {
+      id: "before-you-start",
+      status: "published",
+      label: "Before you start",
+      title: "What you need",
+      blocks: [
+        {
+          id: "needs",
+          type: "facts",
+          items: [
+            { id: "orca", title: "Orca", body: "seogo is built to be used in Orca, a separate app that CELLAXON does not make. The side panel needs Orca 1.4.246 or later. Everything else works without the panel." },
+            { id: "agent", title: "An AI agent", body: "Have an AI agent logged in within Orca. The screenshots use Claude Code." },
+            { id: "version", title: "seogo 0.6.0 or later", body: "The bot installs it for you in step 2. seogo is still a pre-release (0.x), so things may change." },
+          ],
+        },
+        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. Where they show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
+      ],
+      ...evidence("README.md#start-in-orca", "README.md#quick-start", "docs/clients/orca.md"),
+    },
+    {
+      id: "make-a-bot",
+      status: "published",
+      label: "1. Make a bot",
+      title: "Make a bot in Orca",
+      blocks: [
+        {
+          id: "steps",
+          type: "steps",
+          title: "Make the bot",
+          items: [
+            { id: "new", title: "Select New bot", body: "It's under Bots in the left sidebar. If you don't see it there, select + next to Bots, then New bot. If Orca offers templates, start from scratch.", image: shot("en", "new-bot-button", "Orca's left sidebar with New bot under Bots") },
+            { id: "create", title: "Name it and select Create", body: "Name it helper and write one sentence about what it does, such as “Helps me with my projects.” Check that the host is this computer. The bot's home chat opens when it's ready.", image: shot("en", "new-bot", "New bot window with the name helper, the description Helps me with my projects, the host Local Windows, and the Create button") },
+          ],
+        },
+      ],
+      ...evidence("README.md#start-in-orca"),
+    },
+    {
+      id: "install",
+      status: "published",
+      label: "2. Install and connect",
+      title: "Ask the bot to install seogo",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "Do this in the bot's home chat. There are three parts: install seogo, make a folder for your team, and connect the folder to the bot. The bot tells you what it will do and waits for your answer before it changes your computer." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "Install and connect",
+          items: [
+            { id: "ask", title: "Send the request", body: "Copy this and send it as it is.", send: "Install https://github.com/cellaxon/seogo on this computer, then make a my-team folder in my home folder and connect it to you. Read \"Start in Orca\" in README.md first. Ask me here, one at a time, what I need to decide. Before you do anything to the computer, show me in plain words what you will do and wait for my answer.", image: shot("en", "install-plan", "The bot lists the three parts of the job and what installing seogo involves, then asks whether to go ahead", "You get an answer like this. Nothing has been installed yet.") },
+            { id: "install", title: "Let it install", body: "If the plan looks right, say yes.", send: "Yes, install it.", image: shot("en", "folder-access", "The bot says seogo 0.6.0 is installed and asks whether agents get full access to the folder or read-only access", "seogo is installed. Next, the bot asks what connected agents may do in the folder.") },
+            { id: "access", title: "Choose what the bot may write", body: "This choice matters. With full access, the bot can write down people, rooms, and memories when you ask in chat. With read-only access it can't, so nobody can be added from the chat. This guide uses full access. If the bot later asks whether it may write something down, answer yes.", send: "Yes, full.", image: shot("en", "panel-name", "The bot says the folder is ready with Seorangi, Bori, and Dduktak, and asks what the side panel should be called", "The folder is ready. Then the bot asks for a name for the side panel.") },
+            { id: "panel", title: "Leave the panel for later", body: "You'll make the side panel in step 6, so skip it here.", send: "None for now.", image: shot("en", "connection-plan", "The bot lists what connecting would change in the folder, on the computer, and in its own instructions, then asks whether to go ahead", "Everything that connecting would change, before it happens.") },
+            { id: "connect", title: "Read the list and connect", body: "The seogo server starts now and every time you log in, and it only accepts connections from this computer. The bot gets the seogo tools and a new section in its instructions. From then on, the texts in the folder guide what the bot does, so only put content there that you trust.", send: "Yes, connect.", image: shot("en", "connected", "The bot says the folder is connected and explains how to say hello in a new chat", "Connected. The next step is a new chat.") },
+          ],
+        },
+        { id: "terminal", type: "note", title: "If the bot can't do it", text: "Open a terminal inside Orca and run the command for your system, then seogo init my-team. Enter takes the proposed answer. When it asks which bot to connect, type the number of helper. It shows what it will do on your computer, and y goes ahead. Then continue with step 3." },
+        { id: "terminal-windows", type: "code", caption: "Windows (PowerShell)", language: "powershell", code: INSTALL_WINDOWS, copy: true },
+        { id: "terminal-unix", type: "code", caption: "macOS (not tested) and Linux", language: "sh", code: INSTALL_UNIX, copy: true },
+        { id: "terminal-init", type: "code", caption: "Then, on any system", language: "sh", code: "seogo init my-team", copy: true },
+      ],
+      ...evidence("README.md#start-in-orca", "README.md#the-same-in-a-terminal"),
+    },
+    {
+      id: "first-conversation",
+      status: "published",
+      label: "3. First conversation",
+      title: "Meet the three personas",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "Your folder starts with three personas: Seorangi, a librarian cat who looks after the folder; Bori, a guide dog who tries things first; and Dduktak, a beaver who fixes things and measures before building." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "Start talking",
+          items: [
+            { id: "new-chat", title: "Open a new chat", body: "The chat you've been using can't see the new tools. Select ＋ in the row of tabs, then choose Claude Code under “helper · Side chats”.", image: shot("en", "new-chat", "The menu under the plus button, with Claude Code under helper, Side chats") },
+            { id: "hello", title: "Say hello", body: "If the answer starts with a name label like “[Librarian] Seorangi”, it worked. Seorangi may offer to ask a few questions about you and this place. You can answer, skip any of them, say “you decide”, or just move on.", send: "Hi", image: shot("en", "hello", "Seorangi the cat answers with a face picture and name label and introduces Bori and Dduktak") },
+            { id: "everyone", title: "Ask everyone", body: "Ask what everyone thinks, and each persona answers in their own way.", send: "What does everyone think? I want to make a small app that tells me just one thing to do each day. Where should I start?", image: shot("en", "everyone", "Seorangi, Bori, and Dduktak each give their own advice on where to start with the app", "Three answers to one question.") },
+            { id: "by-name", title: "Call one by name", body: "Start with a name, and only that persona answers.", send: "Dduktak, what should be on the first screen?", image: shot("en", "by-name", "Dduktak answers alone, with three things to put on the first screen and a small sketch of it") },
+          ],
+        },
+      ],
+      ...evidence("README.md#start-in-orca"),
+    },
+    {
+      id: "world-and-rooms",
+      status: "published",
+      label: "4. World and rooms",
+      title: "Set up a world and a room",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "You can decide what kind of place your personas live in, who you are there, and which rooms it has. Each room has its own chat and its own people. Carry on in the same chat." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "Decide together",
+          items: [
+            { id: "ask", title: "Ask what there is to decide", body: "You can take one of the samples, change it, or describe your own.", send: "Let's decide what our world is like. Ask me what I need to decide.", image: shot("en", "world-question", "Seorangi lists four things to decide and shows a table of five sample worlds, from a small company to a ship among the stars") },
+            { id: "choose", title: "Choose a world and ask for a room", body: "Here we take the seaside village and add a room called Market. If your samples have other numbers or names, change the sentence to match.", send: "Let's take 3, and keep the name Duskfold. I'm the neighbour who has just moved in, so call me \"neighbour\". Make a room called Market too, with Bori and Dduktak in it.", image: shot("en", "world-room", "Seorangi shows the text for the world, for you, and for the Market room, and asks whether to write it down", "Here the bot shows everything first and asks before it writes.") },
+            { id: "write", title: "Have it written down", body: "The bot writes down the world, makes the room, and opens its chat. The last sentence here answers a question the bot had put on Orca's to-do list. Leave it out if there's no such question.", send: "Yes, write it down like that, and open the Market chat. And the app is just for me, on my phone, so you can close that question.", image: shot("en", "world-done", "Seorangi says the world is written down, the Market room is made, and its chat is open") },
+            { id: "visit", title: "Visit the room", body: "Select the Market tab. Someone in the room welcomes you. The name of the tab is the name of the room, so don't rename it.", image: shot("en", "room-greeting", "Bori the dog welcomes you to the Market chat and says Dduktak is there too") },
+          ],
+        },
+        { id: "check-first", type: "note", title: "When does it ask first?", text: "Usually the bot shows a summary and asks before it writes. If your request is specific, it may write it down right away and then tell you what it wrote. If something isn't what you meant, ask the bot to change it. To see the text first every time, add “Show me before you write it down” to your request." },
+      ],
+      ...evidence("README.md#start-in-orca", "README.md#when-something-is-wrong"),
+    },
+    {
+      id: "memory",
+      status: "published",
+      label: "5. Memory",
+      title: "Have them remember what you decide",
+      blocks: [
+        {
+          id: "steps",
+          type: "steps",
+          title: "Remember and ask again",
+          items: [
+            { id: "remember", title: "Say what to remember", body: "Go back to the chat where you first said hello and tell them what you've decided. It goes into the memories in your folder.", send: "I've decided that I'll pick the one thing myself, the night before. Remember that.", image: shot("en", "remember", "Seorangi says the decision is written down and explains how it changes the plan for the app") },
+            { id: "ask-again", title: "Ask in a new chat", body: "Open another chat with ＋ and ask a different persona. They know what you decided.", send: "Bori, who picks the one thing for the day?", image: shot("en", "memory-new-chat", "In a new chat, Bori answers that you pick the one thing yourself the night before", "A different chat and a different persona, but the same memory.") },
+          ],
+        },
+      ],
+      ...evidence("README.md#what-it-does"),
+    },
+    {
+      id: "side-panel",
+      status: "published",
+      label: "6. Side panel",
+      title: "Call someone by clicking a face",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "The side panel shows the people of your folder on the right side of Orca. It needs Orca 1.4.246 or later and has only been tried on Windows. The bot makes the panel, but only you can turn it on." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "Make the panel and turn it on",
+          items: [
+            { id: "ask", title: "Ask for the panel", body: "Be sure to write “seogo panel”, or the bot may build something else. It shows what it will do. If that looks right, say yes.", send: "Make the seogo panel on the right side of Orca. I want to call people by clicking their faces. Name it Duskfold." },
+            { id: "review", title: "Find it under Plugins", body: "Select Plugins in the left sidebar, then Installed. Select Review on the panel's card.", image: shot("en", "plugin-card", "The Duskfold card under Installed, with the Review button") },
+            { id: "enable", title: "Read it and enable it", body: "Orca shows that a plugin like this has full access: it runs its own code with your user account. The seogo panel runs only seogo and uses no network. If you agree, select Enable plugin.", image: shot("en", "plugin-review", "The Duskfold plugin page with Full access, Keep off, and Enable plugin") },
+            { id: "room", title: "Choose a room", body: "Your people appear on the right. Choose a room at the top.", image: shot("en", "panel", "The Duskfold panel with the Market room selected and Bori and Dduktak below") },
+            { id: "click", title: "Click a face", body: "The panel calls that persona in the room's chat, and they answer there.", image: shot("en", "panel-call", "Dduktak answers in the Market chat after being clicked in the panel on the right", "Dduktak was called with a click.") },
+          ],
+        },
+      ],
+      ...evidence("README.md#start-in-orca", "docs/clients/orca.md"),
+    },
+    {
+      id: "faces",
+      status: "published",
+      label: "7. Face pictures",
+      title: "Turn face pictures off and on",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "If the pictures take up too much space, you can turn them off for one room. The name labels stay, and other rooms keep their pictures." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "Turn them off and on again",
+          items: [
+            { id: "off", title: "Turn them off", body: "Send this in the chat of the room, here the Market.", send: "Don't show the face pictures in this room." },
+            { id: "try", title: "Try it", body: "Ask everyone something. The answers come with name labels only.", send: "Everyone, give me one name each for the first screen.", image: shot("en", "faces-off", "Bori and Dduktak answer with name labels and no face pictures") },
+            { id: "on", title: "Turn them back on", body: "The pictures return with the next answer.", send: "Show the face pictures again.", image: shot("en", "faces-on", "Bori answers with a face picture again") },
+          ],
+        },
+      ],
+      ...evidence("README.md#what-it-does"),
+    },
+    {
+      id: "manage",
+      status: "published",
+      label: "8. Check, update, disconnect",
+      title: "Look after your setup",
+      blocks: [
+        {
+          id: "check",
+          type: "steps",
+          title: "Check that it works",
+          items: [
+            { id: "ask", title: "Ask the bot", body: "It checks the connection, the server, and your folder.", send: "Is seogo connected and working?", image: shot("en", "check", "Seorangi reports that seogo is connected, the server answers, and the folder has no errors or warnings") },
+          ],
+        },
+        { id: "update-text", type: "note", title: "Update seogo", text: "Run seogo update in a terminal. It shows what will change and asks before it does anything. On macOS it replaces only the program and tells you how to restart the servers. If you want the previous version back, run seogo update --back. Open a new chat afterwards." },
+        { id: "update", type: "code", caption: "Update", language: "sh", code: "seogo update", copy: true },
+        { id: "update-back", type: "code", caption: "Go back to the previous version", language: "sh", code: "seogo update --back", copy: true },
+        {
+          id: "disconnect",
+          type: "steps",
+          title: "Disconnect seogo from the bot",
+          items: [
+            { id: "ask", title: "Ask what would change", body: "The bot lists what it would remove and what would stay. Read the list before you decide.", send: "How would I disconnect seogo from this bot? Show me what would change before you do anything.", image: shot("en", "disconnect", "Seorangi lists four things that disconnecting would change and says nothing has changed so far", "This is only the preview. We didn't disconnect the bot for this guide.") },
+          ],
+        },
+      ],
+      ...evidence("README.md#quick-start", "docs/clients/orca.md"),
+    },
+    {
+      id: "troubleshooting",
+      status: "published",
+      label: "If something goes wrong",
+      title: "If something goes wrong",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "The commands below are for a terminal. Where it says my-team, open the terminal in that folder." },
+        {
+          id: "table",
+          type: "table",
+          columns: ["Problem", "What to do"],
+          rows: [
+            ["The terminal doesn't find seogo", "Close Orca, start it again, and open a new terminal. A program that was already running may not know the new PATH."],
+            ["seogo init stopped halfway", "Run seogo init my-team again. It picks up where it left off."],
+            ["seogo init didn't ask for a bot", "Run orca bot list in the same terminal. It must show helper. (On Linux, outside Orca, the command is orca-ide.) Then run seogo setup --apply --connect \"orca=helper\" in my-team."],
+            ["The bot doesn't see the seogo tools", "Open a new chat with ＋. If that doesn't help, orca bot tools --bot helper must list seogo. The output can contain a secret token, so don't share it."],
+            ["The bot says that seogo fails", "Run seogo status in my-team. If it shows \"starting\":true, wait. If not, seogo doctor tells you why it didn't start."],
+            ["An answer has no name label", "Run seogo doctor in my-team. It tells you whether the section is in the bot's instructions. Then open a new chat."],
+            ["The panel isn't under Installed", "Run seogo setup --apply --panel \"Members\" in my-team to make it. Use the name you want in place of Members."],
+          ],
+        },
+      ],
+      ...evidence("README.md#when-something-is-wrong"),
+    },
+  ],
+};
+
+const ko: HavenHelpPageContent = {
+  language: "ko",
+  meta: {
+    homeLabel: "CELLAXON 홈",
+    languageLabel: "언어 선택",
+    skipLabel: "도움말 본문으로 건너뛰기",
+    tocLabel: "도움말 목차",
+    tocTitle: "도움말 목차",
+    contactLabel: "seogo 문의",
+    zoomLabel: "이미지 크게 보기",
+    closeLabel: "닫기",
+    sendLabel: "보낼 말",
+    copyLabel: "복사",
+    copiedLabel: "복사했습니다",
+  },
+  hero: {
+    id: "hero",
+    status: "미리 보기 제공 중",
+    title: "seogo 도움말",
+    lead: "seogo는 Orca의 봇에게 AI 인물들과 그들이 모이는 방, 함께 쓰는 기억을 줍니다. 아무것도 없는 상태에서 첫 대화를 나누기까지 차례로 안내합니다.",
+    note: "설치도 사용도 채팅으로 합니다. 봇의 답은 할 때마다 달라서 화면과 똑같이 나오지는 않습니다.",
+    mediaAlt: "Orca 채팅에서 질문 하나에 고양이 서랑이, 강아지 보리, 비버 뚝딱이 차례로 답한 화면",
+    ...evidence("README.ko.md#orca에서-시작하기"),
+  },
+  boundary: {
+    id: "product-boundary",
+    title: "seogo와 Orca",
+    body: "seogo는 CELLAXON이 독자적으로 개발합니다. Orca는 CELLAXON의 제품이 아닙니다.",
+    footerLine: "seogo는 CELLAXON이 독자적으로 개발합니다.",
+    ...evidence("README.ko.md#orca와-다른-도구"),
+  },
+  sections: [
+    {
+      id: "before-you-start",
+      status: "published",
+      label: "시작하기 전에",
+      title: "준비할 것",
+      blocks: [
+        {
+          id: "needs",
+          type: "facts",
+          items: [
+            { id: "orca", title: "Orca", body: "seogo는 Orca에서 쓰도록 만들었습니다. Orca는 CELLAXON의 제품이 아닙니다. 옆 패널을 쓰려면 Orca 1.4.246 이상이 필요하고, 나머지는 패널 없이도 됩니다." },
+            { id: "agent", title: "AI 에이전트", body: "Orca에서 AI 에이전트에 로그인해 두어야 합니다. 이 도움말의 화면에서는 Claude Code를 썼습니다." },
+            { id: "version", title: "seogo 0.6.0 이상", body: "2단계에서 봇이 설치합니다. 아직 정식 버전 전(0.x)이라 바뀌는 것이 있을 수 있습니다." },
+          ],
+        },
+        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#빠른-시작", "docs/clients/orca.md"),
+    },
+    {
+      id: "make-a-bot",
+      status: "published",
+      label: "1. 봇 만들기",
+      title: "Orca에서 봇 만들기",
+      blocks: [
+        {
+          id: "steps",
+          type: "steps",
+          title: "봇 만들기",
+          items: [
+            { id: "new", title: "새 봇 누르기", body: "왼쪽 Bots 아래에 있습니다. 보이지 않으면 Bots 옆의 +를 누르고 새 봇을 고릅니다. 템플릿을 고르는 화면이 나오면 템플릿 없이 처음부터 만듭니다.", image: shot("ko", "new-bot-button", "Orca 왼쪽 사이드바의 Bots 아래에 있는 새 봇") },
+            { id: "create", title: "이름을 적고 생성 누르기", body: "이름은 helper로 하고, 무엇을 하는 봇인지 “내 프로젝트를 돕는다.”처럼 한 문장으로 적습니다. 호스트가 이 컴퓨터인지도 확인합니다. 봇이 만들어지면 홈 채팅이 열립니다.", image: shot("ko", "new-bot", "이름 helper, 설명 “내 프로젝트를 돕는다.”, 호스트 로컬 Windows와 생성 단추가 있는 새 봇 창") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기"),
+    },
+    {
+      id: "install",
+      status: "published",
+      label: "2. 설치하고 연결하기",
+      title: "봇에게 seogo 설치 부탁하기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "봇의 홈 채팅에서 합니다. seogo를 설치하고, 인물들이 지낼 폴더를 만들고, 그 폴더를 봇과 연결하는 순서입니다. 봇은 컴퓨터를 바꾸기 전에 무엇을 할지 알려 주고 대답을 기다립니다." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "설치하고 연결하기",
+          items: [
+            { id: "ask", title: "부탁하는 말 보내기", body: "아래 문장을 복사해 그대로 보냅니다.", send: "https://github.com/cellaxon/seogo 를 이 컴퓨터에 설치하고, 내 홈 폴더에 my-team 폴더를 만들어서 너와 연결해 줘. README.ko.md의 \"Orca에서 시작하기\"를 먼저 읽어. 내가 정할 것은 여기서 하나씩 물어보고, 컴퓨터에 무엇을 하기 전에는 할 일을 쉬운 말로 보여 준 다음 내 대답을 기다려.", image: shot("ko", "install-plan", "봇이 전체 순서와 설치할 때 하는 일을 설명하고 이대로 설치할지 묻는 화면", "이런 답이 나옵니다. 아직 아무것도 설치하지 않았습니다.") },
+            { id: "install", title: "설치하기", body: "설명을 읽고 괜찮으면 설치해 달라고 합니다.", send: "응, 설치해 줘.", image: shot("ko", "folder-access", "seogo 0.6.0 설치가 끝났다고 알리고, 폴더를 고치기도 허용할지 읽기만 허용할지 묻는 화면", "설치가 끝나면 에이전트가 폴더에서 어디까지 할 수 있게 할지 묻습니다.") },
+            { id: "access", title: "접근 권한 고르기", body: "중요한 선택입니다. ‘고치기도 허용’을 고르면 봇이 채팅에서 인물, 방, 기억을 적을 수 있습니다. ‘읽기만 허용’을 고르면 채팅에서 인물을 더할 수 없습니다. 이 도움말은 고치기도 허용한 상태로 이어집니다. 나중에 봇이 적어도 되는지 물으면 좋다고 답하면 됩니다.", send: "1번으로 해 줘.", image: shot("ko", "panel-name", "서랑이, 보리, 뚝딱이 있는 폴더를 만들었다고 알리고 옆 패널의 이름을 묻는 화면", "폴더가 만들어졌습니다. 이어서 옆 패널의 이름을 묻습니다.") },
+            { id: "panel", title: "패널은 나중으로 미루기", body: "옆 패널은 6단계에서 만들 테니 지금은 건너뜁니다.", send: "패널은 나중에 만들게. 지금은 없음으로 해 줘.", image: shot("ko", "connection-plan", "연결하면 컴퓨터, 폴더, 봇의 지침에서 바뀌는 것을 보여 주고 이대로 연결할지 묻는 화면", "연결하면 바뀌는 것을 미리 보여 줍니다.") },
+            { id: "connect", title: "바뀌는 것을 읽고 연결하기", body: "seogo 서버가 지금 켜지고, 로그인할 때마다 켜집니다. 이 컴퓨터 안에서만 접속됩니다. 봇에는 seogo 도구가 생기고, 봇의 지침에는 구역이 하나 들어갑니다. 연결한 뒤에는 폴더에 있는 글이 봇의 행동을 정하므로 믿을 수 있는 내용만 넣으세요.", send: "좋아, 연결해 줘.", image: shot("ko", "connected", "연결이 끝났다고 알리고 새 채팅에서 인사하는 방법을 안내하는 화면", "연결했습니다. 이제 새 채팅을 엽니다.") },
+          ],
+        },
+        { id: "terminal", type: "note", title: "봇이 하지 못하면", text: "Orca 안에서 터미널을 열고 내 컴퓨터에 맞는 명령을 실행한 다음, seogo init my-team을 실행합니다. Enter를 누르면 권하는 답으로 정해집니다. 인물의 언어가 en으로 나오면 ko를 적고, 연결할 봇을 물으면 helper의 번호를 적습니다. 컴퓨터에서 할 일을 모두 보여 주면 읽고 y를 적습니다. 그다음 3단계로 갑니다." },
+        { id: "terminal-windows", type: "code", caption: "Windows(PowerShell)", language: "powershell", code: INSTALL_WINDOWS, copy: true },
+        { id: "terminal-unix", type: "code", caption: "macOS(시험하지 않음), Linux", language: "sh", code: INSTALL_UNIX, copy: true },
+        { id: "terminal-init", type: "code", caption: "그다음(모든 시스템)", language: "sh", code: "seogo init my-team", copy: true },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#터미널에서-같은-일-하기"),
+    },
+    {
+      id: "first-conversation",
+      status: "published",
+      label: "3. 처음 이야기하기",
+      title: "세 인물과 인사하기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "폴더에는 처음부터 세 인물이 있습니다. 폴더를 돌보는 사서 고양이 서랑이, 무엇이든 먼저 해 보는 길잡이 강아지 보리, 만들기 전에 재 보는 수리공 비버 뚝딱입니다." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "이야기 시작하기",
+          items: [
+            { id: "new-chat", title: "새 채팅 열기", body: "지금까지 쓴 채팅에는 새 도구가 보이지 않습니다. 탭이 늘어선 줄에서 ＋를 누르고 ‘helper · 사이드 채팅’ 아래의 Claude Code를 고릅니다.", image: shot("ko", "new-chat", "＋를 누르면 나오는 메뉴에서 helper · 사이드 채팅 아래에 있는 Claude Code") },
+            { id: "hello", title: "인사하기", body: "답이 ‘[사서] 서랑이’ 같은 이름표로 시작하면 잘 된 것입니다. 서랑이가 이곳과 나에 대해 몇 가지 물어봐도 되는지 묻기도 합니다. 답해도 되고, 건너뛰거나 “알아서 해 줘”라고 해도 됩니다. 바로 다음 순서로 넘어가도 괜찮습니다.", send: "안녕?", image: shot("ko", "hello", "고양이 서랑이가 얼굴 그림, 이름표와 함께 인사하고 보리와 뚝딱을 소개한 화면") },
+            { id: "everyone", title: "모두에게 묻기", body: "다들 어떻게 생각하는지 물으면 세 인물이 저마다 답합니다.", send: "다들 어떻게 생각해? 매일 할 일을 하나만 알려 주는 작은 앱을 만들려고 해. 무엇부터 하면 좋을까?", image: shot("ko", "everyone", "앱을 무엇부터 만들지에 대해 서랑이, 보리, 뚝딱이 각자 의견을 말한 화면", "질문 하나에 세 인물이 답했습니다.") },
+            { id: "by-name", title: "이름을 불러 묻기", body: "이름을 부르면 그 인물만 답합니다.", send: "뚝딱아, 첫 화면에는 무엇이 있어야 할까?", image: shot("ko", "by-name", "뚝딱이 혼자 첫 화면에 필요한 세 가지를 설명한 화면") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기"),
+    },
+    {
+      id: "world-and-rooms",
+      status: "published",
+      label: "4. 세계관과 방",
+      title: "세계관과 방 정하기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "인물들이 어떤 곳에 사는지, 거기서 나는 누구인지, 어떤 방이 있는지 정할 수 있습니다. 방마다 채팅과 인물이 따로 있습니다. 앞에서 쓰던 채팅에서 이어서 합니다." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "함께 정하기",
+          items: [
+            { id: "ask", title: "무엇을 정할지 묻기", body: "견본에서 골라도 되고, 고쳐도 되고, 직접 적어도 됩니다.", send: "우리 세계관을 정하자. 무엇을 정하면 되는지 물어봐 줘.", image: shot("ko", "world-question", "서랑이가 정할 것 네 가지와 작은 회사, 학교, 바닷가 마을 등 견본 다섯 개를 보여 준 화면") },
+            { id: "choose", title: "세계관을 고르고 방 부탁하기", body: "여기서는 바닷가 마을을 고르고 장터라는 방을 만듭니다. 견본의 번호나 이름이 다르게 나오면 문장을 그에 맞게 고쳐 보내세요.", send: "3번으로 하자. 이름은 그대로 노을갈피. 거기서 나는 새로 이사 온 이웃이고, 나를 \"이웃님\"이라고 불러 줘. 장터라는 방도 하나 만들어서 보리와 뚝딱을 넣어 줘.", image: shot("ko", "world-room", "서랑이가 적은 세계관과 새로 만든 장터 방을 알려 주고, 마을 사람 모두가 아는 것 세 가지도 적을지 묻는 화면", "세계관과 방을 적고, 무엇을 적었는지 알려 줍니다. 견본에 있던 세 가지는 적을지 묻습니다.") },
+            { id: "write", title: "나머지도 적고 채팅 열기", body: "봇이 남은 세 가지를 적고 장터 방의 채팅을 엽니다.", send: "좋아, 그대로 적어 줘. 장터 방의 채팅도 열어 줘.", image: shot("ko", "world-done", "서랑이가 세 가지를 모두 적고 장터 채팅을 열었다고 알리는 화면") },
+            { id: "visit", title: "방에 들어가기", body: "장터 탭을 누르면 방에 있는 인물이 맞아 줍니다. 탭의 이름이 곧 방의 이름이니 바꾸지 마세요.", image: shot("ko", "room-greeting", "장터 채팅에서 강아지 보리가 인사하는 화면") },
+          ],
+        },
+        { id: "check-first", type: "note", title: "적기 전에 물어보나요?", text: "보통은 요약을 보여 주고 적어도 되는지 묻습니다. 무엇을 할지 분명하게 부탁하면 바로 적고 나서 무엇을 적었는지 알려 주기도 합니다. 뜻과 다르게 적힌 것이 있으면 고쳐 달라고 하면 됩니다. 늘 먼저 보고 싶으면 부탁할 때 “적기 전에 먼저 보여 줘”를 덧붙이세요." },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#잘-안-될-때"),
+    },
+    {
+      id: "memory",
+      status: "published",
+      label: "5. 기억하기",
+      title: "정한 것 기억하게 하기",
+      blocks: [
+        {
+          id: "steps",
+          type: "steps",
+          title: "기억하게 하고 다시 묻기",
+          items: [
+            { id: "remember", title: "기억할 것 말하기", body: "처음 인사한 채팅으로 돌아가서 정한 것을 말합니다. 폴더의 기억에 적힙니다.", send: "할 일은 내가 전날 밤에 직접 고르는 걸로 정했어. 기억해 둬.", image: shot("ko", "remember", "서랑이가 정한 것을 기억에 적었다고 알리는 화면", "봇이 앞에서 Orca의 할 일 목록에 올려 둔 질문도 답이 정해져 함께 닫혔습니다.") },
+            { id: "ask-again", title: "새 채팅에서 묻기", body: "＋로 채팅을 하나 더 열고 다른 인물에게 물어봅니다. 앞에서 정한 것을 알고 있습니다.", send: "보리야, 할 일은 누가 고르기로 했지?", image: shot("ko", "memory-new-chat", "새 채팅에서 보리가 할 일은 전날 밤에 직접 고르기로 했다고 답한 화면", "채팅도 인물도 다르지만 같은 기억을 씁니다.") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#하는-일"),
+    },
+    {
+      id: "side-panel",
+      status: "published",
+      label: "6. 옆 패널",
+      title: "얼굴을 눌러 부르기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "옆 패널을 켜면 Orca 오른쪽에 인물들이 나옵니다. Orca 1.4.246 이상이 필요하고, Windows에서만 써 보았습니다. 패널은 봇이 만들지만 켜는 것은 직접 해야 합니다." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "패널을 만들고 켜기",
+          items: [
+            { id: "ask", title: "패널 부탁하기", body: "꼭 ‘seogo 패널’이라고 적어 주세요. ‘옆 패널’이라고만 하면 봇이 다른 것을 만들 수 있습니다. 봇이 할 일을 보여 주면 읽고 좋다고 답합니다.", send: "Orca 오른쪽에 seogo 패널을 만들어 줘. 얼굴을 눌러서 부르고 싶어. 이름은 노을갈피로 해 줘." },
+            { id: "review", title: "플러그인에서 찾기", body: "왼쪽 줄에서 플러그인을 누르고 설치됨을 고릅니다. 패널 카드에서 검토를 누릅니다.", image: shot("ko", "plugin-card", "설치됨에 나온 노을갈피 카드와 검토 단추") },
+            { id: "enable", title: "읽고 활성화하기", body: "Orca는 이런 플러그인에 전체 접근 권한이 있다고 알려 줍니다. 내 사용자 계정으로 코드를 실행한다는 뜻입니다. seogo 패널은 seogo만 실행하고 네트워크를 쓰지 않습니다. 괜찮으면 플러그인 활성화를 누릅니다.", image: shot("ko", "plugin-review", "전체 접근 권한 표시와 꺼짐 유지, 플러그인 활성화 단추가 있는 노을갈피 플러그인 화면") },
+            { id: "room", title: "방 고르기", body: "오른쪽에 인물들이 나옵니다. 위에서 방을 고릅니다.", image: shot("ko", "panel", "장터 방을 고르면 보리와 뚝딱이 나오는 노을갈피 패널") },
+            { id: "click", title: "얼굴 누르기", body: "누른 인물을 그 방의 채팅에서 부르고, 그 인물이 거기서 답합니다.", image: shot("ko", "panel-call", "오른쪽 패널에서 뚝딱을 누르자 장터 채팅에서 뚝딱이 답한 화면", "뚝딱을 눌러 불렀습니다.") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#orca에서-시작하기", "docs/clients/orca.md"),
+    },
+    {
+      id: "faces",
+      status: "published",
+      label: "7. 얼굴 그림",
+      title: "얼굴 그림 끄고 켜기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "그림이 자리를 많이 차지하면 방 하나에서만 끌 수 있습니다. 이름표는 그대로 나오고, 다른 방의 그림도 그대로입니다." },
+        {
+          id: "steps",
+          type: "steps",
+          title: "끄고 다시 켜기",
+          items: [
+            { id: "off", title: "끄기", body: "그림을 끌 방의 채팅에서 보냅니다. 여기서는 장터입니다.", send: "이 방에서는 얼굴 그림을 빼 줘." },
+            { id: "try", title: "확인하기", body: "모두에게 물어보면 이름표만 나옵니다.", send: "다들, 첫 화면의 이름을 하나씩 지어 줘.", image: shot("ko", "faces-off", "보리와 뚝딱이 얼굴 그림 없이 이름표만 달고 답한 화면") },
+            { id: "on", title: "다시 켜기", body: "다음 답부터 그림이 다시 나옵니다.", send: "얼굴 그림을 다시 보여 줘.", image: shot("ko", "faces-on", "뚝딱이 다시 얼굴 그림과 함께 답한 화면") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#하는-일"),
+    },
+    {
+      id: "manage",
+      status: "published",
+      label: "8. 점검, 업데이트, 연결 끊기",
+      title: "점검하고 관리하기",
+      blocks: [
+        {
+          id: "check",
+          type: "steps",
+          title: "잘 되는지 점검하기",
+          items: [
+            { id: "ask", title: "봇에게 묻기", body: "연결과 서버, 폴더를 살펴보고 알려 줍니다.", send: "서고가 잘 되고 있는지 점검해 줘.", image: shot("ko", "check", "서랑이가 서버와 폴더, 봇의 연결에 문제가 없다고 알리는 화면") },
+          ],
+        },
+        { id: "update-text", type: "note", title: "seogo 업데이트하기", text: "터미널에서 seogo update를 실행합니다. 무엇이 바뀌는지 먼저 보여 주고 묻습니다. macOS에서는 프로그램만 바꾸고 서버를 다시 시작하는 방법을 알려 줍니다. 이전 버전으로 되돌리려면 seogo update --back을 실행합니다. 끝나면 새 채팅을 엽니다." },
+        { id: "update", type: "code", caption: "업데이트", language: "sh", code: "seogo update", copy: true },
+        { id: "update-back", type: "code", caption: "이전 버전으로 되돌리기", language: "sh", code: "seogo update --back", copy: true },
+        {
+          id: "disconnect",
+          type: "steps",
+          title: "봇에서 연결 끊기",
+          items: [
+            { id: "ask", title: "무엇이 바뀌는지 묻기", body: "바뀌는 것과 그대로 남는 것을 먼저 보여 줍니다. 읽어 보고 정하세요.", send: "이 봇에서 서고 연결을 끊으려면 어떻게 돼? 하기 전에 무엇이 바뀌는지 보여 줘.", image: shot("ko", "disconnect", "서랑이가 연결을 끊으면 바뀌는 것 네 가지를 보여 주고 아직 아무것도 바꾸지 않았다고 알리는 화면", "미리 보기만 한 화면입니다. 이 도움말을 만들면서 실제로 연결을 끊지는 않았습니다.") },
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#빠른-시작", "docs/clients/orca.md"),
+    },
+    {
+      id: "troubleshooting",
+      status: "published",
+      label: "잘 안 될 때",
+      title: "잘 안 될 때",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "아래 명령은 터미널에서 실행합니다. my-team에서 하라고 적힌 것은 그 폴더에서 터미널을 엽니다." },
+        {
+          id: "table",
+          type: "table",
+          columns: ["문제", "해결 방법"],
+          rows: [
+            ["터미널이 seogo를 찾지 못합니다", "Orca를 껐다가 다시 켜고 새 터미널을 엽니다. 이미 켜져 있던 프로그램은 바뀐 PATH를 모를 수 있습니다."],
+            ["seogo init이 중간에 끝났습니다", "seogo init my-team을 다시 실행하면 하던 데서 이어집니다."],
+            ["seogo init이 봇을 묻지 않습니다", "같은 터미널에서 orca bot list를 실행하면 helper가 나와야 합니다. (Linux에서 Orca 밖의 터미널이면 명령이 orca-ide입니다.) 그다음 my-team에서 seogo setup --apply --connect \"orca=helper\"를 실행합니다."],
+            ["봇에게 seogo 도구가 보이지 않습니다", "＋로 새 채팅을 엽니다. 그래도 없으면 orca bot tools --bot helper에 seogo가 있는지 봅니다. 비밀 토큰이 나올 수 있으니 출력을 남에게 보이지 마세요."],
+            ["봇이 seogo가 실패한다고 답합니다", "my-team에서 seogo status를 실행합니다. \"starting\":true가 나오면 기다립니다. 아니면 seogo doctor가 켜지지 않은 까닭을 알려 줍니다."],
+            ["답에 이름표가 없습니다", "my-team에서 seogo doctor를 실행하면 봇의 지침에 구역이 있는지 알려 줍니다. 그다음 새 채팅을 엽니다."],
+            ["설치됨에 패널이 없습니다", "my-team에서 seogo setup --apply --panel \"구성원\"을 실행하면 만들어집니다. 구성원 자리에는 원하는 이름을 적습니다."],
+          ],
+        },
+      ],
+      ...evidence("README.ko.md#잘-안-될-때"),
+    },
+  ],
+};
+
+export const seogoHelpContent: Record<HavenHelpLanguage, HavenHelpPageContent> = { en, ko };
