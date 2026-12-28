@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.5.0 package (they look the same up to 0.8.0) with a small fictional project, sample-shop, and those of axum the
-// 0.6.0 package with sample-shop-axum. What is filled in there was added by Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.8.0";
+// 0.9.0 package with two small fictional projects, sample-shop and sample-shop-axum. What is filled in there was
+// added by Claude Code, started with the button of 0.5.0.
+const REVIEWED = "cellaxon-code-map 0.9.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -136,7 +136,7 @@ const en: HavenHelpPageContent = {
       title: "Read the map",
       blocks: [
         { id: "summary", type: "paragraph", text: "The path starts at the endpoint and runs from left to right, or from top to bottom if it would be too wide to fit. The details show the file and line of the selected step, where the path ends, such as SQL or a call to another service, the types it passes, and every API that uses it." },
-        { id: "screenshot", type: "image", ...shot("en", "overview", "The path of POST /api/orders: OrderController, OrderServiceImpl, the order and stock mappers, and their SQL statements, with the details below.", "The path of POST /api/orders in the sample project.") },
+        { id: "screenshot", type: "image", ...shot("en", "overview", "The path of POST /api/orders: OrderController, OrderServiceImpl, the order and stock mappers, and their SQL statements, with the minimap at the lower right and the details beside the map.", "The path of POST /api/orders in the sample project.") },
         {
           id: "lines",
           type: "table",
@@ -154,11 +154,11 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "Open the code", body: "Select a step to open its file beside the map, at the right line. To use IntelliJ IDEA instead, see Settings." },
-            { id: "copy", title: "Copy as a diagram", body: "The copy button at the top right copies the path as a Mermaid diagram. Paste it into a pull request or document in a Mermaid code block; GitHub and GitLab draw it." },
+            { id: "copy", title: "Copy as a diagram", body: "The copy button at the top right copies the path as a Mermaid diagram. Paste it into a pull request or document in a Mermaid code block; GitHub and GitLab draw it. Folded steps stay folded in the diagram." },
             { id: "direction", title: "Change direction", body: "The arrow button at the lower right switches between left to right and top to bottom. After that, the map keeps the direction you chose." },
             { id: "filters", title: "Narrow down the list", body: "Writes shows only APIs that change data. Uncertain shows only APIs with a connection to double-check." },
             { id: "refresh", title: "Automatic updates", body: "The map updates a few seconds after you save. Use Analyze Again at the top of the sidebar if you ever need to start over." },
-            { id: "keys", title: "Keyboard", body: "Press / to search, the arrow keys to move through the list or along the path, and Enter to open the code." },
+            { id: "keys", title: "Keyboard", body: "Press / to search the list, Ctrl+F (⌘F on a Mac) to search the path, the arrow keys to move through the list or along the path, Enter to open the code, and Space to fold what comes after a step." },
           ],
         },
         { id: "code", type: "image", ...shot("en", "code", "The map on the left and OrderController.java open on the right at the selected method.", "Code opens beside the map.") },
@@ -167,6 +167,27 @@ const en: HavenHelpPageContent = {
         { id: "external-limits", type: "note", title: "Addresses of other services", text: "Addresses and topics are shown as far as the source tells them. A value from a configuration file stays as its placeholder, such as ${payment.url}. If the source doesn't tell the name of a topic, or several services match a request, the path ends there." },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
+    },
+    {
+      id: "large-paths",
+      status: "published",
+      label: "Large paths",
+      title: "Find your way on a large path",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "In a large project, an API can run through hundreds of steps. A path with more than 100 steps opens folded: you see the steps closest to the API and unfold the parts you need. This, the minimap, and the search on the path are new in 0.9.0." },
+        { id: "screenshot", type: "image", ...shot("en", "large", "The path of POST /api/orders/{orderId}/cancel, zoomed in. StockService.release is folded and shows “data 1 · writes 1” with a + button. The search box above the map contains “update” and counts three matches, two of which stand out on the map. The minimap at the lower right shows which part of the path is visible.", "StockService.release is folded. The search for “update” also counts the SQL statement behind it.") },
+        {
+          id: "ways",
+          type: "facts",
+          items: [
+            { id: "fold", title: "Fold and unfold", body: "Point at a step and select − to fold what comes after it. Select + on a folded step to show the next steps. A folded step tells how much data access, how many writes, and how many calls to other services are behind it. The fold button below the minimap folds all but the first steps, or unfolds the whole path." },
+            { id: "minimap", title: "Move with the minimap", body: "The minimap shows the whole path and frames the part you see. Drag on it to move, and turn the mouse wheel over it to zoom. Drag its upper left corner to change its size, and double-click that corner to reset it. The first button below it hides it. If the map is very small, the minimap hides itself." },
+            { id: "search", title: "Search on the path", body: "Select the magnifier above the map or press Ctrl+F (⌘F on a Mac), then type part of a method, class, table, or file name. Enter goes to the next match, Shift+Enter to the previous one. If a match is folded away, the map unfolds the way to it." },
+            { id: "table", title: "See where a table is used", body: "Select a table in the details, and the steps on the path that use it stand out." },
+          ],
+        },
+      ],
+      ...evidence("README.md#find-your-way-on-a-large-path", "side bar help: help.large"),
     },
     {
       id: "find",
@@ -180,7 +201,7 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "search", title: "By name", body: "Type part of a class, mapper, or SQL name in the search box, then pick a result. The details list the APIs that use it." },
-            { id: "table", title: "By table", body: "Type a table name and pick the result marked Table. The details list the APIs that write to it, those that only read it, and the SQL they use." },
+            { id: "table", title: "By table", body: "Type a table name and pick the result marked Table. The details list the APIs that write to it, those that only read it, and the SQL they use. On the open path, the steps that use the table stand out." },
             { id: "cursor", title: "From the cursor", body: "The method at the cursor in a Java or Rust file appears above the list. Select it to see its path, or the APIs that pass through it." },
             { id: "lens", title: "From an API method", body: "Select Show in Code Map above a method that handles an API, a schedule, or a message. You can turn these links off in Settings." },
             { id: "menu", title: "From any method", body: "Right-click a method and choose Show in Code Map." },
@@ -296,7 +317,7 @@ const en: HavenHelpPageContent = {
             { id: "language", title: "Language", body: "English and Korean. Code Map follows the display language of VS Code." },
           ],
         },
-        { id: "light", type: "image", ...shot("en", "overview-light", "Code Map in a light VS Code theme, with the details below the path.", "Code Map follows your VS Code theme. Here the details are at the bottom, which leaves more room for wide paths.") },
+        { id: "light", type: "image", ...shot("en", "overview-light", "Code Map in a light VS Code theme, with the details below the path.", "Code Map follows your VS Code theme. Here the details are at the bottom and the minimap is hidden, which leaves more room for wide paths.") },
         { id: "summary", type: "paragraph", text: "Select the gear at the top of the sidebar to open Settings. The top shows the project folder, where additions are saved, and which Git repository tracks them." },
         { id: "screenshot", type: "image", ...shot("en", "settings", "Settings in the Code Map sidebar, showing the project folder, the location of links.json, the Git repository, and where code opens.", "Settings in the sidebar.") },
         {
@@ -482,7 +503,7 @@ const ko: HavenHelpPageContent = {
       title: "지도 읽기",
       blocks: [
         { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어지고, 가로로 다 들어가지 않으면 위에서 아래로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, SQL이나 다른 서비스 호출처럼 경로가 닿는 곳, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다." },
-        { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어지고 아래쪽에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로입니다.") },
+        { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어집니다. 지도 오른쪽 아래에 미니맵이, 그 옆에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로입니다.") },
         {
           id: "lines",
           type: "table",
@@ -500,11 +521,11 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "코드 열기", body: "항목을 누르면 지도 옆에 파일이 열리고 해당 줄로 이동합니다. IntelliJ IDEA로 열려면 ‘화면 배치와 설정’을 참고합니다." },
-            { id: "copy", title: "다이어그램으로 복사", body: "오른쪽 위의 복사 버튼을 누르면 경로가 Mermaid 다이어그램으로 복사됩니다. Pull Request나 문서의 Mermaid 코드 블록에 붙여 넣으면 GitHub와 GitLab이 그림으로 보여 줍니다." },
+            { id: "copy", title: "다이어그램으로 복사", body: "오른쪽 위의 복사 버튼을 누르면 경로가 Mermaid 다이어그램으로 복사됩니다. Pull Request나 문서의 Mermaid 코드 블록에 붙여 넣으면 GitHub와 GitLab이 그림으로 보여 줍니다. 접어 둔 항목은 접힌 채로 복사됩니다." },
             { id: "direction", title: "방향 전환", body: "오른쪽 아래의 화살표 버튼을 누르면 가로와 세로가 바뀝니다. 그 뒤로는 고른 방향이 유지됩니다." },
             { id: "filters", title: "목록 좁히기", body: "‘쓰기’는 데이터를 바꾸는 API만, ‘불확실’은 확인이 필요한 연결이 있는 API만 보여 줍니다." },
             { id: "refresh", title: "수정하면 자동으로 반영", body: "파일을 저장하면 몇 초 안에 지도가 갱신됩니다. 처음부터 다시 읽으려면 사이드바 위쪽의 ‘다시 분석’을 누릅니다." },
-            { id: "keys", title: "키보드", body: "/ 키로 검색하고, 화살표로 목록이나 경로를 이동하고, Enter로 코드를 엽니다." },
+            { id: "keys", title: "키보드", body: "/ 키로 목록을, Ctrl+F(Mac은 ⌘F)로 경로를 검색합니다. 화살표로 목록이나 경로를 이동하고, Enter로 코드를 열고, 스페이스로 항목 뒤를 접거나 펼칩니다." },
           ],
         },
         { id: "code", type: "image", ...shot("ko", "code", "왼쪽에 지도, 오른쪽에 고른 메서드 위치로 열린 OrderController.java", "코드는 지도 옆에 열립니다.") },
@@ -513,6 +534,27 @@ const ko: HavenHelpPageContent = {
         { id: "external-limits", type: "note", title: "다른 서비스의 주소", text: "주소와 토픽은 소스에서 알 수 있는 만큼만 보여 줍니다. 설정 파일에서 읽는 값은 ${payment.url}처럼 자리 표시 그대로 나옵니다. 토픽 이름을 소스에서 알 수 없거나 요청에 맞는 서비스가 여럿이면 경로는 거기서 끝납니다." },
       ],
       ...evidence("side bar help: help.start, help.lines, help.keys"),
+    },
+    {
+      id: "large-paths",
+      status: "published",
+      label: "큰 경로 보기",
+      title: "큰 경로 살펴보기",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "큰 프로젝트에서는 API 하나가 수백 개의 항목을 거치기도 합니다. 항목이 100개를 넘는 경로는 접힌 채로 열립니다. API에 가까운 항목부터 보이고, 필요한 곳만 펼쳐 볼 수 있습니다. 접기와 미니맵, 경로에서 찾기는 0.9.0에 새로 들어갔습니다." },
+        { id: "screenshot", type: "image", ...shot("ko", "large", "확대한 POST /api/orders/{orderId}/cancel의 경로. 접힌 StockService.release에 ‘데이터 1 · 쓰기 1’과 + 버튼이 있습니다. 지도 위 검색창에 update를 입력해 세 개를 찾았고, 그중 두 개가 지도에서 강조되어 있습니다. 오른쪽 아래 미니맵에는 지금 보이는 부분이 테두리로 표시됩니다.", "StockService.release를 접은 모습입니다. update로 찾으면 그 뒤에 접힌 SQL도 함께 셉니다.") },
+        {
+          id: "ways",
+          type: "facts",
+          items: [
+            { id: "fold", title: "접기와 펼치기", body: "항목에 마우스를 올리면 나오는 −를 누르면 그 뒤가 접힙니다. 접힌 항목의 +를 누르면 다음 항목이 나옵니다. 접힌 항목에는 그 뒤에 있는 데이터 접근, 쓰기, 다른 서비스 호출의 수가 나옵니다. 미니맵 아래의 접기 버튼은 앞부분만 남기고 접거나, 경로 전체를 펼칩니다." },
+            { id: "minimap", title: "미니맵으로 이동하기", body: "미니맵에는 경로 전체와 지금 보이는 부분이 나옵니다. 끌어서 이동하고, 마우스 휠로 확대하거나 축소합니다. 왼쪽 위 모서리를 끌면 크기가 바뀌고, 그 모서리를 두 번 누르면 원래 크기로 돌아갑니다. 아래의 첫 번째 버튼으로 숨길 수 있고, 지도가 아주 좁으면 저절로 숨습니다." },
+            { id: "search", title: "경로에서 찾기", body: "지도 위쪽의 돋보기를 누르거나 Ctrl+F(Mac은 ⌘F)를 누르고 메서드, 클래스, 테이블, 파일 이름의 일부를 입력합니다. Enter를 누르면 다음, Shift+Enter를 누르면 이전 결과로 갑니다. 접힌 곳에 있으면 그곳까지 펼쳐서 보여 줍니다." },
+            { id: "table", title: "테이블을 쓰는 곳 보기", body: "상세에서 테이블을 고르면 경로에서 그 테이블을 쓰는 항목이 강조됩니다." },
+          ],
+        },
+      ],
+      ...evidence("README.md#find-your-way-on-a-large-path", "side bar help: help.large"),
     },
     {
       id: "find",
@@ -526,7 +568,7 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "search", title: "이름으로 찾기", body: "검색창에 클래스, Mapper, SQL 이름의 일부를 입력하고 결과를 고르면 상세에 그 코드를 거치는 API가 나옵니다." },
-            { id: "table", title: "테이블로 찾기", body: "테이블 이름을 입력하고 ‘테이블’이라고 표시된 결과를 고릅니다. 데이터를 쓰는 API와 읽기만 하는 API, 사용하는 SQL이 상세에 나뉘어 나옵니다." },
+            { id: "table", title: "테이블로 찾기", body: "테이블 이름을 입력하고 ‘테이블’이라고 표시된 결과를 고릅니다. 데이터를 쓰는 API와 읽기만 하는 API, 사용하는 SQL이 상세에 나뉘어 나옵니다. 열려 있는 경로에서는 그 테이블을 쓰는 항목이 강조됩니다." },
             { id: "cursor", title: "커서 위치에서 찾기", body: "Java나 Rust 파일에서 커서가 있는 메서드가 목록 위에 표시됩니다. 누르면 그 메서드의 경로나, 거치는 API를 볼 수 있습니다." },
             { id: "lens", title: "API 메서드에서 찾기", body: "API나 스케줄러, 메시지를 처리하는 메서드 위의 ‘Code Map에서 보기’를 누릅니다. 이 링크는 설정에서 끌 수 있습니다." },
             { id: "menu", title: "다른 메서드에서 찾기", body: "메서드를 우클릭하고 ‘Code Map에서 보기’를 고릅니다." },
@@ -642,7 +684,7 @@ const ko: HavenHelpPageContent = {
             { id: "language", title: "언어", body: "한국어와 영어를 지원하며, VS Code의 표시 언어를 따릅니다." },
           ],
         },
-        { id: "light", type: "image", ...shot("ko", "overview-light", "밝은 테마의 VS Code에서 경로 아래쪽에 상세를 둔 Code Map", "색은 VS Code 테마를 따릅니다. 상세를 아래로 옮기면 옆으로 넓은 경로를 보기 좋습니다.") },
+        { id: "light", type: "image", ...shot("ko", "overview-light", "밝은 테마의 VS Code에서 경로 아래쪽에 상세를 둔 Code Map", "색은 VS Code 테마를 따릅니다. 상세를 아래로 옮기고 미니맵을 숨기면 옆으로 넓은 경로를 보기 좋습니다.") },
         { id: "summary", type: "paragraph", text: "사이드바 위쪽의 톱니바퀴를 누르면 설정이 열립니다. 맨 위에서 프로젝트 폴더, 추가한 내용의 저장 위치, 그 파일을 추적하는 Git 저장소를 확인할 수 있습니다." },
         { id: "screenshot", type: "image", ...shot("ko", "settings", "Code Map 사이드바의 설정. 프로젝트 폴더, links.json 위치, Git 저장소, 코드를 여는 곳이 보입니다.", "사이드바에서 연 설정입니다.") },
         {
