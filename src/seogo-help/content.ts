@@ -3,8 +3,8 @@ import { screenshot, type ShotName } from "./screenshots";
 
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
 // Windows, starting from an empty folder. The two languages were done separately, so the answers in
-// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.1.
-const REVIEWED = "seogo 0.6.1";
+// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.2.
+const REVIEWED = "seogo 0.6.2";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -62,10 +62,10 @@ const en: HavenHelpPageContent = {
           items: [
             { id: "orca", title: "Orca", body: "seogo is built to be used in Orca, a separate app that CELLAXON does not make. The side panel needs Orca 1.4.246 or later. Everything else works without the panel." },
             { id: "agent", title: "Claude Code", body: "Have Claude Code logged in within Orca. We tried this guide only with Claude Code in Orca, and only on Windows." },
-            { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still a pre-release (0.x), so things may change." },
+            { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still in preview (0.x), so things may change." },
           ],
         },
-        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. Where they show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
+        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. Some words are different in seogo 0.6.2: the panel's card, for example, now says “personas” instead of “people.” Where they show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#quick-start", "docs/clients/orca.md"),
     },
@@ -116,7 +116,7 @@ const en: HavenHelpPageContent = {
               { caption: "macOS (not tested) and Linux", language: "sh", code: INSTALL_UNIX },
             ] },
             { id: "start", title: "Make the folder", body: "Go to your home folder and start the setup there.", commands: [{ caption: "On any system", language: "sh", code: START }] },
-            { id: "answer", title: "Answer the questions", body: "Press Enter to accept a suggested answer. When it asks which bot should answer from the folder, type the number next to helper." },
+            { id: "answer", title: "Answer the questions", body: "Press Enter to accept a suggested answer. When it asks which bot should answer from the folder, type the number next to helper. When it asks for the language of the instructions, type the number next to `en`." },
             { id: "confirm", title: "Read the plan and confirm", body: "It lists everything it will do on your computer. Type `y` to go ahead, then continue with “3. First conversation”." },
           ],
         },
@@ -249,7 +249,7 @@ const en: HavenHelpPageContent = {
           type: "steps",
           title: "Disconnect seogo from the bot",
           items: [
-            { id: "ask", title: "Ask what would change", body: "The bot shows what disconnecting would change: its seogo tools, the seogo part of its instructions, the side panel, and the daily commit automation if you have one. The personas, rooms, and memories in my-team aren't touched.", send: "How would I disconnect seogo from this bot? Show me what would change before you do anything.", image: shot("en", "disconnect", "Seorangi lists four things that disconnecting would change and says nothing has changed so far", "This is only the preview. We didn't actually disconnect the bot or remove the server for this guide.") },
+            { id: "ask", title: "Ask what would change", body: "The bot shows what disconnecting would change: its seogo tools, the seogo part of its instructions, the side panel, and the daily and weekly automations if you have them. The personas, rooms, and memories in my-team aren't touched.", send: "How would I disconnect seogo from this bot? Show me what would change before you do anything.", image: shot("en", "disconnect", "Seorangi lists four things that disconnecting would change and says nothing has changed so far", "This is only the preview. We didn't actually disconnect the bot or remove the server for this guide.") },
             { id: "server", title: "Stop the server too, if you want", body: "After disconnecting, the server still starts when you log in. To stop it, run this in my-team. It only shows the commands you need and removes nothing by itself. On Windows it prints two lines: paste them into PowerShell to stop the server and remove its login task. You don't need administrator rights. If you run `seogo setup --apply` later, the server is registered again, unless autostart is set to false in `.seogo/setup.toml` in my-team.", commands: [{ caption: "Show how to remove the server", language: "sh", code: "seogo service uninstall" }] },
           ],
         },
@@ -327,10 +327,10 @@ const ko: HavenHelpPageContent = {
           items: [
             { id: "orca", title: "Orca", body: "seogo는 Orca에서 쓰도록 만들었습니다. Orca는 CELLAXON의 제품이 아닙니다. 옆 패널을 쓰려면 Orca 1.4.246 이상이 필요하고, 나머지는 패널 없이도 됩니다." },
             { id: "agent", title: "Claude Code", body: "Orca에서 Claude Code에 로그인해 두어야 합니다. 이 도움말의 순서는 Windows의 Orca에서 Claude Code로만 해 보았습니다." },
-            { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 정식 출시 전(0.x)이라 바뀌는 것이 있을 수 있습니다." },
+            { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 미리 보기(0.x) 단계라 바뀌는 것이 있을 수 있습니다." },
           ],
         },
-        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
+        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. seogo 0.6.2에서는 몇몇 표현이 달라졌습니다. 예를 들어 패널 카드의 ‘사람’은 이제 ‘인물’로 나옵니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
       ],
       ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#빠른-시작", "docs/clients/orca.md"),
     },
@@ -514,7 +514,7 @@ const ko: HavenHelpPageContent = {
           type: "steps",
           title: "봇에서 연결 끊기",
           items: [
-            { id: "ask", title: "무엇이 바뀌는지 묻기", body: "연결을 끊으면 무엇이 바뀌는지 먼저 보여 줍니다. 봇의 seogo 도구, 봇의 지침에 있는 seogo 내용, 옆 패널이 없어집니다. 매일 커밋하는 자동화를 만들었다면 그것도 없어집니다. my-team에 있는 인물, 방, 기억은 그대로입니다.", send: "이 봇에서 서고 연결을 끊으려면 어떻게 돼? 하기 전에 무엇이 바뀌는지 보여 줘.", image: shot("ko", "disconnect", "서랑이가 연결을 끊으면 바뀌는 것 네 가지를 보여 주고 아직 아무것도 바꾸지 않았다고 알리는 화면", "미리 보기만 한 화면입니다. 이 도움말을 만들면서 실제로 연결을 끊거나 서버를 없애지는 않았습니다.") },
+            { id: "ask", title: "무엇이 바뀌는지 묻기", body: "연결을 끊으면 무엇이 바뀌는지 먼저 보여 줍니다. 봇의 seogo 도구, 봇의 지침에 있는 seogo 내용, 옆 패널이 없어집니다. 매일 커밋하는 자동화나 매주 살펴보는 자동화를 만들었다면 그것도 없어집니다. my-team에 있는 인물, 방, 기억은 그대로입니다.", send: "이 봇에서 서고 연결을 끊으려면 어떻게 돼? 하기 전에 무엇이 바뀌는지 보여 줘.", image: shot("ko", "disconnect", "서랑이가 연결을 끊으면 바뀌는 것 네 가지를 보여 주고 아직 아무것도 바꾸지 않았다고 알리는 화면", "미리 보기만 한 화면입니다. 이 도움말을 만들면서 실제로 연결을 끊거나 서버를 없애지는 않았습니다.") },
             { id: "server", title: "서버도 끄고 싶으면", body: "연결을 끊어도 서버는 로그인할 때마다 켜집니다. 끄려면 my-team에서 아래 명령을 실행합니다. 이 명령은 필요한 명령을 보여 주기만 하고 직접 지우지는 않습니다. Windows에서는 두 줄이 나옵니다. PowerShell에 붙여 넣으면 서버가 꺼지고 로그인할 때 켜는 작업도 없어집니다. 관리자 권한은 필요 없습니다. 나중에 `seogo setup --apply`를 실행하면 다시 등록되며, my-team의 `.seogo/setup.toml`에서 autostart를 false로 두면 등록되지 않습니다.", commands: [{ caption: "서버를 없애는 방법 보기", language: "sh", code: "seogo service uninstall" }] },
           ],
         },
