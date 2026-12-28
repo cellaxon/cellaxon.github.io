@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.5.0 package (they look the same in 0.5.1) with a small fictional project, sample-shop. What is filled in there was added by
-// Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.5.1";
+// 0.5.0 package (they look the same in 0.6.0) with a small fictional project, sample-shop, and those of axum the
+// 0.6.0 package with sample-shop-axum. What is filled in there was added by Claude Code, started with the button.
+const REVIEWED = "cellaxon-code-map 0.6.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -29,8 +29,8 @@ const en: HavenHelpPageContent = {
     id: "hero",
     status: "Preview available",
     title: "CELLAXON Code Map help",
-    lead: "CELLAXON Code Map is a VS Code extension for Java Spring projects. Pick an API and see the code it runs through, from the controller to the SQL.",
-    note: "Install it from the VS Code Marketplace or Open VSX. The screenshots on this page use a small fictional project, so you'll see your own APIs instead.",
+    lead: "CELLAXON Code Map is a VS Code extension for Java Spring and Rust axum projects. Pick an API and see the code it runs through, from the controller or handler to the SQL.",
+    note: "Install it from the VS Code Marketplace or Open VSX. The screenshots on this page use small fictional projects, so you'll see your own APIs instead.",
     mediaAlt: "Code Map in VS Code, with the list of APIs on the left and the path of POST /api/orders from controller to SQL on the right",
     ...evidence("README.md#cellaxon-code-map"),
   },
@@ -46,11 +46,11 @@ const en: HavenHelpPageContent = {
       label: "Overview",
       title: "Follow an API down to its SQL",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper, SQL statement, or table to see which APIs use it before you change it. Requests to other services and messages the code sends are on the path too. If the listener of a message or the other service is in the same project, the path continues there. Scheduled jobs, message listeners, filters, interceptors, and code that runs at startup are in the same list as the APIs." },
+        { id: "summary", type: "paragraph", text: "Code Map reads your source and draws the path of each API: controller or handler, service, MyBatis mapper or Spring Data repository, and the SQL statement, entity, or DTO behind it. Select any step to open its code. It also works the other way around: pick a mapper, SQL statement, or table to see which APIs use it before you change it. Requests to other services and messages the code sends are on the path too. If the listener of a message or the other service is in the same project, the path continues there. Scheduled jobs, message listeners, filters, interceptors, and code that runs at startup are in the same list as the APIs. The table shows what is followed in Java Spring; for Rust, see Rust with axum." },
         {
           id: "support",
           type: "table",
-          columns: ["Area", "What Code Map follows"],
+          columns: ["In Java", "What Code Map follows"],
           rows: [
             ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping, including paths written with constants"],
             ["Scheduled jobs", "Methods with @Scheduled, and Quartz jobs with the time they run at if the source tells it"],
@@ -65,12 +65,40 @@ const en: HavenHelpPageContent = {
             ["Requests to other services", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, the HTTP clients of Java and Apache, and OkHttp. The path continues in the controller of another module if exactly one matches."],
             ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail. For Kafka, RabbitMQ, JMS, SQS, and Pulsar, the path continues in the project's own listeners of that topic or queue."],
             ["Not on its own", "Aspects, GraphQL resolvers, functional routes, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
-            ["Not supported", "Kotlin and Groovy source, and frameworks other than Spring"],
+            ["Not supported", "Kotlin and Groovy source, and Java frameworks other than Spring"],
           ],
         },
         { id: "static", type: "note", title: "The map can be incomplete", text: "Code Map doesn't build or run your project, so it can't always tell which code will run. It shows you where: uncertain connections are drawn as dashed lines, and the Gaps tab lists what it couldn't follow." },
       ],
       ...evidence("README.md#use"),
+    },
+    {
+      id: "rust",
+      status: "published",
+      label: "Rust with axum",
+      title: "Rust projects with axum and SQLx",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "Open a folder with a Cargo project, and the map works the same way: from the route to the handler, through services and traits, to the SQL that SQLx runs and its tables. Finding what uses your code, checking your changes, filling in gaps, and sharing the map all work as described below. This needs Code Map 0.6.0 or later." },
+        { id: "screenshot", type: "image", ...shot("en", "axum-overview", "The path of POST /api/orders in an axum project: the handler place, OrderService.place, the functions of PgOrderRepository and ProductRepository, and four SQL statements. The list also shows the extractor CurrentCustomer and main.", "The path of POST /api/orders in a small axum project. The service uses the repository through a trait.") },
+        {
+          id: "support",
+          type: "table",
+          columns: ["In Rust", "What Code Map follows"],
+          rows: [
+            ["API endpoints", "Routes added with route, nest, merge, and fallback, including routers built across several functions, files, and crates of a workspace"],
+            ["Middleware and extractors", "from_fn, from_extractor, and types with FromRequest or FromRequestParts, if they lead to data. They're listed separately from the APIs, marked FILTER."],
+            ["Startup code", "main, if it leads to data"],
+            ["Calls", "Functions, methods, and traits with their implementations, also behind Arc<dyn Trait> and type parameters"],
+            ["Data access", "SQLx: query, query_as, query_scalar, their macros, the query_file macros, raw_sql, and QueryBuilder"],
+            ["Tables", "Table names in that SQL, also if it's put together with format!, constants, or push_str"],
+            ["Not on its own", "Routes generated by a macro, such as with utoipa-axum, tower services you wrote yourself, scheduled jobs, and requests to other services"],
+            ["Not supported", "Diesel, SeaORM, tokio-postgres, and web frameworks other than axum"],
+          ],
+        },
+        { id: "changes-image", type: "image", ...shot("en", "axum-changes", "The Changes tab for the axum project lists three affected APIs, and as changed code order_detail.sql, the constant RECENT, and ProductRepository.reserve. On the map, the SQL statement and ProductRepository.reserve are outlined in yellow.", "The Changes tab compares functions, types, constants, and SQL files. A constant is followed to every function that uses it.") },
+        { id: "new", type: "note", title: "Support for Rust is new", text: "It has been checked with three public axum projects and may miss code that is written differently. If something is missing or wrong in your project, please open an issue at github.com/cellaxon/code-map. Issues are public, so don't include confidential code." },
+      ],
+      ...evidence("README.md#what-it-follows-in-rust"),
     },
     {
       id: "getting-started",
@@ -83,7 +111,7 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "vscode", title: "VS Code 1.101 or later", body: "The desktop version of VS Code." },
-            { id: "project", title: "A Java Spring project", body: "Open a folder that contains a Maven or Gradle project. You don't need to build it first." },
+            { id: "project", title: "A Java Spring or Rust axum project", body: "Open a folder that contains a Maven, Gradle, or Cargo project. You don't need to build it first." },
             { id: "agent", title: "A coding agent (optional)", body: "Only needed to fill in gaps, or to let an agent look things up in the map." },
           ],
         },
@@ -153,7 +181,7 @@ const en: HavenHelpPageContent = {
           items: [
             { id: "search", title: "By name", body: "Type part of a class, mapper, or SQL name in the search box, then pick a result. The details list the APIs that use it." },
             { id: "table", title: "By table", body: "Type a table name and pick the result marked Table. The details list the APIs that write to it, those that only read it, and the SQL they use." },
-            { id: "cursor", title: "From the cursor", body: "The method at the cursor in a Java file appears above the list. Select it to see its path, or the APIs that pass through it." },
+            { id: "cursor", title: "From the cursor", body: "The method at the cursor in a Java or Rust file appears above the list. Select it to see its path, or the APIs that pass through it." },
             { id: "lens", title: "From an API method", body: "Select Show in Code Map above a method that handles an API, a schedule, or a message. You can turn these links off in Settings." },
             { id: "menu", title: "From any method", body: "Right-click a method and choose Show in Code Map." },
           ],
@@ -181,10 +209,10 @@ const en: HavenHelpPageContent = {
             { id: "compare", title: "Choose what to compare with", body: "Not committed yet compares with the last commit. Pick a branch, such as main, to see everything since your work left it." },
             { id: "apis", title: "Affected APIs", body: "Each API shows the changed code behind it. Select one to see its path, with the changed steps outlined in yellow. APIs that are new, moved, or removed are marked." },
             { id: "code", title: "Changed code", body: "Methods, SQL statements, result maps, and data types that differ. Comments and formatting don’t count." },
-            { id: "others", title: "Not followed", body: "Changed files that Code Map doesn’t read, such as pom.xml or application.yml. Check yourself what they affect." },
+            { id: "others", title: "Not followed", body: "Changed files that Code Map doesn’t read, such as pom.xml, application.yml, or Cargo.toml. Check yourself what they affect." },
           ],
         },
-        { id: "limits", type: "note", title: "What it needs, and what it can miss", text: "The project has to be in a Git repository, Git has to be installed, and you have to trust the folder. A changed constant is followed only within its own class. A changed filter or interceptor is listed itself, but not the APIs it runs on. Changes to @ControllerAdvice classes are listed as changed code but aren’t linked to APIs." },
+        { id: "limits", type: "note", title: "What it needs, and what it can miss", text: "The project has to be in a Git repository, Git has to be installed, and you have to trust the folder. In Java, a changed constant is followed only within its own class. A changed filter, interceptor, or middleware function is listed itself, but not the APIs it runs on. Changes to @ControllerAdvice classes, or to how a Rust error type becomes a response, are listed as changed code but aren’t linked to APIs." },
       ],
       ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
     },
@@ -238,7 +266,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Tool", "What it does"],
           rows: [
-            ["list_endpoints", "Lists the APIs, scheduled jobs, message listeners, filters, interceptors, and startup code"],
+            ["list_endpoints", "Lists the APIs, scheduled jobs, message listeners, filters, middleware, interceptors, and startup code"],
             ["trace_endpoint", "Shows the path of an API, the tables it uses, and its calls to other services"],
             ["find_usages", "Finds the APIs that use a class, method, SQL statement, or table"],
             ["find_impact", "Finds the APIs that changed code affects"],
@@ -315,7 +343,7 @@ const en: HavenHelpPageContent = {
           type: "table",
           columns: ["Problem", "What to try"],
           rows: [
-            ["No APIs are found", "Check that the folder you opened contains the Java source with @Controller or @RestController classes. In a workspace with several folders, select Switch Project at the top of the sidebar."],
+            ["No APIs are found", "Check that the folder you opened contains the source: Java with @Controller or @RestController classes, or Rust with axum routes. In a workspace with several folders, select Switch Project at the top of the sidebar."],
             ["An API's path stops early", "Look for a dashed line or a remark such as “no implementation found” on the last step. The called code may be in a library or another module that isn't in the folder."],
             ["The first analysis takes a long time", "Large projects on a slow disk can take a while. The number of files read shows that it's still working. If nothing moves, the time since the last progress is shown."],
             ["Claude Code isn't offered", "It's offered only if the claude command is on your PATH. Restart VS Code after installing it."],
@@ -347,7 +375,7 @@ const ko: HavenHelpPageContent = {
     id: "hero",
     status: "미리 보기 제공 중",
     title: "CELLAXON Code Map 도움말",
-    lead: "CELLAXON Code Map은 Java Spring 프로젝트용 VS Code 확장입니다. API를 하나 고르면 컨트롤러부터 SQL까지 어떤 코드를 거치는지 보여 줍니다.",
+    lead: "CELLAXON Code Map은 Java Spring과 Rust axum 프로젝트용 VS Code 확장입니다. API를 하나 고르면 컨트롤러나 핸들러부터 SQL까지 어떤 코드를 거치는지 보여 줍니다.",
     note: "VS Code Marketplace나 Open VSX에서 설치할 수 있습니다. 이 페이지의 화면은 가상의 작은 예제 프로젝트로 만든 것이어서, 실제로는 여러분의 API가 보입니다.",
     mediaAlt: "VS Code에서 연 Code Map. 왼쪽에 API 목록, 오른쪽에 POST /api/orders가 컨트롤러에서 SQL까지 거치는 경로가 보입니다.",
     ...evidence("README.md#cellaxon-code-map"),
@@ -364,11 +392,11 @@ const ko: HavenHelpPageContent = {
       label: "소개",
       title: "API에서 SQL까지 한 번에 따라가기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL, 테이블을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 다른 서비스 호출과 보내는 메시지도 경로에 나옵니다. 메시지를 받는 리스너나 호출하는 서비스가 같은 프로젝트에 있으면 경로가 그리로 이어집니다. 스케줄러, 메시지 리스너, 필터, 인터셉터, 시작할 때 실행되는 코드는 API와 같은 목록에 있습니다." },
+        { id: "summary", type: "paragraph", text: "소스 코드를 읽어 API마다 컨트롤러나 핸들러, 서비스, MyBatis Mapper나 Spring Data Repository, 그리고 그 뒤의 SQL·엔티티·DTO까지 경로를 그립니다. 경로의 항목을 누르면 해당 코드가 열립니다. 거꾸로 Mapper나 SQL, 테이블을 골라 어떤 API가 쓰는지 찾을 수도 있어, 고치기 전에 영향 범위를 확인하기 좋습니다. 다른 서비스 호출과 보내는 메시지도 경로에 나옵니다. 메시지를 받는 리스너나 호출하는 서비스가 같은 프로젝트에 있으면 경로가 그리로 이어집니다. 스케줄러, 메시지 리스너, 필터, 인터셉터, 시작할 때 실행되는 코드는 API와 같은 목록에 있습니다. 아래 표는 Java Spring의 지원 범위이고, Rust는 ‘Rust axum’에 있습니다." },
         {
           id: "support",
           type: "table",
-          columns: ["구분", "지원 범위"],
+          columns: ["Java", "지원 범위"],
           rows: [
             ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등). 상수로 쓴 경로도 읽습니다."],
             ["스케줄러", "@Scheduled가 붙은 메서드와 Quartz 작업. Quartz 작업은 소스에서 알 수 있으면 실행 시각도 표시"],
@@ -383,12 +411,40 @@ const ko: HavenHelpPageContent = {
             ["다른 서비스 호출", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, Java와 Apache의 HTTP 클라이언트, OkHttp. 다른 모듈에 맞는 컨트롤러가 하나뿐이면 경로가 그리로 이어집니다."],
             ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일. Kafka, RabbitMQ, JMS, SQS, Pulsar는 프로젝트 안에서 그 토픽이나 큐를 받는 리스너로 경로가 이어집니다."],
             ["자동으로 찾지 못하는 것", "AOP, GraphQL 리졸버, 함수형 라우트, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
-            ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 프레임워크"],
+            ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 Java 프레임워크"],
           ],
         },
         { id: "static", type: "note", title: "지도에 빠진 부분이 있을 수 있습니다", text: "프로젝트를 빌드하거나 실행하지 않고 코드만 읽기 때문에, 실제로 어떤 코드가 실행될지 알 수 없는 곳이 있습니다. 확실하지 않은 연결은 파선으로 그리고, 따라가지 못한 곳은 ‘빈 곳’ 탭에 모아 보여 줍니다." },
       ],
       ...evidence("README.md#use"),
+    },
+    {
+      id: "rust",
+      status: "published",
+      label: "Rust axum",
+      title: "Rust axum + SQLx 프로젝트",
+      blocks: [
+        { id: "summary", type: "paragraph", text: "Cargo 프로젝트가 있는 폴더를 열면 같은 방식으로 지도를 볼 수 있습니다. 라우트에서 핸들러, 서비스와 트레이트를 거쳐 SQLx가 실행하는 SQL과 테이블까지 이어집니다. 코드를 쓰는 API 찾기, 바뀐 코드의 영향, 빈 곳 채우기, 팀과 공유하기도 아래 설명과 같습니다. Code Map 0.6.0 이상이 필요합니다." },
+        { id: "screenshot", type: "image", ...shot("ko", "axum-overview", "axum 프로젝트에서 POST /api/orders의 경로. 핸들러 place, OrderService.place, PgOrderRepository와 ProductRepository의 함수, SQL 네 개가 이어집니다. 목록에는 추출자 CurrentCustomer와 main도 있습니다.", "작은 axum 프로젝트에서 POST /api/orders가 거치는 경로입니다. 서비스는 트레이트를 통해 저장소 코드를 부릅니다.") },
+        {
+          id: "support",
+          type: "table",
+          columns: ["Rust", "지원 범위"],
+          rows: [
+            ["API", "route, nest, merge, fallback으로 등록한 라우트. 여러 함수와 파일, 워크스페이스의 여러 크레이트에 나눠 만든 라우터도 읽습니다."],
+            ["미들웨어와 추출자", "데이터에 닿는 from_fn, from_extractor와 FromRequest·FromRequestParts를 구현한 타입. API와 따로 FILTER로 표시됩니다."],
+            ["시작할 때 실행되는 코드", "데이터에 닿는 main"],
+            ["호출", "함수, 메서드, 트레이트와 그 구현. Arc<dyn Trait>과 타입 매개변수 뒤에 있는 것도 따라갑니다."],
+            ["데이터 접근", "SQLx의 query, query_as, query_scalar와 그 매크로, query_file 매크로, raw_sql, QueryBuilder"],
+            ["테이블", "위 SQL에 나온 테이블. format!, 상수, push_str로 조합한 SQL도 읽습니다."],
+            ["자동으로 찾지 못하는 것", "utoipa-axum처럼 매크로가 만드는 라우트, 직접 작성한 tower 서비스, 스케줄러, 다른 서비스 호출"],
+            ["지원하지 않는 것", "Diesel, SeaORM, tokio-postgres, axum이 아닌 웹 프레임워크"],
+          ],
+        },
+        { id: "changes-image", type: "image", ...shot("ko", "axum-changes", "axum 프로젝트의 변경 탭에 영향받는 API 세 개와, 바뀐 코드로 order_detail.sql, 상수 RECENT, ProductRepository.reserve가 보입니다. 지도에는 SQL과 ProductRepository.reserve에 노란 테두리가 있습니다.", "‘변경’ 탭은 함수, 타입, 상수, SQL 파일을 비교합니다. 상수를 바꾸면 그 상수를 쓰는 함수를 모두 따라갑니다.") },
+        { id: "new", type: "note", title: "Rust 지원은 처음 나왔습니다", text: "공개된 axum 프로젝트 세 개로 확인했습니다. 코드를 작성한 방식이 다르면 빠지는 곳이 있을 수 있습니다. 빠지거나 잘못된 곳이 있으면 github.com/cellaxon/code-map에 이슈로 알려 주세요. 이슈는 공개되므로 외부에 알릴 수 없는 코드는 넣지 마세요." },
+      ],
+      ...evidence("README.md#what-it-follows-in-rust"),
     },
     {
       id: "getting-started",
@@ -401,7 +457,7 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "vscode", title: "VS Code 1.101 이상", body: "데스크톱용 VS Code가 필요합니다." },
-            { id: "project", title: "Java Spring 프로젝트", body: "Maven이나 Gradle 프로젝트가 있는 폴더를 엽니다. 미리 빌드하지 않아도 됩니다." },
+            { id: "project", title: "Java Spring 또는 Rust axum 프로젝트", body: "Maven, Gradle, Cargo 프로젝트가 있는 폴더를 엽니다. 미리 빌드하지 않아도 됩니다." },
             { id: "agent", title: "코딩 에이전트(선택)", body: "빈 곳을 채우거나 에이전트가 지도를 조회하게 할 때만 필요합니다." },
           ],
         },
@@ -471,7 +527,7 @@ const ko: HavenHelpPageContent = {
           items: [
             { id: "search", title: "이름으로 찾기", body: "검색창에 클래스, Mapper, SQL 이름의 일부를 입력하고 결과를 고르면 상세에 그 코드를 거치는 API가 나옵니다." },
             { id: "table", title: "테이블로 찾기", body: "테이블 이름을 입력하고 ‘테이블’이라고 표시된 결과를 고릅니다. 데이터를 쓰는 API와 읽기만 하는 API, 사용하는 SQL이 상세에 나뉘어 나옵니다." },
-            { id: "cursor", title: "커서 위치에서 찾기", body: "Java 파일에서 커서가 있는 메서드가 목록 위에 표시됩니다. 누르면 그 메서드의 경로나, 거치는 API를 볼 수 있습니다." },
+            { id: "cursor", title: "커서 위치에서 찾기", body: "Java나 Rust 파일에서 커서가 있는 메서드가 목록 위에 표시됩니다. 누르면 그 메서드의 경로나, 거치는 API를 볼 수 있습니다." },
             { id: "lens", title: "API 메서드에서 찾기", body: "API나 스케줄러, 메시지를 처리하는 메서드 위의 ‘Code Map에서 보기’를 누릅니다. 이 링크는 설정에서 끌 수 있습니다." },
             { id: "menu", title: "다른 메서드에서 찾기", body: "메서드를 우클릭하고 ‘Code Map에서 보기’를 고릅니다." },
           ],
@@ -499,10 +555,10 @@ const ko: HavenHelpPageContent = {
             { id: "compare", title: "비교 대상 고르기", body: "‘커밋하지 않은 변경’은 마지막 커밋과 비교합니다. main 같은 브랜치를 고르면 그 브랜치에서 갈라진 뒤의 변경을 모두 봅니다." },
             { id: "apis", title: "영향받는 API", body: "API마다 원인이 된 코드가 함께 나옵니다. API를 고르면 경로가 열리고 바뀐 단계에 노란 테두리가 생깁니다. 새로 생기거나, 주소가 바뀌거나, 사라진 API도 표시됩니다." },
             { id: "code", title: "바뀐 코드", body: "달라진 메서드, SQL, resultMap, 데이터 타입입니다. 주석이나 줄 정리는 변경으로 세지 않습니다." },
-            { id: "others", title: "따라가지 못한 파일", body: "pom.xml이나 application.yml처럼 Code Map이 읽지 않는 파일입니다. 영향은 직접 확인하세요." },
+            { id: "others", title: "따라가지 못한 파일", body: "pom.xml, application.yml, Cargo.toml처럼 Code Map이 읽지 않는 파일입니다. 영향은 직접 확인하세요." },
           ],
         },
-        { id: "limits", type: "note", title: "필요한 것과 빠질 수 있는 것", text: "Git이 설치되어 있고, 프로젝트가 Git 저장소 안에 있으며, 폴더를 신뢰한 상태여야 합니다. 상수를 바꾸면 그 클래스 안에서만 영향을 따라갑니다. 필터나 인터셉터를 바꾸면 그 항목은 나오지만, 그것이 실행되는 API는 나오지 않습니다. @ControllerAdvice 클래스의 변경은 바뀐 코드에는 나오지만 API와 연결되지는 않습니다." },
+        { id: "limits", type: "note", title: "필요한 것과 빠질 수 있는 것", text: "Git이 설치되어 있고, 프로젝트가 Git 저장소 안에 있으며, 폴더를 신뢰한 상태여야 합니다. Java 상수를 바꾸면 그 클래스 안에서만 영향을 따라갑니다. 필터나 인터셉터, 미들웨어를 바꾸면 그 항목은 나오지만, 그것이 실행되는 API는 나오지 않습니다. @ControllerAdvice 클래스나, Rust에서 오류 타입을 응답으로 바꾸는 코드의 변경은 바뀐 코드에는 나오지만 API와 연결되지는 않습니다." },
       ],
       ...evidence("README.md#see-what-your-changes-affect", "side bar help: help.changes"),
     },
@@ -556,7 +612,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["도구", "하는 일"],
           rows: [
-            ["list_endpoints", "API, 스케줄러, 메시지 리스너, 필터, 인터셉터, 시작할 때 실행되는 코드 목록 조회"],
+            ["list_endpoints", "API, 스케줄러, 메시지 리스너, 필터, 미들웨어, 인터셉터, 시작할 때 실행되는 코드 목록 조회"],
             ["trace_endpoint", "API 하나의 경로와 사용하는 테이블, 다른 서비스 호출 조회"],
             ["find_usages", "클래스, 메서드, SQL, 테이블을 쓰는 API 찾기"],
             ["find_impact", "바뀐 코드가 영향을 주는 API 찾기"],
@@ -633,7 +689,7 @@ const ko: HavenHelpPageContent = {
           type: "table",
           columns: ["증상", "해결 방법"],
           rows: [
-            ["API가 하나도 나오지 않음", "연 폴더 안에 @Controller나 @RestController가 있는 Java 소스가 있는지 확인하세요. 폴더가 여러 개인 작업 영역이라면 사이드바 위쪽의 ‘프로젝트 바꾸기’를 누르세요."],
+            ["API가 하나도 나오지 않음", "연 폴더 안에 @Controller나 @RestController가 있는 Java 소스나 axum 라우트가 있는 Rust 소스가 있는지 확인하세요. 폴더가 여러 개인 작업 영역이라면 사이드바 위쪽의 ‘프로젝트 바꾸기’를 누르세요."],
             ["경로가 중간에 끊김", "마지막 항목에 파선이나 ‘구현 클래스를 찾지 못함’ 같은 설명이 있는지 보세요. 호출한 코드가 라이브러리나, 폴더에 없는 다른 모듈에 있을 수 있습니다."],
             ["첫 분석이 오래 걸림", "큰 프로젝트를 느린 디스크에서 열면 시간이 걸립니다. 읽은 파일 수가 늘고 있으면 진행 중입니다. 멈춰 있으면 얼마나 변화가 없었는지도 표시됩니다."],
             ["선택지에 Claude Code가 없음", "claude 명령이 PATH에 있어야 나옵니다. 설치한 뒤 VS Code를 다시 시작하세요."],
