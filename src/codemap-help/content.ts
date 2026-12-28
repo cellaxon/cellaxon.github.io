@@ -10,7 +10,7 @@ function evidence(...sources: string[]) {
 }
 
 function shot(language: HavenHelpLanguage, name: string, alt: string, caption?: string): HavenHelpImage {
-  return { src: `/assets/products/code-map/${name}-${language}.png`, alt, width: 1600, height: 1000, caption };
+  return { src: `/assets/products/code-map/${name}-${language}.webp`, alt, width: 1600, height: 1000, caption };
 }
 
 const en: HavenHelpPageContent = {

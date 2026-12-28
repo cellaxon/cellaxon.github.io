@@ -513,7 +513,7 @@ function Products({ language }: { language: Language }) {
   const licenseLabel = (product: keyof typeof licenses) => (licenses[product] === "free" ? text.freeLabel : licenses[product]);
   const codemapTabbedScreens = codemapScreenIds.map((id) => ({
     id,
-    src: `/assets/products/code-map/${id}-${language}.png`,
+    src: `/assets/products/code-map/${id}-${language}.webp`,
     tab: codemap.tabs[id],
     alt: codemap.mediaAlt[id],
   }));
@@ -681,7 +681,7 @@ function Products({ language }: { language: Language }) {
           <img className="product-logo" src="/assets/products/haven-icon.svg" alt="" />
           <div>
             <div className="upcoming-head">
-              <h4>Haven Desktop</h4>
+              <h4>CELLAXON Haven Desktop</h4>
               <span className="license-tag">{licenseLabel("havenDesktop")}</span>
             </div>
             <p>{haven.body}</p>

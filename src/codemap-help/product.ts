@@ -7,8 +7,8 @@ export const codemap: HelpProduct = {
   overviewAnchor: "#code-map",
   icon: "/assets/products/code-map-icon.png",
   heroImage: {
-    en: { src: "/assets/products/code-map/overview-en.png", width: 1600, height: 1000 },
-    ko: { src: "/assets/products/code-map/overview-ko.png", width: 1600, height: 1000 },
+    en: { src: "/assets/products/code-map/overview-en.webp", width: 1600, height: 1000 },
+    ko: { src: "/assets/products/code-map/overview-ko.webp", width: 1600, height: 1000 },
   },
   mailSubject: { en: "CELLAXON Code Map support", ko: "CELLAXON Code Map 문의" },
   contactSectionId: "privacy",

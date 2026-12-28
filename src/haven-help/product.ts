@@ -10,6 +10,6 @@ export const havenDesktop: HelpProduct = {
     en: { src: "/assets/products/haven-desktop/detail-en.webp", width: 1536, height: 1040 },
     ko: { src: "/assets/products/haven-desktop/detail-ko.webp", width: 1536, height: 1040 },
   },
-  mailSubject: { en: "Haven Desktop support", ko: "Haven Desktop 문의" },
+  mailSubject: { en: "CELLAXON Haven Desktop support", ko: "CELLAXON Haven Desktop 문의" },
   contactSectionId: "privacy-security-support",
 };

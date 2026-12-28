@@ -140,7 +140,7 @@ export const copy = {
         mediaCaption: "Prerelease screen with sample containers. Not available to download yet.",
         helpAction: "Help & documentation",
         action: "Inquire about the release",
-        mailSubject: "Haven Desktop release",
+        mailSubject: "CELLAXON Haven Desktop release",
       },
       havenVscode: {
         subtitle: "WSL container management extension",
@@ -345,7 +345,7 @@ export const copy = {
         mediaCaption: "출시 전 화면이며 예제 컨테이너로 만들었습니다. 아직 다운로드할 수 없습니다.",
         helpAction: "문서 및 도움말",
         action: "출시 일정 문의하기",
-        mailSubject: "Haven Desktop 출시 문의",
+        mailSubject: "CELLAXON Haven Desktop 출시 문의",
       },
       havenVscode: {
         subtitle: "WSL 컨테이너 관리 확장",
