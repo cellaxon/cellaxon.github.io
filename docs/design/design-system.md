@@ -41,7 +41,7 @@ The gradient is a signature treatment for primary actions and selected display t
 
 Products are grouped by who they are for, in this order:
 
-1. **Tools for VS Code** — CELLAXON DevPulse (local-first Git analytics), Haven for VS Code (WSL containers), and CELLAXON Code Map (Java Spring and Rust axum APIs to SQL). Code Map's status is "Preview", shown once in the status chip. Its screenshots show a fictional sample project, never a customer's code.
+1. **Tools for VS Code** — CELLAXON DevPulse (local-first Git analytics), CELLAXON Haven (WSL containers), and CELLAXON Code Map (Java Spring and Rust axum APIs to SQL). Code Map's status is "Preview", shown once in the status chip. Its screenshots show a fictional sample project, never a customer's code.
 2. **A tool for Orca** — seogo (an MCP server for hearing from several AI personas). Its status is "Preview". The conversation beside it is drawn in HTML, is never presented as a screenshot, and keeps its "An illustrated example. Conversations happen in Orca chats connected to seogo." caption.
 3. **A library for Rust developers** — Ranvier.
 4. **Coming soon** — Haven Desktop, without a download link or Store badge until its Microsoft Store listing is live. Copy describes only what the app does today (managing `wslc` containers and opt-in Docker Engine in WSL distributions; Docker Desktop isn't supported).

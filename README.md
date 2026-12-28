@@ -5,7 +5,7 @@ CELLAXON의 공식 회사·제품 홈페이지입니다. React와 Vite를 기반
 ## 소개 범위
 
 - **CELLAXON DevPulse**: VS Code를 위한 로컬 우선 Git 활동 분석 확장. 도움말(`/products/devpulse/`)은 확장 저장소의 도움말(`docs/guide`)를 옮긴 것이며, 화면은 가상의 예제 저장소입니다.
-- **Haven for VS Code** — VS Code 안에서 WSL 컨테이너를 관리하는 확장. VS Code Marketplace와 Open VSX에 게시되어 있습니다. 스크린샷과 도움말(`/products/haven-vscode/`)은 확장 저장소의 매뉴얼(`docs/guide`)을 옮긴 것이며, 화면은 데모 데이터입니다.
+- **CELLAXON Haven**: WSL 컨테이너를 관리하는 VS Code 확장. VS Code Marketplace와 Open VSX에 게시되어 있습니다. 스크린샷과 도움말(`/products/haven-vscode/`)은 확장 저장소의 도움말(`docs/guide`)을 옮긴 것이며, 화면은 데모 데이터입니다.
 - **CELLAXON Code Map**: Java Spring과 Rust axum API가 SQL까지 거치는 코드를 보여 주는 VS Code 확장(미리 보기). VS Code Marketplace와 Open VSX에 게시되어 있습니다. 도움말(`/products/code-map/`)은 확장의 README와 사이드바 도움말을 바탕으로 썼고, 화면은 직접 만든 가상의 예제 프로젝트입니다.
 - **seogo**: 여러 AI 인물에게 의견을 듣는 곳(MCP 서버, 미리 보기). Orca에 맞춰 만들었습니다. GitHub에 공개되어 있습니다. 첫 화면의 대화 그림은 실제 화면이 아니라 HTML로 그린 예이므로, 그 사실을 알리는 캡션을 함께 둡니다. 도움말(`/products/seogo/`)은 seogo의 README를 바탕으로 썼고, 화면은 빈 폴더에서 시작해 찍은 실제 Orca 화면입니다.
 - **Ranvier**: 여러 단계의 워크플로를 만드는 Rust 라이브러리

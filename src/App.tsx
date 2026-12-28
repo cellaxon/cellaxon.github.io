@@ -477,7 +477,7 @@ function ProductGuide({ language }: { language: Language }) {
   const text = copy[language].products.guide;
   const items = [
     { href: "#devpulse", task: text.devpulse, name: "DevPulse", icon: "/assets/products/devpulse-icon.png" },
-    { href: "#haven-vscode", task: text.havenVscode, name: "Haven for VS Code", icon: "/assets/products/haven-icon.svg" },
+    { href: "#haven-vscode", task: text.havenVscode, name: "Haven", icon: "/assets/products/haven-icon.svg" },
     { href: "#code-map", task: text.codemap, name: "Code Map", icon: "/assets/products/code-map-icon.png" },
     { href: "#seogo", task: text.seogo, name: "seogo", icon: "/assets/products/seogo-icon.webp" },
     { href: "#ranvier", task: text.ranvier, name: "Ranvier", icon: "/assets/products/ranvier-logo.svg" },
@@ -561,7 +561,7 @@ function Products({ language }: { language: Language }) {
             id="haven-vscode"
             reverse
             logoSrc="/assets/products/haven-icon.svg"
-            name="Haven for VS Code"
+            name="CELLAXON Haven"
             statusKind="available"
             statusLabel={text.availableStatus}
             license={licenseLabel("havenVscode")}

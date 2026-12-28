@@ -36,7 +36,7 @@ export const copy = {
       guide: {
         title: "What are you working on?",
         devpulse: "Seeing how a repository has changed",
-        havenVscode: "Managing WSL containers",
+        havenVscode: "Managing WSL containers in VS Code",
         codemap: "Checking impact before changing a backend API",
         seogo: "Asking several AI personas for their views",
         ranvier: "Building multi-step workflows in Rust",
@@ -143,18 +143,18 @@ export const copy = {
         mailSubject: "CELLAXON Haven Desktop release",
       },
       havenVscode: {
-        subtitle: "WSL container management extension",
+        subtitle: "VS Code extension for managing WSL containers",
         statement: "Manage WSL containers without leaving VS Code.",
         points: [
           "Watch containers, images, volumes, networks, and ports in a live sidebar.",
           "Open a container in an editor tab to follow its logs, CPU, and memory.",
           "Bring up Compose projects and open container shells in the VS Code terminal.",
         ],
-        disclaimer: "Haven for VS Code is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft or Docker.",
+        disclaimer: "Haven is an independent CELLAXON product. It is not affiliated with, endorsed by, or supported by Microsoft or Docker.",
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
         helpAction: "Help & documentation",
-        tabsLabel: "Haven for VS Code screens",
+        tabsLabel: "CELLAXON Haven screens",
         tabs: {
           containers: "Containers",
           logs: "Logs",
@@ -177,7 +177,7 @@ export const copy = {
         },
         {
           title: "Local-first",
-          body: "Your data stays on your computer. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo also keeps its data on your computer, but what your AI model reads may be sent to that AI service.",
+          body: "Your data stays on your computer. DevPulse and Code Map upload nothing. Both Haven products work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo also keeps its data on your computer, but what your AI model reads may be sent to that AI service.",
         },
         {
           title: "Verifiable",
@@ -241,7 +241,7 @@ export const copy = {
       guide: {
         title: "무엇을 하려고 하시나요?",
         devpulse: "저장소가 어떻게 바뀌어 왔는지 볼 때",
-        havenVscode: "WSL 컨테이너를 관리할 때",
+        havenVscode: "VS Code에서 WSL 컨테이너를 관리할 때",
         codemap: "백엔드 API를 고치기 전에 영향을 확인할 때",
         seogo: "서로 다른 AI 인물들에게 의견을 물을 때",
         ranvier: "Rust로 여러 단계의 워크플로를 만들 때",
@@ -348,18 +348,18 @@ export const copy = {
         mailSubject: "CELLAXON Haven Desktop 출시 문의",
       },
       havenVscode: {
-        subtitle: "WSL 컨테이너 관리 확장",
+        subtitle: "WSL 컨테이너를 관리하는 VS Code 확장",
         statement: "VS Code 안에서 WSL 컨테이너를 관리합니다.",
         points: [
           "사이드바에서 컨테이너, 이미지, 볼륨, 네트워크, 포트의 상태를 실시간으로 확인합니다.",
           "컨테이너를 편집기 탭으로 열어 로그와 CPU·메모리 사용량을 봅니다.",
           "Compose 프로젝트를 바로 올리고, VS Code 터미널에서 컨테이너 셸을 엽니다.",
         ],
-        disclaimer: "Haven for VS Code는 CELLAXON이 독자 개발한 확장으로, Microsoft나 Docker와 무관하며 두 회사가 보증하거나 지원하는 제품이 아닙니다.",
+        disclaimer: "Haven은 CELLAXON이 독자 개발한 확장으로, Microsoft나 Docker와 무관하며 두 회사가 보증하거나 지원하는 제품이 아닙니다.",
         action: "VS Code Marketplace에서 보기",
         openVsxAction: "Open VSX에서 보기",
         helpAction: "문서 및 도움말",
-        tabsLabel: "Haven for VS Code 화면 선택",
+        tabsLabel: "CELLAXON Haven 화면 선택",
         tabs: {
           containers: "컨테이너",
           logs: "로그",
@@ -382,7 +382,7 @@ export const copy = {
         },
         {
           title: "데이터는 내 PC에",
-          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 앱은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)와, 사용자가 켠 WSL 배포판의 Docker Engine으로 동작합니다. 네트워크는 이미지를 받거나 새 버전을 확인할 때처럼 사용자가 시작한 작업에만 씁니다. seogo도 데이터를 사용자의 PC에 보관하지만, 연결한 AI 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
+          body: "데이터는 사용자의 PC에 남습니다. DevPulse와 Code Map은 어떤 정보도 외부로 보내지 않습니다. 두 Haven 제품은 PC에 설치된 wslc(WSL의 컨테이너 명령줄 도구)와, 사용자가 켠 WSL 배포판의 Docker Engine으로 동작합니다. 네트워크는 이미지를 받거나 새 버전을 확인할 때처럼 사용자가 시작한 작업에만 씁니다. seogo도 데이터를 사용자의 PC에 보관하지만, 연결한 AI 모델이 읽은 내용은 그 AI 서비스로 전달될 수 있습니다.",
         },
         {
           title: "확인할 수 있게",

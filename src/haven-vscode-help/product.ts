@@ -10,7 +10,7 @@ export const havenVscode: HelpProduct = {
     en: { src: "/assets/products/haven-vscode/containers-en.png", width: 1600, height: 1000 },
     ko: { src: "/assets/products/haven-vscode/containers-ko.png", width: 1600, height: 1000 },
   },
-  mailSubject: { en: "Haven for VS Code support", ko: "Haven for VS Code 문의" },
+  mailSubject: { en: "CELLAXON Haven support", ko: "CELLAXON Haven 문의" },
   contactSectionId: "privacy-support",
   links: [
     {
