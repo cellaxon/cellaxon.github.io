@@ -1,16 +1,16 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
-import { screenshot, type shots } from "./screenshots";
+import { screenshot, type ShotName } from "./screenshots";
 
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
 // Windows, starting from an empty folder. The two languages were done separately, so the answers in
-// them differ; describe each screenshot as it is.
-const REVIEWED = "seogo 0.6.0";
+// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.1.
+const REVIEWED = "seogo 0.6.1";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
 }
 
-function shot(language: HavenHelpLanguage, name: keyof typeof shots, alt: string, caption?: string): HavenHelpImage {
+function shot<L extends HavenHelpLanguage>(language: L, name: ShotName<L>, alt: string, caption?: string): HavenHelpImage {
   return { ...screenshot(name, language), alt, caption };
 }
 
@@ -62,7 +62,7 @@ const en: HavenHelpPageContent = {
           items: [
             { id: "orca", title: "Orca", body: "seogo is built to be used in Orca, a separate app that CELLAXON does not make. The side panel needs Orca 1.4.246 or later. Everything else works without the panel." },
             { id: "agent", title: "Claude Code", body: "Have Claude Code logged in within Orca. We tried this guide only with Claude Code in Orca, and only on Windows." },
-            { id: "version", title: "seogo 0.6.0 or later", body: "The bot installs it for you in step 2. seogo is still a pre-release (0.x), so things may change." },
+            { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still a pre-release (0.x), so things may change." },
           ],
         },
         { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. Where they show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
@@ -162,7 +162,7 @@ const en: HavenHelpPageContent = {
             { id: "visit", title: "Visit the room", body: "Select the Market tab. Someone in the room welcomes you. The name of the tab is the name of the room, so don't rename it.", image: shot("en", "room-greeting", "Bori the dog welcomes you to the Market chat and says Dduktak is there too") },
           ],
         },
-        { id: "check-first", type: "note", title: "When does it ask first?", text: "Usually the bot shows a summary and asks before it writes. If your request is specific, it may write it down right away and then tell you what it wrote. If something isn't what you meant, ask the bot to change it. To see the text first every time, add “Show me before you write it down” to your request." },
+        { id: "check-first", type: "note", title: "When does it ask first?", text: "For a new world, room, or person, the bot shows you everything first and asks before it writes. If you want it written right away, say “Do it without asking.” Facts you mention in a conversation are written down without a question, and the bot tells you what it wrote. If something isn't what you meant, ask the bot to change it. Now and then a bot may still skip the summary." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#when-something-is-wrong"),
     },
@@ -196,7 +196,7 @@ const en: HavenHelpPageContent = {
           type: "steps",
           title: "Make the panel and turn it on",
           items: [
-            { id: "ask", title: "Ask for the panel", body: "Be sure to write “seogo panel”, or the bot may build something else. It shows what it will do. If that looks right, say yes.", send: "Make the seogo panel on the right side of Orca. I want to call people by clicking their faces. Name it Duskfold." },
+            { id: "ask", title: "Ask for the panel", body: "Write “seogo panel” to be sure the bot makes the right one. It shows what it will do. If that looks right, say yes.", send: "Make the seogo panel on the right side of Orca. I want to call people by clicking their faces. Name it Duskfold." },
             { id: "review", title: "Find it under Plugins", body: "Select Plugins in the left sidebar, then Installed. Select Review on the panel's card.", image: shot("en", "plugin-card", "The Duskfold card under Installed, with the Review button") },
             { id: "enable", title: "Read it and enable it", body: "Orca shows that a plugin like this has full access: it runs its own code with your user account. The seogo panel runs only seogo and uses no network. The “Dev · unverified” badge is there because the panel was made on this computer and loaded as a development plugin. It doesn't tell you whether the plugin is safe or dangerous. If you agree, select Enable plugin.", images: [shot("en", "plugin-title", "The top of the Duskfold plugin page, with the badges Full access and Dev, unverified"), shot("en", "plugin-buttons", "The buttons Keep off and Enable plugin")] },
             { id: "room", title: "Open the panel and choose a room", body: "Go back to the bot's chat and select the Duskfold tab at the top right. If the right sidebar is closed, open it with the button in the top right corner. When your personas appear, choose a room from the list at the top.", image: shot("en", "panel", "The Duskfold panel with the Market room selected and Bori and Dduktak below") },
@@ -240,8 +240,9 @@ const en: HavenHelpPageContent = {
             { id: "ask", title: "Ask the bot", body: "It checks the connection, the server, and your folder.", send: "Is seogo connected and working?", image: shot("en", "check", "Seorangi reports that seogo is connected, the server answers, and the folder has no errors or warnings") },
           ],
         },
-        { id: "update-text", type: "note", title: "Update seogo", text: "Run `seogo update` in a terminal. It shows what will change and asks before it does anything. On macOS (not tested), it replaces only the program and tells you how to restart the servers. If you want the previous version back, run `seogo update --back`. Open a new chat afterwards." },
+        { id: "update-text", type: "note", title: "Update seogo", text: "Run `seogo update` in a terminal. It shows what will change and asks before it does anything. On macOS (not tested), it replaces only the program and tells you how to restart the servers. To bring your bot's instructions up to date too, run `seogo setup` in my-team after the update. It only shows what would change; read it, then run the command it names. Then open a new chat. If you want the previous version back instead, run `seogo update --back` and open a new chat." },
         { id: "update", type: "code", caption: "Update", language: "sh", code: "seogo update", copy: true },
+        { id: "update-setup", type: "code", caption: "After an update: see what changes for the bot (in my-team)", language: "sh", code: "seogo setup", copy: true },
         { id: "update-back", type: "code", caption: "Go back to the previous version", language: "sh", code: "seogo update --back", copy: true },
         {
           id: "disconnect",
@@ -326,7 +327,7 @@ const ko: HavenHelpPageContent = {
           items: [
             { id: "orca", title: "Orca", body: "seogo는 Orca에서 쓰도록 만들었습니다. Orca는 CELLAXON의 제품이 아닙니다. 옆 패널을 쓰려면 Orca 1.4.246 이상이 필요하고, 나머지는 패널 없이도 됩니다." },
             { id: "agent", title: "Claude Code", body: "Orca에서 Claude Code에 로그인해 두어야 합니다. 이 도움말의 순서는 Windows의 Orca에서 Claude Code로만 해 보았습니다." },
-            { id: "version", title: "seogo 0.6.0 이상", body: "2단계에서 봇이 설치합니다. 아직 정식 출시 전(0.x)이라 바뀌는 것이 있을 수 있습니다." },
+            { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 정식 출시 전(0.x)이라 바뀌는 것이 있을 수 있습니다." },
           ],
         },
         { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
@@ -421,12 +422,12 @@ const ko: HavenHelpPageContent = {
           title: "함께 정하기",
           items: [
             { id: "ask", title: "무엇을 정할지 묻기", body: "견본에서 골라도 되고, 고쳐도 되고, 직접 적어도 됩니다.", send: "우리 세계관을 정하자. 무엇을 정하면 되는지 물어봐 줘.", image: shot("ko", "world-question", "서랑이가 정할 것 네 가지와 작은 회사, 학교, 바닷가 마을 등 견본 다섯 개를 보여 준 화면") },
-            { id: "choose", title: "세계관을 고르고 방 부탁하기", body: "여기서는 바닷가 마을을 고르고 장터라는 방을 만듭니다. 견본의 번호나 이름이 다르게 나오면 문장을 그에 맞게 고쳐 보내세요.", send: "3번으로 하자. 이름은 그대로 노을갈피. 거기서 나는 새로 이사 온 이웃이고, 나를 \"이웃님\"이라고 불러 줘. 장터라는 방도 하나 만들어서 보리와 뚝딱을 넣어 줘.", image: shot("ko", "world-room", "서랑이가 적은 세계관과 새로 만든 장터 방을 알려 주고, 마을 사람 모두가 아는 것 세 가지도 적을지 묻는 화면", "세계관과 방을 적고, 무엇을 적었는지 알려 줍니다. 견본에 있던 세 가지는 적을지 묻습니다.") },
-            { id: "write", title: "나머지도 적고 채팅 열기", body: "봇이 남은 세 가지를 적고 장터 방의 채팅을 엽니다.", send: "좋아, 그대로 적어 줘. 장터 방의 채팅도 열어 줘.", image: shot("ko", "world-done", "서랑이가 세 가지를 모두 적고 장터 채팅을 열었다고 알리는 화면") },
+            { id: "choose", title: "세계관을 고르고 방 부탁하기", body: "여기서는 바닷가 마을을 고르고 장터라는 방을 만듭니다. 견본의 번호나 이름이 다르게 나오면 문장을 그에 맞게 고쳐 보내세요. 봇은 적을 내용을 모두 보여 주고, 이대로 적을지 묻습니다. 이때는 아직 아무것도 적지 않았습니다.", send: "3번으로 하자. 이름은 그대로 노을갈피. 거기서 나는 새로 이사 온 이웃이고, 나를 \"이웃님\"이라고 불러 줘. 장터라는 방도 하나 만들어서 보리와 뚝딱을 넣어 줘." },
+            { id: "write", title: "적고 채팅 열기", body: "봇이 세계관과 방을 적고 장터 방의 채팅을 엽니다.", send: "좋아, 그대로 적어 줘. 장터 방의 채팅도 열어 줘." },
             { id: "visit", title: "방에 들어가기", body: "장터 탭을 누르면 방에 있는 인물이 맞아 줍니다. 탭의 이름이 곧 방의 이름이니 바꾸지 마세요.", image: shot("ko", "room-greeting", "장터 채팅에서 강아지 보리가 인사하는 화면") },
           ],
         },
-        { id: "check-first", type: "note", title: "적기 전에 물어보나요?", text: "보통은 요약을 보여 주고 적어도 되는지 묻습니다. 무엇을 할지 분명하게 부탁하면 바로 적고 나서 무엇을 적었는지 알려 주기도 합니다. 뜻과 다르게 적힌 것이 있으면 고쳐 달라고 하면 됩니다. 늘 먼저 보고 싶으면 부탁할 때 “적기 전에 먼저 보여 줘”를 덧붙이세요." },
+        { id: "check-first", type: "note", title: "적기 전에 물어보나요?", text: "새 세계관, 방, 인물은 적을 내용을 먼저 보여 주고 적어도 되는지 묻습니다. 바로 적기를 원하면 “묻지 말고 바로 해”라고 하세요. 대화하면서 알려 준 사실은 묻지 않고 적은 다음 무엇을 적었는지 알려 줍니다. 뜻과 다르게 적힌 것이 있으면 고쳐 달라고 하면 됩니다. 봇이 요약을 건너뛰는 일도 드물게 있을 수 있습니다." },
       ],
       ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#잘-안-될-때"),
     },
@@ -460,7 +461,7 @@ const ko: HavenHelpPageContent = {
           type: "steps",
           title: "패널을 만들고 켜기",
           items: [
-            { id: "ask", title: "패널 부탁하기", body: "꼭 ‘seogo 패널’이라고 적어 주세요. ‘옆 패널’이라고만 하면 봇이 다른 것을 만들 수 있습니다. 봇이 할 일을 보여 주면 읽고 좋다고 답합니다.", send: "Orca 오른쪽에 seogo 패널을 만들어 줘. 얼굴을 눌러서 부르고 싶어. 이름은 노을갈피로 해 줘." },
+            { id: "ask", title: "패널 부탁하기", body: "‘seogo 패널’이라고 적으면 확실합니다. 봇이 할 일을 보여 주면 읽고 좋다고 답합니다.", send: "Orca 오른쪽에 seogo 패널을 만들어 줘. 얼굴을 눌러서 부르고 싶어. 이름은 노을갈피로 해 줘." },
             { id: "review", title: "플러그인에서 찾기", body: "왼쪽 사이드바에서 플러그인을 누르고 설치됨을 고릅니다. 패널 카드에서 검토를 누릅니다.", image: shot("ko", "plugin-card", "설치됨에 나온 노을갈피 카드와 검토 단추") },
             { id: "enable", title: "읽고 활성화하기", body: "Orca는 이런 플러그인에 전체 접근 권한이 있다고 알려 줍니다. 내 사용자 계정으로 코드를 실행한다는 뜻입니다. seogo 패널은 seogo만 실행하고 네트워크를 쓰지 않습니다. ‘개발 · 미검증’은 이 컴퓨터에서 만들어 개발용 플러그인으로 불러왔기 때문에 나오는 표시입니다. 위험하다는 뜻도, 안전하다는 보증도 아닙니다. 괜찮으면 플러그인 활성화를 누릅니다.", images: [shot("ko", "plugin-title", "노을갈피 플러그인 화면의 제목과 ‘전체 접근 권한’, ‘개발 · 미검증’ 표시"), shot("ko", "plugin-buttons", "꺼짐 유지 단추와 플러그인 활성화 단추")] },
             { id: "room", title: "패널을 열고 방 고르기", body: "봇의 채팅으로 돌아가 오른쪽 위의 노을갈피 탭을 누릅니다. 오른쪽 사이드바가 닫혀 있으면 오른쪽 위 구석의 단추로 엽니다. 인물들이 나오면 위에 있는 목록에서 방을 고릅니다.", image: shot("ko", "panel", "장터 방을 고르면 보리와 뚝딱이 나오는 노을갈피 패널") },
@@ -504,8 +505,9 @@ const ko: HavenHelpPageContent = {
             { id: "ask", title: "봇에게 묻기", body: "연결과 서버, 폴더를 살펴보고 알려 줍니다.", send: "서고가 잘 되고 있는지 점검해 줘.", image: shot("ko", "check", "서랑이가 서버와 폴더, 봇의 연결에 문제가 없다고 알리는 화면") },
           ],
         },
-        { id: "update-text", type: "note", title: "seogo 업데이트하기", text: "터미널에서 `seogo update`를 실행합니다. 무엇이 바뀌는지 먼저 보여 주고 묻습니다. macOS(시험하지 않음)에서는 프로그램만 바꾸고 서버를 다시 시작하는 방법을 알려 줍니다. 이전 버전으로 되돌리려면 `seogo update --back`을 실행합니다. 끝나면 새 채팅을 엽니다." },
+        { id: "update-text", type: "note", title: "seogo 업데이트하기", text: "터미널에서 `seogo update`를 실행합니다. 무엇이 바뀌는지 먼저 보여 주고 묻습니다. macOS(시험하지 않음)에서는 프로그램만 바꾸고 서버를 다시 시작하는 방법을 알려 줍니다. 업데이트한 뒤 봇의 지침까지 새 버전에 맞추려면 my-team에서 `seogo setup`을 실행합니다. 바뀌는 것만 보여 주고 끝나니, 읽어 보고 거기 나온 명령을 실행합니다. 그다음 새 채팅을 엽니다. 이전 버전으로 되돌리려면 `seogo update --back`을 실행하고 새 채팅을 엽니다." },
         { id: "update", type: "code", caption: "업데이트", language: "sh", code: "seogo update", copy: true },
+        { id: "update-setup", type: "code", caption: "업데이트한 뒤 봇에서 바뀔 것 보기(my-team에서)", language: "sh", code: "seogo setup", copy: true },
         { id: "update-back", type: "code", caption: "이전 버전으로 되돌리기", language: "sh", code: "seogo update --back", copy: true },
         {
           id: "disconnect",

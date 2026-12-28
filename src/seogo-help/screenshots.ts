@@ -1,10 +1,11 @@
 import type { HavenHelpLanguage } from "../haven-help/content";
 
 // Natural size of each screenshot, and how many image pixels make up one pixel on the page. The small
-// parts of a screen are shown denser, so that their text is about as large as in the wide ones.
-type Shot = Record<HavenHelpLanguage, readonly [width: number, height: number]> & { density?: number };
+// parts of a screen are shown denser, so that their text is about as large as in the wide ones. A
+// screenshot may exist in one language only.
+type Shot = Partial<Record<HavenHelpLanguage, readonly [width: number, height: number]>> & { density?: number };
 
-export const shots = {
+const shots = {
   "by-name": { en: [1280, 880], ko: [1280, 974] },
   "check": { en: [1280, 896], ko: [1280, 988] },
   "connected": { en: [1280, 892], ko: [1280, 910] },
@@ -28,17 +29,22 @@ export const shots = {
   "plugin-title": { en: [544, 180], ko: [544, 180], density: 1.5 },
   "remember": { en: [1280, 1088], ko: [1280, 947] },
   "room-greeting": { en: [1280, 602], ko: [1280, 602] },
-  "world-done": { en: [1280, 883], ko: [1280, 1020] },
+  "world-done": { en: [1280, 883] },
   "world-question": { en: [1280, 887], ko: [1280, 816] },
-  "world-room": { en: [1280, 976], ko: [1280, 698] },
+  "world-room": { en: [1280, 976] },
 } satisfies Record<string, Shot>;
+
+/** The screenshots that exist in a language. */
+export type ShotName<L extends HavenHelpLanguage> = {
+  [Name in keyof typeof shots]: (typeof shots)[Name] extends Record<L, unknown> ? Name : never;
+}[keyof typeof shots];
 
 const SMALL_WIDTHS = [640, 960];
 
 /** File names and sizes of a screenshot, with the smaller files for narrow screens. */
-export function screenshot(name: keyof typeof shots, language: HavenHelpLanguage) {
+export function screenshot<L extends HavenHelpLanguage>(name: ShotName<L>, language: L) {
   const shot: Shot = shots[name];
-  const [width, height] = shot[language];
+  const [width, height] = shot[language]!;
   const density = shot.density ?? 1;
   const base = `/assets/products/seogo/${name}-${language}`;
   const small = SMALL_WIDTHS.filter((value) => value < width * 0.85);
