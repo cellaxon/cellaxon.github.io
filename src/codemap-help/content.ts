@@ -157,7 +157,7 @@ const en: HavenHelpPageContent = {
             { id: "copy", title: "Copy as a diagram", body: "The copy button at the top right copies the path as a Mermaid diagram. Paste it into a pull request or document in a Mermaid code block; GitHub and GitLab draw it." },
             { id: "direction", title: "Change direction", body: "The arrow button at the lower right switches between left to right and top to bottom. After that, the map keeps the direction you chose." },
             { id: "filters", title: "Narrow down the list", body: "Writes shows only APIs that change data. Uncertain shows only APIs with a connection to double-check." },
-            { id: "refresh", title: "Automatic updates", body: "The map updates a few seconds after you save. Use Analyse Again at the top of the sidebar if you ever need to start over." },
+            { id: "refresh", title: "Automatic updates", body: "The map updates a few seconds after you save. Use Analyze Again at the top of the sidebar if you ever need to start over." },
             { id: "keys", title: "Keyboard", body: "Press / to search, the arrow keys to move through the list or along the path, and Enter to open the code." },
           ],
         },
