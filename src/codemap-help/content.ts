@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.5.0 package with a small fictional project, sample-shop. What is filled in there was added by
+// 0.5.0 package (they look the same in 0.5.1) with a small fictional project, sample-shop. What is filled in there was added by
 // Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.5.0";
+const REVIEWED = "cellaxon-code-map 0.5.1";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -207,7 +207,7 @@ const en: HavenHelpPageContent = {
           ],
         },
         { id: "after", type: "image", ...shot("en", "filled", "The Gaps tab after filling in, with one entry to confirm and one method that needs nothing. The details show the evidence and the I checked the code button beside the Java file, and the map shows the added connection as a thick line.", "After: Claude Code connected the aspect to the method it runs after, and noted that nothing calls the import. The connection is waiting to be confirmed.") },
-        { id: "nothing", type: "note", title: "Places that need nothing", text: "Where there is nothing to add, such as a method nobody calls anymore, the agent notes the reason. These are listed under Looked at, nothing to add, and aren’t counted as gaps unless their code changes. If you know the code yourself, select the ✓ button of a gap to note the same, with a reason if you like. The arrow button in that list takes a note back." },
+        { id: "nothing", type: "note", title: "Places that need nothing", text: "Where there is nothing to add, such as a method nobody calls anymore, the agent notes the reason. These are listed under Looked at, nothing to add, and aren’t counted as gaps unless their code changes. If you know the code yourself, select the ✓ button of a gap to note the same, with a reason if you like. The arrow button in that list takes a note back. A note keeps its time in UTC, and you see the date in your own time zone." },
         { id: "stale", type: "note", title: "When the code changes later", text: "If the code behind an entry changes, Code Map marks the entry “needs another look” and lists it under Gaps again." },
         { id: "data", type: "warning", title: "Your agent has its own terms", text: "Code Map itself sends nothing, but the agent you start reads your code and may send it to its provider. Check that you're allowed to use it on the project." },
       ],
@@ -221,7 +221,7 @@ const en: HavenHelpPageContent = {
       blocks: [
         { id: "summary", type: "paragraph", text: "Everything added to the map is kept in one file in your project, .codemap/links.json. Commit it with your code: everyone then sees the same map, and additions can be reviewed in a pull request like any other change." },
         { id: "contents", type: "paragraph", text: "The file contains class and method names, notes, and the line of code each entry is based on. If nothing has been added yet, the file doesn't exist." },
-        { id: "versions", type: "note", title: "Keep everyone on 0.4.0 or later", text: "Notes about places that need nothing were added in 0.4.0. If the file contains one, earlier versions still show the map, but they report an invalid entry and don't save additions." },
+        { id: "versions", type: "note", title: "Keep everyone on 0.5.1 or later", text: "Notes about places that need nothing were added in 0.4.0. If the file contains one, earlier versions still show the map, but they report an invalid entry and don't save additions. Since 0.5.1 a note can also be about the declaration of a class, for example when no SQL was found for an inherited mapper method. Versions 0.4.0 to 0.5.0 still list such a gap and tell agents that the note can be deleted." },
         { id: "submodules", type: "note", title: "If your workspace uses submodules", text: "The file belongs to the folder you opened, so commit it in the outer repository. Settings shows the full path and the repository that tracks it." },
       ],
       ...evidence("README.md#use", "side bar help: help.share"),
@@ -525,7 +525,7 @@ const ko: HavenHelpPageContent = {
           ],
         },
         { id: "after", type: "image", ...shot("ko", "filled", "채운 뒤의 빈 곳 탭. 확인이 필요한 항목 하나와 넣을 것이 없는 메서드 하나가 있고, 상세에 근거와 ‘코드를 보고 확인함’ 버튼이, 옆에 Java 파일이 보입니다. 지도에는 추가된 연결이 굵은 선으로 나옵니다.", "채운 뒤: Claude Code가 Aspect를 그것이 실행되는 메서드에 잇고, 가져오기 메서드는 부르는 곳이 없다고 적었습니다. 추가된 연결이 확인을 기다리고 있습니다.") },
-        { id: "nothing", type: "note", title: "넣을 것이 없는 곳", text: "이제 아무도 부르지 않는 메서드처럼 넣을 것이 없는 곳은 에이전트가 이유를 적어 둡니다. ‘확인했고 넣을 것 없음’에 따로 나오고, 코드가 바뀌기 전까지 빈 곳으로 세지 않습니다. 직접 확인한 곳은 빈 곳 옆의 ✓ 버튼으로 같은 기록을 남길 수 있고, 이유는 적지 않아도 됩니다. 그 목록의 화살표 버튼을 누르면 되돌립니다." },
+        { id: "nothing", type: "note", title: "넣을 것이 없는 곳", text: "이제 아무도 부르지 않는 메서드처럼 넣을 것이 없는 곳은 에이전트가 이유를 적어 둡니다. ‘확인했고 넣을 것 없음’에 따로 나오고, 코드가 바뀌기 전까지 빈 곳으로 세지 않습니다. 직접 확인한 곳은 빈 곳 옆의 ✓ 버튼으로 같은 기록을 남길 수 있고, 이유는 적지 않아도 됩니다. 그 목록의 화살표 버튼을 누르면 되돌립니다. 기록한 시각은 UTC로 저장되고, 화면에는 보는 사람의 시간대에 맞춘 날짜로 나옵니다." },
         { id: "stale", type: "note", title: "나중에 코드가 바뀌면", text: "근거가 된 코드가 바뀌면 그 항목에 ‘재확인 필요’가 붙고 ‘빈 곳’에 다시 나옵니다." },
         { id: "data", type: "warning", title: "에이전트의 데이터 정책은 따로 확인하세요", text: "Code Map은 아무것도 전송하지 않지만, 에이전트는 코드를 읽어 자신의 서비스로 보낼 수 있습니다. 해당 프로젝트에 써도 되는지 먼저 확인하세요." },
       ],
@@ -539,7 +539,7 @@ const ko: HavenHelpPageContent = {
       blocks: [
         { id: "summary", type: "paragraph", text: "지도에 추가한 내용은 모두 프로젝트의 .codemap/links.json 파일 하나에 저장됩니다. 소스와 함께 커밋하면 팀 전체가 같은 지도를 보고, 추가된 내용도 다른 변경처럼 Pull Request에서 검토할 수 있습니다." },
         { id: "contents", type: "paragraph", text: "파일에는 클래스와 메서드 이름, 메모, 근거가 된 코드 한 줄이 들어 있습니다. 아직 추가한 내용이 없으면 파일도 없습니다." },
-        { id: "versions", type: "note", title: "모두 0.4.0 이상을 쓰세요", text: "‘넣을 것 없음’ 기록은 0.4.0에서 생겼습니다. 파일에 이 기록이 있으면 이전 버전에서는 지도는 보이지만, 잘못된 항목이 있다고 나오고 추가한 내용이 저장되지 않습니다." },
+        { id: "versions", type: "note", title: "모두 0.5.1 이상을 쓰세요", text: "‘넣을 것 없음’ 기록은 0.4.0에서 생겼습니다. 파일에 이 기록이 있으면 이전 버전에서는 지도는 보이지만, 잘못된 항목이 있다고 나오고 추가한 내용이 저장되지 않습니다. 0.5.1부터는 상속받은 Mapper 메서드의 SQL을 찾지 못한 경우처럼 클래스 선언에 대한 빈 곳에도 기록할 수 있습니다. 0.4.0~0.5.0에서는 그런 빈 곳이 계속 목록에 나오고, 에이전트에게 그 기록을 지워도 된다고 안내합니다." },
         { id: "submodules", type: "note", title: "서브모듈을 쓰는 작업 영역이라면", text: "파일은 VS Code로 연 폴더에 만들어지므로 바깥쪽 저장소에 커밋합니다. 전체 경로와 추적하는 저장소는 설정에서 확인할 수 있습니다." },
       ],
       ...evidence("README.md#use", "side bar help: help.share"),
