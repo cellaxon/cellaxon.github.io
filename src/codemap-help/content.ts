@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.5.0 package (they look the same in 0.6.0) with a small fictional project, sample-shop, and those of axum the
+// 0.5.0 package (they look the same up to 0.7.0) with a small fictional project, sample-shop, and those of axum the
 // 0.6.0 package with sample-shop-axum. What is filled in there was added by Claude Code, started with the button.
-const REVIEWED = "cellaxon-code-map 0.6.0";
+const REVIEWED = "cellaxon-code-map 0.7.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -53,17 +53,17 @@ const en: HavenHelpPageContent = {
           columns: ["In Java", "What Code Map follows"],
           rows: [
             ["API endpoints", "Spring MVC and WebFlux annotations in Java controllers, such as @GetMapping, including paths written with constants"],
-            ["Scheduled jobs", "Methods with @Scheduled, and Quartz jobs with the time they run at if the source tells it"],
-            ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, and @PulsarListener"],
+            ["Scheduled jobs", "Methods with @Scheduled, and Quartz jobs with the time they run at if the source tells it. Methods with @XxlJob are listed by the name of their job."],
+            ["Message listeners", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener, and @RocketMQMessageListener"],
             ["Filters and interceptors", "Servlet, Spring Security, and WebFlux filters and HandlerInterceptor classes that lead to data. They're listed separately, because the source doesn't always show which requests they run on."],
             ["Startup code", "@PostConstruct, ApplicationRunner, CommandLineRunner, InitializingBean, and SmartInitializingSingleton"],
             ["Application events", "publishEvent to @EventListener, @TransactionalEventListener, and ApplicationListener"],
             ["Calls", "Injected beans and the classes that implement them, and methods inherited from a base class"],
             ["Transactions", "@Transactional on methods and classes, shown on each step"],
-            ["Data access", "MyBatis XML and annotations, MyBatis-Plus, Spring Data repositories, JdbcTemplate, and EntityManager"],
-            ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. Columns aren't tracked."],
+            ["Data access", "MyBatis XML and annotations, MyBatis-Plus, JdbcTemplate, EntityManager, and Spring Data repositories, including those for MongoDB, Elasticsearch, and Redis. MongoTemplate and ElasticsearchOperations are followed too."],
+            ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. For MongoDB, Elasticsearch, and Redis, the collection, index, or key is shown instead. Columns aren't tracked."],
             ["Requests to other services", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, the HTTP clients of Java and Apache, and OkHttp. The path continues in the controller of another module if exactly one matches."],
-            ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail. For Kafka, RabbitMQ, JMS, SQS, and Pulsar, the path continues in the project's own listeners of that topic or queue."],
+            ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail. For Kafka, RabbitMQ, JMS, SQS, Pulsar, and RocketMQ, the path continues in the project's own listeners of that topic or queue."],
             ["Not on its own", "Aspects, GraphQL resolvers, functional routes, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
             ["Not supported", "Kotlin and Groovy source, and Java frameworks other than Spring"],
           ],
@@ -78,25 +78,25 @@ const en: HavenHelpPageContent = {
       label: "Rust with axum",
       title: "Rust projects with axum and SQLx",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Open a folder with a Cargo project, and the map works the same way: from the route to the handler, through services and traits, to the SQL that SQLx runs and its tables. Finding what uses your code, checking your changes, filling in gaps, and sharing the map all work as described below. This needs Code Map 0.6.0 or later." },
+        { id: "summary", type: "paragraph", text: "Open a folder with a Cargo project, and the map works the same way: from the route to the handler, through services and traits, to the SQL that SQLx runs and its tables. Finding what uses your code, checking your changes, filling in gaps, and sharing the map all work as described below. Use Code Map 0.7.0 or later: in 0.6.0, the analysis of some Rust projects never finishes." },
         { id: "screenshot", type: "image", ...shot("en", "axum-overview", "The path of POST /api/orders in an axum project: the handler place, OrderService.place, the functions of PgOrderRepository and ProductRepository, and four SQL statements. The list also shows the extractor CurrentCustomer and main.", "The path of POST /api/orders in a small axum project. The service uses the repository through a trait.") },
         {
           id: "support",
           type: "table",
           columns: ["In Rust", "What Code Map follows"],
           rows: [
-            ["API endpoints", "Routes added with route, nest, merge, and fallback, including routers built across several functions, files, and crates of a workspace"],
+            ["API endpoints", "Routes added with route, nest, merge, and fallback, including routers built across several functions, files, and crates of a workspace. Routes of aide (api_route) and utoipa-axum (routes!) are followed too."],
             ["Middleware and extractors", "from_fn, from_extractor, and types with FromRequest or FromRequestParts, if they lead to data. They're listed separately from the APIs, marked FILTER."],
             ["Startup code", "main, if it leads to data"],
             ["Calls", "Functions, methods, and traits with their implementations, also behind Arc<dyn Trait> and type parameters"],
             ["Data access", "SQLx: query, query_as, query_scalar, their macros, the query_file macros, raw_sql, and QueryBuilder"],
             ["Tables", "Table names in that SQL, also if it's put together with format!, constants, or push_str"],
-            ["Not on its own", "Routes generated by a macro, such as with utoipa-axum, tower services you wrote yourself, scheduled jobs, and requests to other services"],
+            ["Not on its own", "Routes generated by macros other than routes!, SQL put together by a builder such as SeaQuery, tower services you wrote yourself, scheduled jobs, and requests to other services"],
             ["Not supported", "Diesel, SeaORM, tokio-postgres, and web frameworks other than axum"],
           ],
         },
         { id: "changes-image", type: "image", ...shot("en", "axum-changes", "The Changes tab for the axum project lists three affected APIs, and as changed code order_detail.sql, the constant RECENT, and ProductRepository.reserve. On the map, the SQL statement and ProductRepository.reserve are outlined in yellow.", "The Changes tab compares functions, types, constants, and SQL files. A constant is followed to every function that uses it.") },
-        { id: "new", type: "note", title: "Support for Rust is new", text: "It has been checked with three public axum projects and may miss code that is written differently. If something is missing or wrong in your project, please open an issue at github.com/cellaxon/code-map. Issues are public, so don't include confidential code." },
+        { id: "new", type: "note", title: "Support for Rust is new", text: "It has been checked with eight public axum projects, the largest with about 1,000 APIs, and may miss code that is written differently. If something is missing or wrong in your project, please open an issue at github.com/cellaxon/code-map. Issues are public, so don't include confidential code." },
       ],
       ...evidence("README.md#what-it-follows-in-rust"),
     },
@@ -115,7 +115,7 @@ const en: HavenHelpPageContent = {
             { id: "agent", title: "A coding agent (optional)", body: "Only needed to fill in gaps, or to let an agent look things up in the map." },
           ],
         },
-        { id: "platforms", type: "note", title: "Tested platforms", text: "This preview has been tested on Windows. macOS, Linux, WSL, Remote SSH, and Dev Containers haven't been fully tested yet." },
+        { id: "platforms", type: "note", title: "Tested platforms", text: "Automated tests run in VS Code on Windows, macOS, and Linux. We have used this preview by hand only on Windows. WSL, Remote SSH, and Dev Containers haven't been tested yet." },
         {
           id: "install",
           type: "steps",
@@ -399,17 +399,17 @@ const ko: HavenHelpPageContent = {
           columns: ["Java", "지원 범위"],
           rows: [
             ["API", "Java 컨트롤러의 Spring MVC·WebFlux 어노테이션(@GetMapping 등). 상수로 쓴 경로도 읽습니다."],
-            ["스케줄러", "@Scheduled가 붙은 메서드와 Quartz 작업. Quartz 작업은 소스에서 알 수 있으면 실행 시각도 표시"],
+            ["스케줄러", "@Scheduled가 붙은 메서드와 Quartz 작업. Quartz 작업은 소스에서 알 수 있으면 실행 시각도 표시합니다. @XxlJob이 붙은 메서드는 작업 이름으로 나옵니다."],
             ["필터와 인터셉터", "데이터에 닿는 서블릿·Spring Security·WebFlux 필터와 HandlerInterceptor. 어느 요청에 실행되는지는 소스만으로 확실하지 않아 목록에 따로 나옵니다."],
-            ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener"],
+            ["메시지 리스너", "@KafkaListener, @RabbitListener, @JmsListener, @SqsListener, @PulsarListener, @RocketMQMessageListener"],
             ["시작할 때 실행되는 코드", "@PostConstruct, ApplicationRunner, CommandLineRunner, InitializingBean, SmartInitializingSingleton"],
             ["애플리케이션 이벤트", "publishEvent에서 @EventListener, @TransactionalEventListener, ApplicationListener로 이어지는 연결"],
             ["호출", "주입받은 빈과 그 구현 클래스, 상위 클래스에서 물려받은 메서드"],
             ["트랜잭션", "메서드와 클래스의 @Transactional. 경로의 항목마다 표시합니다."],
-            ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, Spring Data Repository, JdbcTemplate, EntityManager"],
-            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. 컬럼은 다루지 않습니다."],
+            ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, JdbcTemplate, EntityManager, Spring Data Repository(MongoDB, Elasticsearch, Redis용 포함), MongoTemplate, ElasticsearchOperations"],
+            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. MongoDB, Elasticsearch, Redis는 테이블 대신 컬렉션, 인덱스, 키를 보여 줍니다. 컬럼은 다루지 않습니다."],
             ["다른 서비스 호출", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, Java와 Apache의 HTTP 클라이언트, OkHttp. 다른 모듈에 맞는 컨트롤러가 하나뿐이면 경로가 그리로 이어집니다."],
-            ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일. Kafka, RabbitMQ, JMS, SQS, Pulsar는 프로젝트 안에서 그 토픽이나 큐를 받는 리스너로 경로가 이어집니다."],
+            ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일. Kafka, RabbitMQ, JMS, SQS, Pulsar, RocketMQ는 프로젝트 안에서 그 토픽이나 큐를 받는 리스너로 경로가 이어집니다."],
             ["자동으로 찾지 못하는 것", "AOP, GraphQL 리졸버, 함수형 라우트, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
             ["지원하지 않는 것", "Kotlin·Groovy 소스, Spring이 아닌 Java 프레임워크"],
           ],
@@ -424,25 +424,25 @@ const ko: HavenHelpPageContent = {
       label: "Rust axum",
       title: "Rust axum + SQLx 프로젝트",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Cargo 프로젝트가 있는 폴더를 열면 같은 방식으로 지도를 볼 수 있습니다. 라우트에서 핸들러, 서비스와 트레이트를 거쳐 SQLx가 실행하는 SQL과 테이블까지 이어집니다. 코드를 쓰는 API 찾기, 바뀐 코드의 영향, 빈 곳 채우기, 팀과 공유하기도 아래 설명과 같습니다. Code Map 0.6.0 이상이 필요합니다." },
+        { id: "summary", type: "paragraph", text: "Cargo 프로젝트가 있는 폴더를 열면 같은 방식으로 지도를 볼 수 있습니다. 라우트에서 핸들러, 서비스와 트레이트를 거쳐 SQLx가 실행하는 SQL과 테이블까지 이어집니다. 코드를 쓰는 API 찾기, 바뀐 코드의 영향, 빈 곳 채우기, 팀과 공유하기도 아래 설명과 같습니다. Code Map 0.7.0 이상을 쓰세요. 0.6.0에서는 일부 Rust 프로젝트의 분석이 끝나지 않습니다." },
         { id: "screenshot", type: "image", ...shot("ko", "axum-overview", "axum 프로젝트에서 POST /api/orders의 경로. 핸들러 place, OrderService.place, PgOrderRepository와 ProductRepository의 함수, SQL 네 개가 이어집니다. 목록에는 추출자 CurrentCustomer와 main도 있습니다.", "작은 axum 프로젝트에서 POST /api/orders가 거치는 경로입니다. 서비스는 트레이트를 통해 저장소 코드를 부릅니다.") },
         {
           id: "support",
           type: "table",
           columns: ["Rust", "지원 범위"],
           rows: [
-            ["API", "route, nest, merge, fallback으로 등록한 라우트. 여러 함수와 파일, 워크스페이스의 여러 크레이트에 나눠 만든 라우터도 읽습니다."],
+            ["API", "route, nest, merge, fallback으로 등록한 라우트. 여러 함수와 파일, 워크스페이스의 여러 크레이트에 나눠 만든 라우터도 읽습니다. aide(api_route)와 utoipa-axum(routes!)의 라우트도 찾습니다."],
             ["미들웨어와 추출자", "데이터에 닿는 from_fn, from_extractor와 FromRequest·FromRequestParts를 구현한 타입. API와 따로 FILTER로 표시됩니다."],
             ["시작할 때 실행되는 코드", "데이터에 닿는 main"],
             ["호출", "함수, 메서드, 트레이트와 그 구현. Arc<dyn Trait>과 타입 매개변수 뒤에 있는 것도 따라갑니다."],
             ["데이터 접근", "SQLx의 query, query_as, query_scalar와 그 매크로, query_file 매크로, raw_sql, QueryBuilder"],
             ["테이블", "위 SQL에 나온 테이블. format!, 상수, push_str로 조합한 SQL도 읽습니다."],
-            ["자동으로 찾지 못하는 것", "utoipa-axum처럼 매크로가 만드는 라우트, 직접 작성한 tower 서비스, 스케줄러, 다른 서비스 호출"],
+            ["자동으로 찾지 못하는 것", "routes!가 아닌 매크로가 만드는 라우트, SeaQuery 같은 빌더로 조합한 SQL, 직접 작성한 tower 서비스, 스케줄러, 다른 서비스 호출"],
             ["지원하지 않는 것", "Diesel, SeaORM, tokio-postgres, axum이 아닌 웹 프레임워크"],
           ],
         },
         { id: "changes-image", type: "image", ...shot("ko", "axum-changes", "axum 프로젝트의 변경 탭에 영향받는 API 세 개와, 바뀐 코드로 order_detail.sql, 상수 RECENT, ProductRepository.reserve가 보입니다. 지도에는 SQL과 ProductRepository.reserve에 노란 테두리가 있습니다.", "‘변경’ 탭은 함수, 타입, 상수, SQL 파일을 비교합니다. 상수를 바꾸면 그 상수를 쓰는 함수를 모두 따라갑니다.") },
-        { id: "new", type: "note", title: "Rust 지원은 처음 나왔습니다", text: "공개된 axum 프로젝트 세 개로 확인했습니다. 코드를 작성한 방식이 다르면 빠지는 곳이 있을 수 있습니다. 빠지거나 잘못된 곳이 있으면 github.com/cellaxon/code-map에 이슈로 알려 주세요. 이슈는 공개되므로 외부에 알릴 수 없는 코드는 넣지 마세요." },
+        { id: "new", type: "note", title: "Rust 지원은 처음 나왔습니다", text: "공개된 axum 프로젝트 여덟 개로 확인했고, 가장 큰 것은 API가 약 1,000개입니다. 코드를 작성한 방식이 다르면 빠지는 곳이 있을 수 있습니다. 빠지거나 잘못된 곳이 있으면 github.com/cellaxon/code-map에 이슈로 알려 주세요. 이슈는 공개되므로 외부에 알릴 수 없는 코드는 넣지 마세요." },
       ],
       ...evidence("README.md#what-it-follows-in-rust"),
     },
@@ -461,7 +461,7 @@ const ko: HavenHelpPageContent = {
             { id: "agent", title: "코딩 에이전트(선택)", body: "빈 곳을 채우거나 에이전트가 지도를 조회하게 할 때만 필요합니다." },
           ],
         },
-        { id: "platforms", type: "note", title: "검증한 환경", text: "이번 미리 보기 버전은 Windows에서 검증했습니다. macOS, Linux, WSL, Remote SSH, Dev Container에서는 아직 충분히 검증하지 않았습니다." },
+        { id: "platforms", type: "note", title: "검증한 환경", text: "Windows, macOS, Linux의 VS Code에서 자동 시험을 돌립니다. 직접 써 보며 확인한 것은 Windows뿐입니다. WSL, Remote SSH, Dev Container에서는 아직 시험하지 않았습니다." },
         {
           id: "install",
           type: "steps",
