@@ -60,7 +60,7 @@ export const copy = {
           "In Orca, each chat is a room, and you can call a persona by clicking a face in the side panel.",
           "Call a persona by name and they answer. Each room has its own members and rules.",
           "Write a decision down and it carries over to new chats.",
-          "Personas, rules, and memories are stored as files on your machine that you can read and edit.",
+          "Personas, rules, and memories are stored as files on your computer that you can read and edit.",
         ],
         origin: "seogo grew out of asking many personas about a single product.",
         startAction: "Start in Orca",
@@ -101,7 +101,7 @@ export const copy = {
         points: [
           "Compare contributors and groups over time with charts, heatmaps, and tables.",
           "Export PDF, Markdown, or CSV reports.",
-          "All analysis stays on your machine. Repository data is never uploaded.",
+          "All analysis stays on your computer. Repository data is never uploaded.",
         ],
         action: "View on VS Code Marketplace",
         openVsxAction: "View on Open VSX",
@@ -177,7 +177,7 @@ export const copy = {
         },
         {
           title: "Local-first",
-          body: "Your data stays on your machine. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo also keeps its data on your machine, but what your AI model reads may be sent to that AI service.",
+          body: "Your data stays on your computer. DevPulse and Code Map upload nothing. Both Haven apps work through wslc, WSL's container CLI, and any Docker Engine in WSL that you turn on. They use the network only for tasks you start, such as pulling an image or checking for a newer version. seogo also keeps its data on your computer, but what your AI model reads may be sent to that AI service.",
         },
         {
           title: "Verifiable",

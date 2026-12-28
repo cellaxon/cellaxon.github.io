@@ -101,7 +101,7 @@ const en: HavenHelpPageContent = {
           items: [
             { id: "ask", title: "Send the request", body: "Copy this and send it as it is.", send: "Install https://github.com/cellaxon/seogo on this computer, then make a my-team folder in my home folder and connect it to you. Read \"Start in Orca\" in README.md first. Ask me here, one at a time, what I need to decide. Before you do anything to the computer, show me in plain words what you will do and wait for my answer.", image: shot("en", "install-plan", "The bot lists the three parts of the job and what installing seogo involves, then asks whether to go ahead", "You get an answer like this. Nothing has been installed yet.") },
             { id: "install", title: "Let it install", body: "If the plan looks right, say yes. The bot downloads an install script from seogo's GitHub releases and runs it. It needs no administrator rights and checks the program against its published checksums.", send: "Yes, install it.", image: shot("en", "folder-access", "The bot says seogo 0.6.0 is installed and asks whether agents get full access to the folder or read-only access", "seogo is installed. Next, the bot asks what connected agents may do in the folder.") },
-            { id: "access", title: "Choose what the bot may write", body: "This choice matters. With full access, the agents connected to this folder may add and change its files. That is what lets the bot write down people, rooms, and memories. With read-only access, nobody can be added from the chat. This guide uses full access. If the bot later asks whether it may write something down, answer yes.", send: "Yes, full.", image: shot("en", "panel-name", "The bot says the folder is ready with Seorangi, Bori, and Dduktak, and asks what the side panel should be called", "The folder is ready. Then the bot asks for a name for the side panel.") },
+            { id: "access", title: "Choose what the bot may write", body: "This choice matters. With full access, the agents connected to this folder may add and change its files. That is what lets the bot write down personas, rooms, and memories. With read-only access, no personas can be added from the chat. This guide uses full access. If the bot later asks whether it may write something down, answer yes.", send: "Yes, full.", image: shot("en", "panel-name", "The bot says the folder is ready with Seorangi, Bori, and Dduktak, and asks what the side panel should be called", "The folder is ready. Then the bot asks for a name for the side panel.") },
             { id: "panel", title: "Leave the panel for later", body: "You'll make the side panel in step 6, so skip it here.", send: "None for now.", image: shot("en", "connection-plan", "The bot lists what connecting would change in the folder, on the computer, and in its own instructions, then asks whether to go ahead", "Everything that connecting would change, before it happens.") },
             { id: "connect", title: "Read the list and connect", body: "The seogo server starts now and every time you log in, and it only accepts connections from this computer. A secret token for the server is stored on this computer, outside my-team. Don't share it. The bot gets the seogo tools and a new section in its instructions. From then on, the texts in the folder guide what the bot does, so only put content there that you trust.", send: "Yes, connect.", image: shot("en", "connected", "The bot says the folder is connected and explains how to say hello in a new chat", "Connected. The next step is a new chat.") },
           ],
@@ -150,7 +150,7 @@ const en: HavenHelpPageContent = {
       label: "4. World and rooms",
       title: "Set up a world and a room",
       blocks: [
-        { id: "summary", type: "paragraph", text: "You can decide what kind of place your personas live in, who you are there, and which rooms it has. Each room has its own chat and its own people. Carry on in the same chat." },
+        { id: "summary", type: "paragraph", text: "You can decide what kind of place your personas live in, who you are there, and which rooms it has. Each room has its own chat and its own personas. Carry on in the same chat." },
         {
           id: "steps",
           type: "steps",
@@ -162,7 +162,7 @@ const en: HavenHelpPageContent = {
             { id: "visit", title: "Visit the room", body: "Select the Market tab. Someone in the room welcomes you. The name of the tab is the name of the room, so don't rename it.", image: shot("en", "room-greeting", "Bori the dog welcomes you to the Market chat and says Dduktak is there too") },
           ],
         },
-        { id: "check-first", type: "note", title: "When does it ask first?", text: "For a new world, room, or person, the bot shows you everything first and asks before it writes. If you want it written right away, say “Do it without asking.” Facts you mention in a conversation are written down without a question, and the bot tells you what it wrote. If something isn't what you meant, ask the bot to change it. Now and then a bot may still skip the summary." },
+        { id: "check-first", type: "note", title: "When does it ask first?", text: "For a new world, room, or persona, the bot shows you everything first and asks before it writes. If you want it written right away, say “Do it without asking.” Facts you mention in a conversation are written down without a question, and the bot tells you what it wrote. If something isn't what you meant, ask the bot to change it. Now and then a bot may still skip the summary." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#when-something-is-wrong"),
     },
@@ -249,7 +249,7 @@ const en: HavenHelpPageContent = {
           type: "steps",
           title: "Disconnect seogo from the bot",
           items: [
-            { id: "ask", title: "Ask what would change", body: "The bot shows what disconnecting would change: its seogo tools, the seogo part of its instructions, the side panel, and the daily commit automation if you have one. The people, rooms, and memories in my-team aren't touched.", send: "How would I disconnect seogo from this bot? Show me what would change before you do anything.", image: shot("en", "disconnect", "Seorangi lists four things that disconnecting would change and says nothing has changed so far", "This is only the preview. We didn't actually disconnect the bot or remove the server for this guide.") },
+            { id: "ask", title: "Ask what would change", body: "The bot shows what disconnecting would change: its seogo tools, the seogo part of its instructions, the side panel, and the daily commit automation if you have one. The personas, rooms, and memories in my-team aren't touched.", send: "How would I disconnect seogo from this bot? Show me what would change before you do anything.", image: shot("en", "disconnect", "Seorangi lists four things that disconnecting would change and says nothing has changed so far", "This is only the preview. We didn't actually disconnect the bot or remove the server for this guide.") },
             { id: "server", title: "Stop the server too, if you want", body: "After disconnecting, the server still starts when you log in. To stop it, run this in my-team. It only shows the commands you need and removes nothing by itself. On Windows it prints two lines: paste them into PowerShell to stop the server and remove its login task. You don't need administrator rights. If you run `seogo setup --apply` later, the server is registered again, unless autostart is set to false in `.seogo/setup.toml` in my-team.", commands: [{ caption: "Show how to remove the server", language: "sh", code: "seogo service uninstall" }] },
           ],
         },
@@ -346,7 +346,7 @@ const ko: HavenHelpPageContent = {
           title: "봇 만들기",
           items: [
             { id: "new", title: "새 봇 누르기", body: "왼쪽 사이드바의 Bots 아래에 있습니다. 보이지 않으면 Bots 옆의 +를 누르고 새 봇을 고릅니다. 템플릿을 고르는 화면이 나오면 템플릿 없이 처음부터 만듭니다.", image: shot("ko", "new-bot-button", "Orca 왼쪽 사이드바의 Bots 아래에 있는 새 봇") },
-            { id: "create", title: "이름을 적고 생성 누르기", body: "이름은 helper로 하고, 무엇을 하는 봇인지 “내 프로젝트를 돕는다.”처럼 한 문장으로 적습니다. 호스트가 이 컴퓨터인지도 확인합니다. 봇이 만들어지면 홈 채팅이 열립니다.", image: shot("ko", "new-bot", "이름 helper, 설명 “내 프로젝트를 돕는다.”, 호스트 로컬 Windows와 생성 단추가 있는 새 봇 창") },
+            { id: "create", title: "이름을 적고 생성 누르기", body: "이름은 helper로 하고, 무엇을 하는 봇인지 “내 프로젝트를 돕는다.”처럼 한 문장으로 적습니다. 호스트가 이 PC인지도 확인합니다. 봇이 만들어지면 홈 채팅이 열립니다.", image: shot("ko", "new-bot", "이름 helper, 설명 “내 프로젝트를 돕는다.”, 호스트 로컬 Windows와 생성 버튼이 있는 새 봇 창") },
           ],
         },
       ],
@@ -358,7 +358,7 @@ const ko: HavenHelpPageContent = {
       label: "2. 설치하고 연결하기",
       title: "봇에게 seogo 설치 부탁하기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "봇의 홈 채팅에서 합니다. seogo를 설치하고, 인물들이 지낼 폴더를 만들고, 그 폴더를 봇과 연결하는 순서입니다. 봇은 컴퓨터를 바꾸기 전에 무엇을 할지 알려 주고 대답을 기다립니다." },
+        { id: "summary", type: "paragraph", text: "봇의 홈 채팅에서 합니다. seogo를 설치하고, 인물들이 지낼 폴더를 만들고, 그 폴더를 봇과 연결하는 순서입니다. 봇은 PC에서 무언가를 바꾸기 전에 할 일을 알려 주고 대답을 기다립니다." },
         {
           id: "steps",
           type: "steps",
@@ -367,8 +367,8 @@ const ko: HavenHelpPageContent = {
             { id: "ask", title: "부탁하는 말 보내기", body: "아래 문장을 복사해 그대로 보냅니다.", send: "https://github.com/cellaxon/seogo 를 이 컴퓨터에 설치하고, 내 홈 폴더에 my-team 폴더를 만들어서 너와 연결해 줘. README.ko.md의 \"Orca에서 시작하기\"를 먼저 읽어. 내가 정할 것은 여기서 하나씩 물어보고, 컴퓨터에 무엇을 하기 전에는 할 일을 쉬운 말로 보여 준 다음 내 대답을 기다려.", image: shot("ko", "install-plan", "봇이 전체 순서와 설치할 때 하는 일을 설명하고 이대로 설치할지 묻는 화면", "이런 답이 나옵니다. 아직 아무것도 설치하지 않았습니다.") },
             { id: "install", title: "설치하기", body: "설명을 읽고 괜찮으면 설치해 달라고 합니다. 봇이 seogo의 GitHub 릴리스에서 설치 스크립트를 내려받아 실행합니다. 관리자 권한은 필요 없고, 내려받은 프로그램이 맞는지 체크섬으로 확인합니다.", send: "응, 설치해 줘.", image: shot("ko", "folder-access", "seogo 0.6.0 설치가 끝났다고 알리고, 폴더를 고치기도 허용할지 읽기만 허용할지 묻는 화면", "설치가 끝나면 에이전트가 폴더에서 어디까지 할 수 있게 할지 묻습니다.") },
             { id: "access", title: "접근 권한 고르기", body: "중요한 선택입니다. ‘고치기도 허용’을 고르면 이 폴더에 연결한 에이전트가 폴더의 파일을 더하고 고칠 수 있습니다. 그래야 봇이 인물, 방, 기억을 적을 수 있습니다. ‘읽기만 허용’을 고르면 채팅에서 인물을 더할 수 없습니다. 이 도움말은 고치기도 허용한 상태로 이어집니다. 답에 번호가 없거나 순서가 다르면 아래 문장 대신 “고치기도 허용으로 해 줘.”라고 보내세요. 나중에 봇이 적어도 되는지 물으면 좋다고 답하면 됩니다.", send: "1번으로 해 줘.", image: shot("ko", "panel-name", "서랑이, 보리, 뚝딱이 있는 폴더를 만들었다고 알리고 옆 패널의 이름을 묻는 화면", "폴더가 만들어졌습니다. 이어서 옆 패널의 이름을 묻습니다.") },
-            { id: "panel", title: "패널은 나중으로 미루기", body: "옆 패널은 6단계에서 만들 테니 지금은 건너뜁니다.", send: "패널은 나중에 만들게. 지금은 없음으로 해 줘.", image: shot("ko", "connection-plan", "연결하면 컴퓨터, 폴더, 봇의 지침에서 바뀌는 것을 보여 주고 이대로 연결할지 묻는 화면", "연결하면 바뀌는 것을 미리 보여 줍니다.") },
-            { id: "connect", title: "바뀌는 것을 읽고 연결하기", body: "seogo 서버가 지금 켜지고, 로그인할 때마다 켜집니다. 이 컴퓨터 안에서만 접속됩니다. 서버에 접속할 때 쓰는 비밀 토큰은 my-team 폴더 밖, 이 컴퓨터에 저장됩니다. 남에게 보여 주지 마세요. 봇에는 seogo 도구가 생기고, 봇의 지침에는 seogo에 관한 내용이 더해집니다. 연결한 뒤에는 폴더에 있는 글이 봇의 행동을 정하므로 믿을 수 있는 내용만 넣으세요.", send: "좋아, 연결해 줘.", image: shot("ko", "connected", "연결이 끝났다고 알리고 새 채팅에서 인사하는 방법을 안내하는 화면", "연결했습니다. 이제 새 채팅을 엽니다.") },
+            { id: "panel", title: "패널은 나중으로 미루기", body: "옆 패널은 6단계에서 만들 테니 지금은 건너뜁니다.", send: "패널은 나중에 만들게. 지금은 없음으로 해 줘.", image: shot("ko", "connection-plan", "연결하면 PC, 폴더, 봇의 지침에서 바뀌는 것을 보여 주고 이대로 연결할지 묻는 화면", "연결하면 바뀌는 것을 미리 보여 줍니다.") },
+            { id: "connect", title: "바뀌는 것을 읽고 연결하기", body: "seogo 서버가 지금 켜지고, 로그인할 때마다 켜집니다. 이 PC 안에서만 접속됩니다. 서버에 접속할 때 쓰는 비밀 토큰은 my-team 폴더 밖, 이 PC에 저장됩니다. 남에게 보여 주지 마세요. 봇에는 seogo 도구가 생기고, 봇의 지침에는 seogo에 관한 내용이 더해집니다. 연결한 뒤에는 폴더에 있는 글이 봇의 행동을 정하므로 믿을 수 있는 내용만 넣으세요.", send: "좋아, 연결해 줘.", image: shot("ko", "connected", "연결이 끝났다고 알리고 새 채팅에서 인사하는 방법을 안내하는 화면", "연결했습니다. 이제 새 채팅을 엽니다.") },
           ],
         },
         {
@@ -376,13 +376,13 @@ const ko: HavenHelpPageContent = {
           type: "steps",
           title: "봇이 하지 못하면 터미널로 하기",
           items: [
-            { id: "install", title: "seogo 설치하기", body: "Orca 안에서 터미널을 열고 내 컴퓨터에 맞는 명령을 실행합니다. seogo의 GitHub 릴리스에서 설치 스크립트를 내려받아 실행하는 명령입니다. 관리자 권한은 필요 없고, 내려받은 프로그램이 맞는지 체크섬으로 확인합니다. 스크립트를 먼저 살펴보고 싶으면 [README의 빠른 시작](https://github.com/cellaxon/seogo/blob/main/README.ko.md#빠른-시작)을 보세요. macOS와 Linux에서 `PATH`에 넣을 두 줄이 나오면 둘 다 실행합니다.", commands: [
+            { id: "install", title: "seogo 설치하기", body: "Orca 안에서 터미널을 열고 내 PC에 맞는 명령을 실행합니다. seogo의 GitHub 릴리스에서 설치 스크립트를 내려받아 실행하는 명령입니다. 관리자 권한은 필요 없고, 내려받은 프로그램이 맞는지 체크섬으로 확인합니다. 스크립트를 먼저 살펴보고 싶으면 [README의 빠른 시작](https://github.com/cellaxon/seogo/blob/main/README.ko.md#빠른-시작)을 보세요. macOS와 Linux에서 `PATH`에 넣을 두 줄이 나오면 둘 다 실행합니다.", commands: [
               { caption: "Windows(PowerShell)", language: "powershell", code: INSTALL_WINDOWS },
               { caption: "macOS(시험하지 않음), Linux", language: "sh", code: INSTALL_UNIX },
             ] },
             { id: "start", title: "폴더 만들기", body: "홈 폴더로 가서 준비를 시작합니다.", commands: [{ caption: "모든 시스템", language: "sh", code: START }] },
             { id: "answer", title: "묻는 것에 답하기", body: "제안하는 답이 괜찮으면 Enter를 누릅니다. 인물의 언어가 `en`으로 나오면 `ko`를 적습니다. 이 폴더의 인물로 답할 봇을 물으면 helper의 번호를, 봇에게 줄 안내의 언어를 물으면 `ko`의 번호를 적습니다." },
-            { id: "confirm", title: "할 일을 읽고 진행하기", body: "컴퓨터에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. 끝나면 ‘3. 처음 이야기하기’로 갑니다." },
+            { id: "confirm", title: "할 일을 읽고 진행하기", body: "PC에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. 끝나면 ‘3. 처음 이야기하기’로 갑니다." },
           ],
         },
       ],
@@ -462,9 +462,9 @@ const ko: HavenHelpPageContent = {
           title: "패널을 만들고 켜기",
           items: [
             { id: "ask", title: "패널 부탁하기", body: "‘seogo 패널’이라고 적으면 확실합니다. 봇이 할 일을 보여 주면 읽고 좋다고 답합니다.", send: "Orca 오른쪽에 seogo 패널을 만들어 줘. 얼굴을 눌러서 부르고 싶어. 이름은 노을갈피로 해 줘." },
-            { id: "review", title: "플러그인에서 찾기", body: "왼쪽 사이드바에서 플러그인을 누르고 설치됨을 고릅니다. 패널 카드에서 검토를 누릅니다.", image: shot("ko", "plugin-card", "설치됨에 나온 노을갈피 카드와 검토 단추") },
-            { id: "enable", title: "읽고 활성화하기", body: "Orca는 이런 플러그인에 전체 접근 권한이 있다고 알려 줍니다. 내 사용자 계정으로 코드를 실행한다는 뜻입니다. seogo 패널은 seogo만 실행하고 네트워크를 쓰지 않습니다. ‘개발 · 미검증’은 이 컴퓨터에서 만들어 개발용 플러그인으로 불러왔기 때문에 나오는 표시입니다. 위험하다는 뜻도, 안전하다는 보증도 아닙니다. 괜찮으면 플러그인 활성화를 누릅니다.", images: [shot("ko", "plugin-title", "노을갈피 플러그인 화면의 제목과 ‘전체 접근 권한’, ‘개발 · 미검증’ 표시"), shot("ko", "plugin-buttons", "꺼짐 유지 단추와 플러그인 활성화 단추")] },
-            { id: "room", title: "패널을 열고 방 고르기", body: "봇의 채팅으로 돌아가 오른쪽 위의 노을갈피 탭을 누릅니다. 오른쪽 사이드바가 닫혀 있으면 오른쪽 위 구석의 단추로 엽니다. 인물들이 나오면 위에 있는 목록에서 방을 고릅니다.", image: shot("ko", "panel", "장터 방을 고르면 보리와 뚝딱이 나오는 노을갈피 패널") },
+            { id: "review", title: "플러그인에서 찾기", body: "왼쪽 사이드바에서 플러그인을 누르고 설치됨을 고릅니다. 패널 카드에서 검토를 누릅니다.", image: shot("ko", "plugin-card", "설치됨에 나온 노을갈피 카드와 검토 버튼") },
+            { id: "enable", title: "읽고 활성화하기", body: "Orca는 이런 플러그인에 전체 접근 권한이 있다고 알려 줍니다. 내 사용자 계정으로 코드를 실행한다는 뜻입니다. seogo 패널은 seogo만 실행하고 네트워크를 쓰지 않습니다. ‘개발 · 미검증’은 이 PC에서 만들어 개발용 플러그인으로 불러왔기 때문에 나오는 표시입니다. 위험하다는 뜻도, 안전하다는 보증도 아닙니다. 괜찮으면 플러그인 활성화를 누릅니다.", images: [shot("ko", "plugin-title", "노을갈피 플러그인 화면의 제목과 ‘전체 접근 권한’, ‘개발 · 미검증’ 표시"), shot("ko", "plugin-buttons", "꺼짐 유지 버튼과 플러그인 활성화 버튼")] },
+            { id: "room", title: "패널을 열고 방 고르기", body: "봇의 채팅으로 돌아가 오른쪽 위의 노을갈피 탭을 누릅니다. 오른쪽 사이드바가 닫혀 있으면 오른쪽 위 구석의 버튼으로 엽니다. 인물들이 나오면 위에 있는 목록에서 방을 고릅니다.", image: shot("ko", "panel", "장터 방을 고르면 보리와 뚝딱이 나오는 노을갈피 패널") },
             { id: "click", title: "얼굴 누르기", body: "누른 인물을 그 방의 채팅에서 부르고, 그 인물이 거기서 답합니다.", image: shot("ko", "panel-call", "오른쪽 패널에서 뚝딱을 누르자 장터 채팅에서 뚝딱이 답한 화면", "뚝딱을 눌러 불렀습니다.") },
           ],
         },
