@@ -112,7 +112,7 @@ export const copy = {
         subtitle: "API-to-SQL code map for Java Spring and Rust axum in VS Code",
         statement: "Pick an API and see every step it takes, from the controller or handler to the SQL.",
         points: [
-          "Follow each endpoint through services, MyBatis mappers, repositories, and SQLx queries, and open any step.",
+          "Follow each endpoint through services, MyBatis mappers, repositories, and SQLx or Diesel queries, and open any step.",
           "See which APIs use a mapper, query, or table, and which ones your changes affect.",
           "Have a coding agent fill the gaps, review the supporting code before you confirm each link, and share the map through Git.",
         ],
@@ -317,7 +317,7 @@ export const copy = {
         subtitle: "VS Code용 Java Spring·Rust axum API 경로 지도 확장",
         statement: "API를 고르면 컨트롤러나 핸들러부터 SQL까지 거치는 코드가 한눈에 보입니다.",
         points: [
-          "서비스, MyBatis Mapper, Spring Data Repository, SQLx 쿼리를 거치는 경로를 그리고 코드를 바로 엽니다.",
+          "서비스, MyBatis Mapper, Spring Data Repository, SQLx·Diesel 쿼리를 거치는 경로를 그리고 코드를 바로 엽니다.",
           "Mapper나 쿼리, 테이블을 쓰는 API와, 고친 코드가 영향을 주는 API를 확인합니다.",
           "분석만으로 알 수 없는 연결은 코딩 에이전트로 채우고, 확인한 뒤 Git으로 공유합니다.",
         ],
