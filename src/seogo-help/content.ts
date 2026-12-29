@@ -3,8 +3,8 @@ import { screenshot, type ShotName } from "./screenshots";
 
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
 // Windows, starting from an empty folder. The two languages were done separately, so the answers in
-// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.2.
-const REVIEWED = "seogo 0.6.2";
+// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.3.
+const REVIEWED = "seogo 0.6.3";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -65,7 +65,7 @@ const en: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still in preview (0.x), so things may change." },
           ],
         },
-        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. seogo 0.6.2 mostly says “personas” and “computer” where earlier versions said “people” and “PC”. You'll still see the older words in some of the bot's answers and on the plugin card in step 6. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
+        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. seogo 0.6.3 mostly says “personas” and “computer” where earlier versions said “people” and “PC”. You'll still see the older words in some of the bot's answers and on the plugin card in step 6. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#quick-start", "docs/clients/orca.md"),
     },
@@ -116,8 +116,8 @@ const en: HavenHelpPageContent = {
               { caption: "macOS (not tested) and Linux", language: "sh", code: INSTALL_UNIX },
             ] },
             { id: "start", title: "Make the folder", body: "Go to your home folder and start the setup there.", commands: [{ caption: "On any system", language: "sh", code: START }] },
-            { id: "answer", title: "Answer the questions", body: "Press Enter to accept a suggested answer. When it asks which bot should answer from the folder, type the number next to helper. When it asks for the language of the instructions, type the number next to `en`. Don't just press Enter at these two questions: that means “not now”, and the bot isn't connected." },
-            { id: "confirm", title: "Read the plan and confirm", body: "It lists everything it will do on your computer. Type `y` to go ahead, then continue with “3. First conversation”." },
+            { id: "answer", title: "Answer the questions", body: "Press Enter to accept a suggested answer. When it asks which bot should answer from the folder, type the number next to helper. Don't just press Enter there: that means “not now”, and the bot isn't connected. For the language of the bot's instructions, it suggests the language of your personas. If that's right, press Enter. In seogo 0.6.2 and earlier, type the number for the language too." },
+            { id: "confirm", title: "Read the plan and confirm", body: "It lists everything it will do on your computer. Read it and type `y` to go ahead. If you just press Enter, none of it is done. When it's finished, continue with “3. First conversation”." },
           ],
         },
       ],
@@ -240,7 +240,7 @@ const en: HavenHelpPageContent = {
             { id: "ask", title: "Ask the bot", body: "It checks the connection, the server, and your folder.", send: "Is seogo connected and working?", image: shot("en", "check", "Seorangi reports that seogo is connected, the server answers, and the folder has no errors or warnings") },
           ],
         },
-        { id: "update-text", type: "note", title: "Update seogo", text: "Run `seogo update` in a terminal. It shows what will change and asks before it does anything. On macOS (not tested), it replaces only the program and tells you how to restart the servers. To bring your bot's instructions up to date too, run `seogo setup` in my-team after the update. It only shows what would change; read it, then run the command it names. Then open a new chat. If you want the previous version back instead, run `seogo update --back` and open a new chat. If you turned on the answer-first setting or the weekly automation, turn them off in my-team before that: run `seogo setup --apply --answer-first off`, then `seogo setup --apply --weekly off`." },
+        { id: "update-text", type: "note", title: "Update seogo", text: "Run `seogo update` in a terminal. It shows what will change and asks before it does anything. On macOS (not tested), it replaces only the program and tells you how to restart the servers. To bring your bot's instructions up to date too, run `seogo setup` in my-team after the update. It only shows what would change; read it, then run the command it names. Then open a new chat. If you want the previous version back instead, run `seogo update --back` and open a new chat. If that version is 0.6.1 or earlier and you turned on the answer-first setting or the weekly automation, turn them off in my-team before you go back: run `seogo setup --apply --answer-first off`, then `seogo setup --apply --weekly off`." },
         { id: "update", type: "code", caption: "Update", language: "sh", code: "seogo update", copy: true },
         { id: "update-setup", type: "code", caption: "After an update: see what changes for the bot (in my-team)", language: "sh", code: "seogo setup", copy: true },
         { id: "update-back", type: "code", caption: "Go back to the previous version", language: "sh", code: "seogo update --back", copy: true },
@@ -330,7 +330,7 @@ const ko: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 미리 보기(0.x) 단계라 바뀌는 것이 있을 수 있습니다." },
           ],
         },
-        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. seogo 0.6.2에서는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 6단계의 플러그인 카드 그림에는 예전 말이 남아 있습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
+        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. seogo 0.6.3에서는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 6단계의 플러그인 카드 그림에는 예전 말이 남아 있습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
       ],
       ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#빠른-시작", "docs/clients/orca.md"),
     },
@@ -381,8 +381,8 @@ const ko: HavenHelpPageContent = {
               { caption: "macOS(시험하지 않음), Linux", language: "sh", code: INSTALL_UNIX },
             ] },
             { id: "start", title: "폴더 만들기", body: "홈 폴더로 가서 준비를 시작합니다.", commands: [{ caption: "모든 시스템", language: "sh", code: START }] },
-            { id: "answer", title: "묻는 것에 답하기", body: "제안하는 답이 괜찮으면 Enter를 누릅니다. 인물의 언어가 `en`으로 나오면 `ko`를 적습니다. 이 폴더의 인물로 답할 봇을 물으면 helper의 번호를, 봇에게 줄 안내의 언어를 물으면 `ko`의 번호를 적습니다. 이 두 질문에서는 Enter만 누르지 마세요. ‘나중에’라는 뜻이라 봇이 연결되지 않습니다." },
-            { id: "confirm", title: "할 일을 읽고 진행하기", body: "PC에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. 끝나면 ‘3. 처음 이야기하기’로 갑니다." },
+            { id: "answer", title: "묻는 것에 답하기", body: "제안하는 답이 괜찮으면 Enter를 누릅니다. 인물의 언어가 `en`으로 나오면 `ko`를 적습니다. 이 폴더의 인물로 답할 봇을 물으면 helper의 번호를 적습니다. 여기서는 Enter만 누르지 마세요. ‘나중에’라는 뜻이라 봇이 연결되지 않습니다. 봇에게 줄 안내의 언어로는 인물의 언어를 제안합니다. 맞으면 Enter를 누릅니다. seogo 0.6.2까지는 이 언어도 번호로 적어야 합니다." },
+            { id: "confirm", title: "할 일을 읽고 진행하기", body: "PC에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. Enter만 누르거나 ‘예’라고 적으면 진행하지 않습니다. 끝나면 ‘3. 처음 이야기하기’로 갑니다." },
           ],
         },
       ],
@@ -505,7 +505,7 @@ const ko: HavenHelpPageContent = {
             { id: "ask", title: "봇에게 묻기", body: "연결과 서버, 폴더를 살펴보고 알려 줍니다.", send: "서고가 잘 되고 있는지 점검해 줘.", image: shot("ko", "check", "서랑이가 서버와 폴더, 봇의 연결에 문제가 없다고 알리는 화면") },
           ],
         },
-        { id: "update-text", type: "note", title: "seogo 업데이트하기", text: "터미널에서 `seogo update`를 실행합니다. 무엇이 바뀌는지 먼저 보여 주고 묻습니다. macOS(시험하지 않음)에서는 프로그램만 바꾸고 서버를 다시 시작하는 방법을 알려 줍니다. 업데이트한 뒤 봇의 지침까지 새 버전에 맞추려면 my-team에서 `seogo setup`을 실행합니다. 바뀌는 것만 보여 주고 끝나니, 읽어 보고 거기 나온 명령을 실행합니다. 그다음 새 채팅을 엽니다. 이전 버전으로 되돌리려면 `seogo update --back`을 실행하고 새 채팅을 엽니다. ‘먼저 답하기’ 설정이나 매주 살펴볼 것을 알려 주는 자동화를 켰다면 그 전에 my-team에서 `seogo setup --apply --answer-first off`, `seogo setup --apply --weekly off`를 차례로 실행해 끕니다." },
+        { id: "update-text", type: "note", title: "seogo 업데이트하기", text: "터미널에서 `seogo update`를 실행합니다. 무엇이 바뀌는지 먼저 보여 주고 묻습니다. macOS(시험하지 않음)에서는 프로그램만 바꾸고 서버를 다시 시작하는 방법을 알려 줍니다. 업데이트한 뒤 봇의 지침까지 새 버전에 맞추려면 my-team에서 `seogo setup`을 실행합니다. 바뀌는 것만 보여 주고 끝나니, 읽어 보고 거기 나온 명령을 실행합니다. 그다음 새 채팅을 엽니다. 이전 버전으로 되돌리려면 `seogo update --back`을 실행하고 새 채팅을 엽니다. 이전 버전이 0.6.1 이하이고 ‘먼저 답하기’ 설정이나 매주 살펴볼 것을 알려 주는 자동화를 켰다면, 되돌리기 전에 my-team에서 `seogo setup --apply --answer-first off`, `seogo setup --apply --weekly off`를 차례로 실행해 끕니다." },
         { id: "update", type: "code", caption: "업데이트", language: "sh", code: "seogo update", copy: true },
         { id: "update-setup", type: "code", caption: "업데이트한 뒤 봇에서 바뀔 것 보기(my-team에서)", language: "sh", code: "seogo setup", copy: true },
         { id: "update-back", type: "code", caption: "이전 버전으로 되돌리기", language: "sh", code: "seogo update --back", copy: true },
