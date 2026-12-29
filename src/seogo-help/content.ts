@@ -2,9 +2,9 @@ import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "..
 import { screenshot, type ShotName } from "./screenshots";
 
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
-// Windows, starting from an empty folder. The two languages were done separately, so the answers in
-// them differ; describe each screenshot as it is. The plugin-card screenshots show seogo 0.6.3. The text
-// is reviewed against seogo 0.6.3.
+// Windows, except plugin-card, which shows seogo 0.6.3. They start from an empty folder. The two languages
+// were done separately, so the answers in them differ; describe each screenshot as it is. The text is
+// reviewed against seogo 0.6.3.
 const REVIEWED = "seogo 0.6.3";
 
 function evidence(...sources: string[]) {
@@ -66,7 +66,7 @@ const en: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still in preview (0.x), so things may change." },
           ],
         },
-        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0, except the plugin card in step 6, which was taken with seogo 0.6.3. Since version 0.6.2, seogo mostly says “personas” and “computer” where earlier versions said “people” and “PC”. You'll still see the older words in some of the bot's answers. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
+        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0, except the plugin card in step 6, which was taken with seogo 0.6.3. Since version 0.6.2, seogo mostly says “personas” and “computer” where earlier versions said “people” and “PC”. The other screenshots still show the older words in some of the bot's answers. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#quick-start", "docs/clients/orca.md"),
     },
@@ -104,7 +104,7 @@ const en: HavenHelpPageContent = {
             { id: "install", title: "Let it install", body: "If the plan looks right, say yes. The bot downloads an install script from seogo's GitHub releases and runs it. It needs no administrator rights and checks the program against its published checksums.", send: "Yes, install it.", image: shot("en", "folder-access", "The bot says seogo 0.6.0 is installed and asks whether agents get full access to the folder or read-only access", "seogo is installed. Next, the bot asks what connected agents may do in the folder.") },
             { id: "access", title: "Choose what the bot may write", body: "This choice matters. With full access, the agents connected to this folder may add and change its files. That is what lets the bot write down personas, rooms, and memories. With read-only access, no personas can be added from the chat. This guide uses full access. If the bot later asks whether it may write something down, answer yes.", send: "Yes, full.", image: shot("en", "panel-name", "The bot says the folder is ready with Seorangi, Bori, and Dduktak, and asks what the side panel should be called", "The folder is ready. Then the bot asks for a name for the side panel.") },
             { id: "panel", title: "Leave the panel for later", body: "You'll make the side panel in step 6, so skip it here.", send: "None for now.", image: shot("en", "connection-plan", "The bot lists what connecting would change in the folder, on the computer, and in its own instructions, then asks whether to go ahead", "Everything that connecting would change, before it happens.") },
-            { id: "connect", title: "Read the list and connect", body: "The seogo server starts now and every time you log in, and it only accepts connections from this computer. A secret token for the server is stored on this computer, outside my-team. Don't share it. The bot gets the seogo tools and a new section in its instructions. From then on, the texts in the folder guide what the bot does, so only put content there that you trust.", send: "Yes, connect.", image: shot("en", "connected", "The bot says the folder is connected and explains how to say hello in a new chat", "Connected. The next step is a new chat.") },
+            { id: "connect", title: "Read the list and connect", body: "The seogo server starts now and every time you log in, and it only accepts connections from this computer. A secret token for the server is stored on this computer, outside my-team. Don't share it. The bot gets the seogo tools and a new section in its instructions. From then on, the texts in the folder guide what the bot does, so only put content there that you trust. The bot may also ask whether it should get Seorangi's picture. That's up to you: if you say yes, it tells you how to upload the picture yourself.", send: "Yes, connect.", image: shot("en", "connected", "The bot says the folder is connected and explains how to say hello in a new chat", "Connected. The next step is a new chat.") },
           ],
         },
         {
@@ -121,7 +121,8 @@ const en: HavenHelpPageContent = {
             { id: "bot", title: "Choose the bot", body: "When it asks which bot should answer from the folder, type the number next to helper. Don't just press Enter: that means “not now”, and the bot isn't connected." },
             { id: "language", title: "Choose the language of the bot's instructions", body: "If the question ends with “(Enter: en)”, press Enter. If it doesn't, type the number next to `en`. When the question shows no suggestion, pressing Enter alone leaves the bot unconnected." },
             { id: "no-panel", title: "Leave the panel for later", body: "When it asks you to pick a name for the panel, type the number next to “no panel”. If you just press Enter, a panel is made now. You'll make yours in “6. Side panel”." },
-            { id: "confirm", title: "Read the plan and confirm", body: "It lists everything it will do on your computer. Read it and type `y` to go ahead. If you just press Enter, none of it is done. If that happens by mistake, run `seogo init my-team` in your home folder again. If it ends by asking “Give it the picture of Seorangi?”, pressing Enter means yes: the bot's chat opens in Orca, and the terminal shows how to upload the picture yourself. When it's finished, continue with “3. First conversation”." },
+            { id: "confirm", title: "Read the plan and confirm", body: "It lists everything it will do on your computer. Read it and type `y` to go ahead. If you just press Enter, none of it is done. If that happens by mistake, run `seogo init my-team` in your home folder again. When it's finished, continue with the next step." },
+            { id: "picture", title: "Choose the bot's picture (optional)", body: "When everything is done, seogo may also ask “Give it the picture of Seorangi?” It means the bot's picture. Type `n` to keep the one it has. Pressing Enter means yes: seogo opens the bot's chat in Orca, and the terminal shows how to upload the picture yourself. Then continue with “3. First conversation”." },
           ],
         },
       ],
@@ -274,7 +275,7 @@ const en: HavenHelpPageContent = {
           rows: [
             ["The terminal doesn't find seogo", "Close Orca, start it again, and open a new terminal. A program that was already running may not know the new `PATH`."],
             ["seogo init stopped halfway", "Run `seogo init my-team` in your home folder again. It picks up where it left off."],
-            ["seogo init didn't ask for a bot", "Run `orca bot list` in the same terminal. It must show helper. (On Linux, outside Orca, the command is `orca-ide`.) Then run `seogo setup --apply --connect \"orca=helper\"` in my-team."],
+            ["seogo init didn't ask for a bot", "Run `orca bot list` in the same terminal. It must show helper. (On Linux, outside Orca, the command is `orca-ide`.) Then run `seogo setup --apply --connect \"orca=helper\"` in my-team. If that command stops with a message that includes “stopped after 5s”, Orca took too long to answer. Run the same command again."],
             ["The bot doesn't see the seogo tools", "Open a new chat with ＋. If that doesn't help, run `orca bot tools --bot helper` and check that seogo is listed. The output can contain a secret token, so don't share it."],
             ["The bot reports a seogo error", "Run `seogo status` in my-team. If it shows `\"starting\":true`, wait. If not, run `seogo doctor` to see why it didn't start."],
             ["An answer has no name label", "Run `seogo doctor` in my-team. It tells you whether the seogo section is in the bot's instructions. Then open a new chat."],
@@ -334,7 +335,7 @@ const ko: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 미리 보기(0.x) 단계라 바뀌는 것이 있을 수 있습니다." },
           ],
         },
-        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 6단계의 플러그인 카드만 seogo 0.6.3으로 찍었습니다. seogo 0.6.2부터는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
+        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 다만 6단계의 플러그인 카드는 seogo 0.6.3으로 찍었습니다. seogo 0.6.2부터는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 다른 화면의 봇 답에는 예전 말이 남아 있는 곳이 있습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
       ],
       ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#빠른-시작", "docs/clients/orca.md"),
     },
@@ -372,7 +373,7 @@ const ko: HavenHelpPageContent = {
             { id: "install", title: "설치하기", body: "설명을 읽고 괜찮으면 설치해 달라고 합니다. 봇이 seogo의 GitHub 릴리스에서 설치 스크립트를 내려받아 실행합니다. 관리자 권한은 필요 없고, 내려받은 프로그램이 맞는지 체크섬으로 확인합니다.", send: "응, 설치해 줘.", image: shot("ko", "folder-access", "seogo 0.6.0 설치가 끝났다고 알리고, 폴더를 고치기도 허용할지 읽기만 허용할지 묻는 화면", "설치가 끝나면 에이전트가 폴더에서 어디까지 할 수 있게 할지 묻습니다.") },
             { id: "access", title: "접근 권한 고르기", body: "중요한 선택입니다. ‘고치기도 허용’을 고르면 이 폴더에 연결한 에이전트가 폴더의 파일을 더하고 고칠 수 있습니다. 그래야 봇이 인물, 방, 기억을 적을 수 있습니다. ‘읽기만 허용’을 고르면 채팅에서 인물을 더할 수 없습니다. 이 도움말은 고치기도 허용한 상태로 이어집니다. 답에 번호가 없거나 순서가 다르면 아래 문장 대신 “고치기도 허용으로 해 줘.”라고 보내세요. 나중에 봇이 적어도 되는지 물으면 좋다고 답하면 됩니다.", send: "1번으로 해 줘.", image: shot("ko", "panel-name", "서랑이, 보리, 뚝딱이 있는 폴더를 만들었다고 알리고 옆 패널의 이름을 묻는 화면", "폴더가 만들어졌습니다. 이어서 옆 패널의 이름을 묻습니다.") },
             { id: "panel", title: "패널은 나중으로 미루기", body: "옆 패널은 6단계에서 만들 테니 지금은 건너뜁니다.", send: "패널은 나중에 만들게. 지금은 없음으로 해 줘.", image: shot("ko", "connection-plan", "연결하면 PC, 폴더, 봇의 지침에서 바뀌는 것을 보여 주고 이대로 연결할지 묻는 화면", "연결하면 바뀌는 것을 미리 보여 줍니다.") },
-            { id: "connect", title: "바뀌는 것을 읽고 연결하기", body: "seogo 서버가 지금 켜지고, 로그인할 때마다 켜집니다. 이 PC 안에서만 접속됩니다. 서버에 접속할 때 쓰는 비밀 토큰은 my-team 폴더 밖, 이 PC에 저장됩니다. 남에게 보여 주지 마세요. 봇에는 seogo 도구가 생기고, 봇의 지침에는 seogo에 관한 내용이 더해집니다. 연결한 뒤에는 폴더에 있는 글이 봇의 행동을 정하므로 믿을 수 있는 내용만 넣으세요.", send: "좋아, 연결해 줘.", image: shot("ko", "connected", "연결이 끝났다고 알리고 새 채팅에서 인사하는 방법을 안내하는 화면", "연결했습니다. 이제 새 채팅을 엽니다.") },
+            { id: "connect", title: "바뀌는 것을 읽고 연결하기", body: "seogo 서버가 지금 켜지고, 로그인할 때마다 켜집니다. 이 PC 안에서만 접속됩니다. 서버에 접속할 때 쓰는 비밀 토큰은 my-team 폴더 밖, 이 PC에 저장됩니다. 남에게 보여 주지 마세요. 봇에는 seogo 도구가 생기고, 봇의 지침에는 seogo에 관한 내용이 더해집니다. 연결한 뒤에는 폴더에 있는 글이 봇의 행동을 정하므로 믿을 수 있는 내용만 넣으세요. 봇의 그림을 서랑이 그림으로 바꿀지 묻기도 합니다. 원하는 대로 답하면 됩니다. 바꾸겠다고 하면 그림을 직접 올리는 방법을 알려 줍니다.", send: "좋아, 연결해 줘.", image: shot("ko", "connected", "연결이 끝났다고 알리고 새 채팅에서 인사하는 방법을 안내하는 화면", "연결했습니다. 이제 새 채팅을 엽니다.") },
           ],
         },
         {
@@ -389,7 +390,8 @@ const ko: HavenHelpPageContent = {
             { id: "bot", title: "봇 고르기", body: "이 폴더의 인물로 답할 봇을 물으면 helper의 번호를 적습니다. Enter만 누르지 마세요. ‘나중에’라는 뜻이라 봇이 연결되지 않습니다." },
             { id: "language", title: "봇에게 줄 안내의 언어 고르기", body: "질문 끝에 ‘(Enter: ko)’가 있으면 Enter를 누릅니다. 없으면 `ko`의 번호를 적습니다. 제안하는 답이 없는데 Enter만 누르면 봇이 연결되지 않습니다." },
             { id: "no-panel", title: "패널은 나중으로 미루기", body: "패널의 이름을 골라 달라고 하면 ‘만들지 않음’의 번호를 적습니다. Enter만 누르면 패널이 지금 만들어집니다. 패널은 ‘6. 옆 패널’에서 만듭니다." },
-            { id: "confirm", title: "할 일을 읽고 진행하기", body: "PC에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. Enter만 누르거나 ‘예’, ‘네’라고 적으면 진행하지 않습니다. 잘못 답했으면 홈 폴더에서 `seogo init my-team`을 다시 실행합니다. 끝에 “서랑이 사진으로 바꿀까요?”라고 물을 때도 있는데, Enter만 누르면 ‘예’라는 뜻이라 Orca에 봇의 채팅이 열리고 그림을 직접 올리는 방법이 터미널에 나옵니다. 끝나면 ‘3. 처음 이야기하기’로 갑니다." },
+            { id: "confirm", title: "할 일을 읽고 진행하기", body: "PC에서 할 일을 모두 보여 줍니다. 읽어 보고 `y`를 적으면 진행합니다. Enter만 누르거나 ‘예’, ‘네’라고 적으면 진행하지 않습니다. 잘못 답했으면 홈 폴더에서 `seogo init my-team`을 다시 실행합니다. 끝나면 다음 순서로 갑니다." },
+            { id: "picture", title: "봇의 그림 고르기(선택)", body: "모두 끝난 뒤 “서랑이 사진으로 바꿀까요?”라고 물을 때도 있습니다. 봇의 그림을 바꿀지 묻는 것입니다. 그대로 두려면 `n`을 적습니다. Enter만 누르면 ‘예’라는 뜻이라 Orca에 봇의 채팅이 열리고, 그림을 직접 올리는 방법이 터미널에 나옵니다. 이제 ‘3. 처음 이야기하기’로 갑니다." },
           ],
         },
       ],
@@ -542,7 +544,7 @@ const ko: HavenHelpPageContent = {
           rows: [
             ["터미널이 seogo를 찾지 못합니다", "Orca를 껐다가 다시 켜고 새 터미널을 엽니다. 이미 켜져 있던 프로그램은 바뀐 `PATH`를 모를 수 있습니다."],
             ["seogo init이 중간에 끝났습니다", "홈 폴더에서 `seogo init my-team`을 다시 실행하면 하던 데서 이어집니다."],
-            ["seogo init이 봇을 묻지 않습니다", "같은 터미널에서 `orca bot list`를 실행하면 helper가 나와야 합니다. (Linux에서 Orca 밖의 터미널이면 명령이 `orca-ide`입니다.) 그다음 my-team에서 `seogo setup --apply --connect \"orca=helper\"`를 실행합니다."],
+            ["seogo init이 봇을 묻지 않습니다", "같은 터미널에서 `orca bot list`를 실행하면 helper가 나와야 합니다. (Linux에서 Orca 밖의 터미널이면 명령이 `orca-ide`입니다.) 그다음 my-team에서 `seogo setup --apply --connect \"orca=helper\"`를 실행합니다. 이 명령이 “stopped after 5s”가 들어 있는 말과 함께 멈추면 Orca의 답이 늦은 것입니다. 같은 명령을 다시 실행합니다."],
             ["봇에게 seogo 도구가 보이지 않습니다", "＋로 새 채팅을 엽니다. 그래도 없으면 `orca bot tools --bot helper`를 실행해 seogo가 있는지 봅니다. 비밀 토큰이 나올 수 있으니 출력을 남에게 보이지 마세요."],
             ["봇이 seogo 오류를 알립니다", "my-team에서 `seogo status`를 실행합니다. `\"starting\":true`가 나오면 기다립니다. 아니면 `seogo doctor`를 실행해 왜 켜지지 않았는지 봅니다."],
             ["답에 이름표가 없습니다", "my-team에서 `seogo doctor`를 실행하면 봇의 지침에 seogo에 관한 내용이 들어 있는지 알려 줍니다. 그다음 새 채팅을 엽니다."],
