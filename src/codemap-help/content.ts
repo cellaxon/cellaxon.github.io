@@ -1,9 +1,9 @@
 import type { HavenHelpImage, HavenHelpLanguage, HavenHelpPageContent } from "../haven-help/content";
 
 // Source: the extension's README and the help and settings in its side bar. The screenshots show the
-// 0.9.0 package with two small fictional projects, sample-shop and sample-shop-axum. What is filled in there was
+// 0.9.0 package, the one of a statement 0.10.0, with two small fictional projects, sample-shop and sample-shop-axum. What is filled in there was
 // added by Claude Code, started with the button of 0.5.0.
-const REVIEWED = "cellaxon-code-map 0.9.0";
+const REVIEWED = "cellaxon-code-map 0.10.0";
 
 function evidence(...sources: string[]) {
   return { sourceRefs: sources, lastReviewedRevision: REVIEWED };
@@ -60,8 +60,8 @@ const en: HavenHelpPageContent = {
             ["Application events", "publishEvent to @EventListener, @TransactionalEventListener, and ApplicationListener"],
             ["Calls", "Injected beans and the classes that implement them, and methods inherited from a base class"],
             ["Transactions", "@Transactional on methods and classes, shown on each step"],
-            ["Data access", "MyBatis XML and annotations, MyBatis-Plus, JdbcTemplate, EntityManager, and Spring Data repositories, including those for MongoDB, Elasticsearch, and Redis. MongoTemplate and ElasticsearchOperations are followed too."],
-            ["Tables", "Table names in SQL and JPQL, the tables of entities, and tables that JPA changes along with them. For MongoDB, Elasticsearch, and Redis, the collection, index, or key is shown instead. Columns aren't tracked."],
+            ["Data access", "MyBatis XML and annotations, MyBatis-Plus, JdbcTemplate, EntityManager, and Spring Data repositories, including those for MongoDB, Elasticsearch, and Redis. MongoTemplate, ElasticsearchOperations, and QueryDSL queries (JPAQueryFactory, JPAQuery) are followed too."],
+            ["Tables", "Table names in SQL and JPQL, the tables of entities and QueryDSL queries, and tables that JPA changes along with them. For MongoDB, Elasticsearch, and Redis, the collection, index, or key is shown instead. Columns aren't tracked."],
             ["Requests to other services", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, the HTTP clients of Java and Apache, and OkHttp. The path continues in the controller of another module if exactly one matches."],
             ["Messages sent", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, and mail. For Kafka, RabbitMQ, JMS, SQS, Pulsar, and RocketMQ, the path continues in the project's own listeners of that topic or queue."],
             ["Not on its own", "Aspects, GraphQL resolvers, functional routes, and events published by a library. You can have a coding agent add these; see Fill in gaps."],
@@ -78,7 +78,7 @@ const en: HavenHelpPageContent = {
       label: "Rust with axum",
       title: "Rust projects with axum",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Open a folder with a Cargo project, and the map works the same way: from the route to the handler, through services and traits, to the SQL or the Diesel query, and its tables. Finding what uses your code, checking your changes, filling in gaps, and sharing the map all work as described below. Use Code Map 0.8.0 or later: earlier versions don't follow Diesel or SeaQuery, and in 0.6.0 the analysis of some projects never finishes." },
+        { id: "summary", type: "paragraph", text: "Open a folder with a Cargo project, and the map works the same way: from the route to the handler, through services and traits, to the SQL or the Diesel or SeaORM query, and its tables. Finding what uses your code, checking your changes, filling in gaps, and sharing the map all work as described below. SeaORM needs Code Map 0.10.0 or later, and Diesel and SeaQuery need 0.8.0. In 0.6.0, the analysis of some projects never finishes." },
         { id: "screenshot", type: "image", ...shot("en", "axum-overview", "The path of POST /api/orders in an axum project: the handler place, OrderService.place, the functions of PgOrderRepository and ProductRepository, and four SQL statements. The list also shows the extractor CurrentCustomer and main.", "The path of POST /api/orders in a small axum project. The service uses the repository through a trait.") },
         {
           id: "support",
@@ -89,14 +89,14 @@ const en: HavenHelpPageContent = {
             ["Middleware and extractors", "from_fn, from_extractor, and types with FromRequest or FromRequestParts, if they lead to data. They're listed separately from the APIs, marked FILTER."],
             ["Startup code", "main, if it leads to data"],
             ["Calls", "Functions, methods, and traits with their implementations, also behind Arc<dyn Trait> and type parameters"],
-            ["Data access", "SQLx: query, query_as, query_scalar, their macros, the query_file macros, raw_sql, and QueryBuilder. SQL built with sql_builder, SeaQuery statements, and Diesel and diesel_async queries, including sql_query."],
-            ["Tables", "Table names in that SQL, also if it's put together with format!, constants, or push_str. For SeaQuery and Diesel, the tables a query starts from, joins, changes, or uses in a subquery. Diesel tables are named as in table!, and if you change one there, the Changes tab lists the APIs that use it."],
-            ["Not on its own", "Routes generated by macros other than routes!, queries kept in a variable that changes at run time, tower services you wrote yourself, scheduled jobs, and requests to other services"],
-            ["Not supported", "SeaORM, tokio-postgres, and web frameworks other than axum"],
+            ["Data access", "SQLx: query, query_as, query_scalar, their macros, the query_file macros, raw_sql, and QueryBuilder. SQL built with sql_builder, SeaQuery statements, and Diesel and diesel_async queries, including sql_query. SeaORM queries, the rows it saves and deletes, and the SQL in a Statement."],
+            ["Tables", "Table names in that SQL, also if it's put together with format!, constants, or push_str. For SeaQuery, Diesel, and SeaORM, the tables a query starts from, joins, changes, or uses in a subquery. If you change a table! declaration of Diesel or an entity of SeaORM, the Changes tab lists the APIs that use it."],
+            ["Not on its own", "Routes generated by macros other than routes!, queries written by your own macros, queries kept in a variable that changes at run time, tower services you wrote yourself, scheduled jobs, and requests to other services"],
+            ["Not supported", "tokio-postgres, and web frameworks other than axum"],
           ],
         },
         { id: "changes-image", type: "image", ...shot("en", "axum-changes", "The Changes tab for the axum project lists three affected APIs, and as changed code order_detail.sql, the constant RECENT, and ProductRepository.reserve. On the map, the SQL statement and ProductRepository.reserve are outlined in yellow.", "The Changes tab compares functions, types, constants, and SQL files. A constant is followed to every function that uses it.") },
-        { id: "new", type: "note", title: "Support for Rust is new", text: "It has been checked with eight public axum projects, the largest with about 1,000 APIs. Only one of them uses Diesel. It may miss code that is written differently. If something is missing or wrong in your project, please open an issue at github.com/cellaxon/code-map. Issues are public, so don't include confidential code." },
+        { id: "new", type: "note", title: "Support for Rust is new", text: "It has been checked with public axum projects, the largest with about 1,000 APIs. Four of them use SeaORM, and only one uses Diesel. It may miss code that is written differently. If something is missing or wrong in your project, please open an issue at github.com/cellaxon/code-map. Issues are public, so don't include confidential code." },
       ],
       ...evidence("README.md#what-it-follows-in-rust"),
     },
@@ -135,7 +135,7 @@ const en: HavenHelpPageContent = {
       label: "Read the map",
       title: "Read the map",
       blocks: [
-        { id: "summary", type: "paragraph", text: "The path starts at the endpoint and runs from left to right, or from top to bottom if it would be too wide to fit. The details show the file and line of the selected step, where the path ends, such as SQL or a call to another service, the types it passes, and every API that uses it." },
+        { id: "summary", type: "paragraph", text: "The path starts at the endpoint and runs from left to right, or from top to bottom if it would be too wide to fit. The details show the file and line of the selected step, where the path ends, such as SQL or a call to another service, the types it passes, and every API that uses it. For a SQL statement, they show the SQL itself." },
         { id: "screenshot", type: "image", ...shot("en", "overview", "The path of POST /api/orders: OrderController, OrderServiceImpl, the order and stock mappers, and their SQL statements, with the minimap at the lower right and the details beside the map.", "The path of POST /api/orders in the sample project.") },
         {
           id: "lines",
@@ -154,6 +154,7 @@ const en: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "Open the code", body: "Select a step to open its file beside the map, at the right line. To use IntelliJ IDEA instead, see Settings." },
+            { id: "sql", title: "Read the SQL", body: "Select a SQL statement, and the details show its text: from the mapper XML with its <if> and <where> parts, from an annotation, or from the code. The button next to it copies it. A part that is only known while the program runs stays as ${…}. For queries built with QueryDSL, Diesel, SeaQuery, or SeaORM, the details show the tables but no SQL." },
             { id: "copy", title: "Copy as a diagram", body: "The copy button at the top right copies the path as a Mermaid diagram. Paste it into a pull request or document in a Mermaid code block; GitHub and GitLab draw it. Folded steps stay folded in the diagram." },
             { id: "direction", title: "Change direction", body: "The arrow button at the lower right switches between left to right and top to bottom. After that, the map keeps the direction you chose." },
             { id: "filters", title: "Narrow down the list", body: "Writes shows only APIs that change data. Uncertain shows only APIs with a connection to double-check." },
@@ -161,6 +162,7 @@ const en: HavenHelpPageContent = {
             { id: "keys", title: "Keyboard", body: "Press / to search the list, Ctrl+F (⌘F on a Mac) to search the path, the arrow keys to move through the list or along the path, Enter to open the code, and Space to fold what comes after a step." },
           ],
         },
+        { id: "sql-image", type: "image", ...shot("en", "sql", "The path of GET /api/orders with the statement searchOrders selected. The details show the tables orders and customer and the SQL with its where and if elements.", "The details of a MyBatis statement, with its tables and SQL.") },
         { id: "code", type: "image", ...shot("en", "code", "The map on the left and OrderController.java open on the right at the selected method.", "Code opens beside the map.") },
         { id: "event", type: "image", ...shot("en", "event", "The path of POST /api/orders/{orderId}/ship. A line labeled event leads from OrderServiceImpl.ship to OrderShippedListener.onShipped, and on to the SQL that updates orders.", "The service publishes an event, and the path continues in its listener.") },
         { id: "external", type: "image", ...shot("en", "external", "The path of POST /api/orders/{orderId}/cancel. Next to the mappers, OrderServiceImpl.cancel leads to PaymentClient.refund and KafkaTemplate.send, both marked as external calls. From KafkaTemplate.send the path goes on to OrderCanceledListener.onCanceled.", "Canceling an order also calls the payment service and sends a message. The path continues in the listener of the order-canceled topic.") },
@@ -427,8 +429,8 @@ const ko: HavenHelpPageContent = {
             ["애플리케이션 이벤트", "publishEvent에서 @EventListener, @TransactionalEventListener, ApplicationListener로 이어지는 연결"],
             ["호출", "주입받은 빈과 그 구현 클래스, 상위 클래스에서 물려받은 메서드"],
             ["트랜잭션", "메서드와 클래스의 @Transactional. 경로의 항목마다 표시합니다."],
-            ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, JdbcTemplate, EntityManager, Spring Data Repository(MongoDB, Elasticsearch, Redis용 포함), MongoTemplate, ElasticsearchOperations"],
-            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. MongoDB, Elasticsearch, Redis는 테이블 대신 컬렉션, 인덱스, 키를 보여 줍니다. 컬럼은 다루지 않습니다."],
+            ["데이터 접근", "MyBatis XML과 어노테이션, MyBatis-Plus, JdbcTemplate, EntityManager, QueryDSL(JPAQueryFactory, JPAQuery), Spring Data Repository(MongoDB, Elasticsearch, Redis용 포함), MongoTemplate, ElasticsearchOperations"],
+            ["테이블", "SQL과 JPQL에 나온 테이블, 엔티티의 테이블, QueryDSL 쿼리의 테이블, JPA가 엔티티와 함께 바꾸는 테이블. MongoDB, Elasticsearch, Redis는 테이블 대신 컬렉션, 인덱스, 키를 보여 줍니다. 컬럼은 다루지 않습니다."],
             ["다른 서비스 호출", "@FeignClient, @HttpExchange, RestTemplate, RestClient, WebClient, Retrofit, Java와 Apache의 HTTP 클라이언트, OkHttp. 다른 모듈에 맞는 컨트롤러가 하나뿐이면 경로가 그리로 이어집니다."],
             ["보내는 메시지", "Kafka, RabbitMQ, JMS, SQS, SNS, Pulsar, RocketMQ, Redis, WebSocket, Spring Cloud Stream, 메일. Kafka, RabbitMQ, JMS, SQS, Pulsar, RocketMQ는 프로젝트 안에서 그 토픽이나 큐를 받는 리스너로 경로가 이어집니다."],
             ["자동으로 찾지 못하는 것", "AOP, GraphQL 리졸버, 함수형 라우트, 라이브러리가 발행하는 이벤트. 코딩 에이전트로 채울 수 있습니다(‘빈 곳 채우기’ 참고)."],
@@ -445,7 +447,7 @@ const ko: HavenHelpPageContent = {
       label: "Rust axum",
       title: "Rust axum 프로젝트",
       blocks: [
-        { id: "summary", type: "paragraph", text: "Cargo 프로젝트가 있는 폴더를 열면 같은 방식으로 지도를 볼 수 있습니다. 라우트에서 핸들러, 서비스와 트레이트를 거쳐 SQL이나 Diesel 쿼리, 그 테이블까지 이어집니다. 코드를 쓰는 API 찾기, 바뀐 코드의 영향, 빈 곳 채우기, 팀과 공유하기도 아래 설명과 같습니다. Code Map 0.8.0 이상을 쓰세요. 이전 버전은 Diesel과 SeaQuery를 읽지 못하고, 0.6.0에서는 일부 프로젝트의 분석이 끝나지 않습니다." },
+        { id: "summary", type: "paragraph", text: "Cargo 프로젝트가 있는 폴더를 열면 같은 방식으로 지도를 볼 수 있습니다. 라우트에서 핸들러, 서비스와 트레이트를 거쳐 SQL이나 Diesel·SeaORM 쿼리, 그 테이블까지 이어집니다. 코드를 쓰는 API 찾기, 바뀐 코드의 영향, 빈 곳 채우기, 팀과 공유하기도 아래 설명과 같습니다. SeaORM은 Code Map 0.10.0부터, Diesel과 SeaQuery는 0.8.0부터 읽습니다. 0.6.0에서는 일부 프로젝트의 분석이 끝나지 않습니다." },
         { id: "screenshot", type: "image", ...shot("ko", "axum-overview", "axum 프로젝트에서 POST /api/orders의 경로. 핸들러 place, OrderService.place, PgOrderRepository와 ProductRepository의 함수, SQL 네 개가 이어집니다. 목록에는 추출자 CurrentCustomer와 main도 있습니다.", "작은 axum 프로젝트에서 POST /api/orders가 거치는 경로입니다. 서비스는 트레이트를 통해 저장소 코드를 부릅니다.") },
         {
           id: "support",
@@ -456,14 +458,14 @@ const ko: HavenHelpPageContent = {
             ["미들웨어와 추출자", "데이터에 닿는 from_fn, from_extractor와 FromRequest·FromRequestParts를 구현한 타입. API와 따로 FILTER로 표시됩니다."],
             ["시작할 때 실행되는 코드", "데이터에 닿는 main"],
             ["호출", "함수, 메서드, 트레이트와 그 구현. Arc<dyn Trait>과 타입 매개변수 뒤에 있는 것도 따라갑니다."],
-            ["데이터 접근", "SQLx의 query, query_as, query_scalar와 그 매크로, query_file 매크로, raw_sql, QueryBuilder. sql_builder로 만든 SQL, SeaQuery, Diesel과 diesel_async의 쿼리(sql_query 포함)도 읽습니다."],
-            ["테이블", "위 SQL에 나온 테이블. format!, 상수, push_str로 조합한 SQL도 읽습니다. SeaQuery와 Diesel은 쿼리가 조회하거나 조인하거나 바꾸는 테이블과 서브쿼리의 테이블이 나옵니다. Diesel 테이블 이름은 table! 선언을 따르고, 그 선언을 바꾸면 ‘변경’ 탭에 그 테이블을 쓰는 API가 나옵니다."],
-            ["자동으로 찾지 못하는 것", "routes!가 아닌 매크로가 만드는 라우트, 실행 중에 바뀌는 변수에 담아 둔 쿼리, 직접 작성한 tower 서비스, 스케줄러, 다른 서비스 호출"],
-            ["지원하지 않는 것", "SeaORM, tokio-postgres, axum이 아닌 웹 프레임워크"],
+            ["데이터 접근", "SQLx의 query, query_as, query_scalar와 그 매크로, query_file 매크로, raw_sql, QueryBuilder. sql_builder로 만든 SQL, SeaQuery, Diesel과 diesel_async의 쿼리(sql_query 포함)도 읽습니다. SeaORM의 쿼리와 저장·삭제, Statement에 쓴 SQL도 읽습니다."],
+            ["테이블", "위 SQL에 나온 테이블. format!, 상수, push_str로 조합한 SQL도 읽습니다. SeaQuery, Diesel, SeaORM은 쿼리가 조회하거나 조인하거나 바꾸는 테이블과 서브쿼리의 테이블이 나옵니다. Diesel의 table! 선언이나 SeaORM 엔티티를 바꾸면 ‘변경’ 탭에 그 테이블을 쓰는 API가 나옵니다."],
+            ["자동으로 찾지 못하는 것", "routes!가 아닌 매크로가 만드는 라우트, 직접 만든 매크로 안의 쿼리, 실행 중에 바뀌는 변수에 담아 둔 쿼리, 직접 작성한 tower 서비스, 스케줄러, 다른 서비스 호출"],
+            ["지원하지 않는 것", "tokio-postgres, axum이 아닌 웹 프레임워크"],
           ],
         },
         { id: "changes-image", type: "image", ...shot("ko", "axum-changes", "axum 프로젝트의 변경 탭에 영향받는 API 세 개와, 바뀐 코드로 order_detail.sql, 상수 RECENT, ProductRepository.reserve가 보입니다. 지도에는 SQL과 ProductRepository.reserve에 노란 테두리가 있습니다.", "‘변경’ 탭은 함수, 타입, 상수, SQL 파일을 비교합니다. 상수를 바꾸면 그 상수를 쓰는 함수를 모두 따라갑니다.") },
-        { id: "new", type: "note", title: "Rust 지원은 처음 나왔습니다", text: "공개된 axum 프로젝트 여덟 개로 확인했고, 가장 큰 것은 API가 약 1,000개입니다. 그중 Diesel을 쓰는 것은 하나입니다. 코드를 작성한 방식이 다르면 빠지는 곳이 있을 수 있습니다. 빠지거나 잘못된 곳이 있으면 github.com/cellaxon/code-map에 이슈로 알려 주세요. 이슈는 공개되므로 외부에 알릴 수 없는 코드는 넣지 마세요." },
+        { id: "new", type: "note", title: "Rust 지원은 처음 나왔습니다", text: "공개된 axum 프로젝트들로 확인했고, 가장 큰 것은 API가 약 1,000개입니다. 그중 SeaORM을 쓰는 것은 네 개, Diesel을 쓰는 것은 하나입니다. 코드를 작성한 방식이 다르면 빠지는 곳이 있을 수 있습니다. 빠지거나 잘못된 곳이 있으면 github.com/cellaxon/code-map에 이슈로 알려 주세요. 이슈는 공개되므로 외부에 알릴 수 없는 코드는 넣지 마세요." },
       ],
       ...evidence("README.md#what-it-follows-in-rust"),
     },
@@ -502,7 +504,7 @@ const ko: HavenHelpPageContent = {
       label: "지도 읽기",
       title: "지도 읽기",
       blocks: [
-        { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어지고, 가로로 다 들어가지 않으면 위에서 아래로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, SQL이나 다른 서비스 호출처럼 경로가 닿는 곳, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다." },
+        { id: "summary", type: "paragraph", text: "경로는 엔드포인트에서 시작해 왼쪽에서 오른쪽으로 이어지고, 가로로 다 들어가지 않으면 위에서 아래로 이어집니다. ‘상세’에는 고른 항목의 파일과 줄 번호, SQL이나 다른 서비스 호출처럼 경로가 닿는 곳, 주고받는 타입, 그리고 그 항목을 거치는 API가 나옵니다. SQL을 고르면 SQL 본문도 나옵니다." },
         { id: "screenshot", type: "image", ...shot("ko", "overview", "POST /api/orders의 경로. OrderController, OrderServiceImpl, 주문·재고 Mapper와 SQL이 이어집니다. 지도 오른쪽 아래에 미니맵이, 그 옆에 상세가 보입니다.", "예제 프로젝트에서 POST /api/orders가 거치는 경로입니다.") },
         {
           id: "lines",
@@ -521,6 +523,7 @@ const ko: HavenHelpPageContent = {
           type: "facts",
           items: [
             { id: "open", title: "코드 열기", body: "항목을 누르면 지도 옆에 파일이 열리고 해당 줄로 이동합니다. IntelliJ IDEA로 열려면 ‘화면 배치와 설정’을 참고합니다." },
+            { id: "sql", title: "SQL 읽기", body: "SQL 항목을 고르면 상세에 본문이 나옵니다. Mapper XML은 <if>와 <where>까지 그대로 보이고, 어노테이션이나 코드에 쓴 SQL도 나옵니다. 옆의 버튼으로 복사할 수 있습니다. 실행할 때 정해지는 부분은 ${…}로 남습니다. QueryDSL, Diesel, SeaQuery, SeaORM으로 조립한 쿼리는 본문 없이 테이블만 나옵니다." },
             { id: "copy", title: "다이어그램으로 복사", body: "오른쪽 위의 복사 버튼을 누르면 경로가 Mermaid 다이어그램으로 복사됩니다. Pull Request나 문서의 Mermaid 코드 블록에 붙여 넣으면 GitHub와 GitLab이 그림으로 보여 줍니다. 접어 둔 항목은 접힌 채로 복사됩니다." },
             { id: "direction", title: "방향 전환", body: "오른쪽 아래의 화살표 버튼을 누르면 가로와 세로가 바뀝니다. 그 뒤로는 고른 방향이 유지됩니다." },
             { id: "filters", title: "목록 좁히기", body: "‘쓰기’는 데이터를 바꾸는 API만, ‘불확실’은 확인이 필요한 연결이 있는 API만 보여 줍니다." },
@@ -528,6 +531,7 @@ const ko: HavenHelpPageContent = {
             { id: "keys", title: "키보드", body: "/ 키로 목록을, Ctrl+F(Mac은 ⌘F)로 경로를 검색합니다. 화살표로 목록이나 경로를 이동하고, Enter로 코드를 열고, 스페이스로 항목 뒤를 접거나 펼칩니다." },
           ],
         },
+        { id: "sql-image", type: "image", ...shot("ko", "sql", "GET /api/orders의 경로에서 SQL searchOrders를 고른 화면. 상세에 orders와 customer 테이블, where와 if가 들어 있는 SQL 본문이 보입니다.", "MyBatis SQL의 상세입니다. 쓰는 테이블과 본문이 함께 나옵니다.") },
         { id: "code", type: "image", ...shot("ko", "code", "왼쪽에 지도, 오른쪽에 고른 메서드 위치로 열린 OrderController.java", "코드는 지도 옆에 열립니다.") },
         { id: "event", type: "image", ...shot("ko", "event", "POST /api/orders/{orderId}/ship의 경로. OrderServiceImpl.ship에서 ‘이벤트’가 적힌 선이 OrderShippedListener.onShipped로 이어지고, orders를 수정하는 SQL까지 닿습니다.", "서비스가 이벤트를 발행하면, 경로는 그 이벤트를 받는 리스너로 이어집니다.") },
         { id: "external", type: "image", ...shot("ko", "external", "POST /api/orders/{orderId}/cancel의 경로. OrderServiceImpl.cancel에서 Mapper들과 함께 ‘외부 호출’로 표시된 PaymentClient.refund와 KafkaTemplate.send로 이어지고, KafkaTemplate.send에서 OrderCanceledListener.onCanceled로 이어집니다.", "주문을 취소하면 결제 서비스를 호출하고 메시지도 보냅니다. 경로는 order-canceled 토픽을 받는 리스너로 이어집니다.") },
