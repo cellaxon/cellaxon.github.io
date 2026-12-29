@@ -3,7 +3,8 @@ import { screenshot, type ShotName } from "./screenshots";
 
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
 // Windows, starting from an empty folder. The two languages were done separately, so the answers in
-// them differ; describe each screenshot as it is. The text is reviewed against seogo 0.6.3.
+// them differ; describe each screenshot as it is. The plugin-card screenshots show seogo 0.6.3. The text
+// is reviewed against seogo 0.6.3.
 const REVIEWED = "seogo 0.6.3";
 
 function evidence(...sources: string[]) {
@@ -65,7 +66,7 @@ const en: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 or later", body: "The bot installs it for you in step 2. seogo is still in preview (0.x), so things may change." },
           ],
         },
-        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0. Since version 0.6.2, seogo mostly says “personas” and “computer” where earlier versions said “people” and “PC”. You'll still see the older words in some of the bot's answers and on the plugin card in step 6. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
+        { id: "screens", type: "note", title: "About the screenshots", text: "They were taken on Windows with Orca 1.4.324 and seogo 0.6.0, except the plugin card in step 6, which was taken with seogo 0.6.3. Since version 0.6.2, seogo mostly says “personas” and “computer” where earlier versions said “people” and “PC”. You'll still see the older words in some of the bot's answers. Where the screenshots show C:\\demo, you'll see your own home folder. The macOS build of seogo is not tested, and we haven't checked how these screens look on macOS or Linux." },
       ],
       ...evidence("README.md#start-in-orca", "README.md#quick-start", "docs/clients/orca.md"),
     },
@@ -333,7 +334,7 @@ const ko: HavenHelpPageContent = {
             { id: "version", title: "seogo 0.6.1 이상", body: "2단계에서 봇이 설치합니다. 아직 미리 보기(0.x) 단계라 바뀌는 것이 있을 수 있습니다." },
           ],
         },
-        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. seogo 0.6.2부터는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 6단계의 플러그인 카드 그림에는 예전 말이 남아 있습니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
+        { id: "screens", type: "note", title: "화면에 대해", text: "화면은 Windows에서 Orca 1.4.324와 seogo 0.6.0으로 찍었습니다. 6단계의 플러그인 카드만 seogo 0.6.3으로 찍었습니다. seogo 0.6.2부터는 ‘사람’이라고 하던 곳에 ‘인물’이라고 나옵니다. 화면에 C:\\demo로 나오는 곳에는 내 홈 폴더가 나옵니다. macOS용 seogo는 시험하지 않았고, macOS와 Linux에서 화면이 어떻게 보이는지도 확인하지 않았습니다." },
       ],
       ...evidence("README.ko.md#orca에서-시작하기", "README.ko.md#빠른-시작", "docs/clients/orca.md"),
     },
