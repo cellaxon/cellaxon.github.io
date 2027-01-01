@@ -4,7 +4,8 @@ import { screenshot, type ShotName } from "./screenshots";
 // Source: seogo's README and docs/clients/orca.md. The screenshots show seogo 0.6.0 in Orca 1.4.324 on
 // Windows, except plugin-card, which shows seogo 0.6.3. They start from an empty folder. The two languages
 // were done separately, so the answers in them differ; describe each screenshot as it is. The text is
-// reviewed against seogo 0.6.3, and the section several-computers against 0.6.4 and Orca's docs.
+// reviewed against seogo 0.6.3; the section several-computers against seogo's main after 0.6.4 (its source there is
+// not released yet) and Orca's docs.
 const REVIEWED = "seogo 0.6.3";
 
 function evidence(...sources: string[]) {
@@ -267,24 +268,25 @@ const en: HavenHelpPageContent = {
       label: "Several computers",
       title: "If you use several computers",
       blocks: [
-        { id: "summary", type: "paragraph", text: "We recommend keeping the bot, its folder, and seogo on one computer. Connect your other computers through [Orca's remote connection](https://orca.dev/docs/remote-servers), and the bot can give them work. That way there's nothing to merge between computers, and your private memories and the bot's chats stay in one place." },
+        { id: "summary", type: "paragraph", text: "We recommend keeping the bot, its folder, and seogo on one computer. Connect your other computers through [Orca's remote connection](https://orca.dev/docs/remote-servers), and the bot can give them work. That way there's nothing to merge, and your private memories and the bot's chats stay in one place. Orca calls this feature beta." },
+        { id: "not-tried", type: "paragraph", text: "We haven't tried this ourselves yet; the steps follow Orca's and seogo's docs. With seogo 0.6.4 or earlier, the bot may suggest copying the folder to the other computer. If so, tell it you want one bot and Orca's remote connection." },
         {
           id: "remote",
           type: "steps",
           title: "Let the bot give work to another computer",
           items: [
-            { id: "prepare", title: "Prepare both computers", body: "Install the Orca desktop app on both and keep it up to date. Connect the computers through a private network: Orca recommends Tailscale, but being on the same local network works too. On the other computer, add the project to Orca, then install the agent that will work there and sign in to it. That computer doesn't need seogo or a bot." },
-            { id: "connect", title: "Connect them", body: "In Orca on the other computer, make an access link. Then add it as a server in Orca on the computer with the bot. [Orca's guide](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale) shows each step." },
-            { id: "ask", title: "Ask the bot", body: "Tell the bot what to do and on which computer." },
-            { id: "both-ways", title: "Connect the other way too, if you want", body: "To control the bot's computer from the other one, make a second link on the computer with the bot and add it on the other." },
+            { id: "prepare", title: "Prepare both computers", body: "Install the Orca desktop app on both and keep it up to date. Connect them through a private network: Tailscale, which Orca recommends, or the same local network. On the other computer, add the project to work on to Orca (its own copy, not the bot's folder), then install the agent that will work there and log in to it. That computer doesn't need seogo or a bot." },
+            { id: "connect", title: "Connect them", body: "In Orca on the other computer, make an access link under “Share this computer”. In Orca on the computer with the bot, select “Add server”, paste the link, and give the other computer a name. [Orca's guide](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale) shows each step. There, “server” means the other computer, and “client” or “laptop” means the computer with the bot." },
+            { id: "ask", title: "Ask the bot", body: "Tell the bot what to do and on which computer, using the name you gave it." },
+            { id: "both-ways", title: "Connect the other way too, if you want", body: "To control the bot's computer from the other one, make a second link on the computer with the bot and add it on the other. Orca's docs don't clearly say whether you can continue the bot's chats there, so try that first." },
           ],
         },
-        { id: "link", type: "warning", title: "Keep the link private", text: "An access link is like a password: whoever has it can use the files and terminals of the computer that made it. Connect only your own computers, and never open Orca's port to the internet." },
-        { id: "stay-on", type: "note", title: "Keep the bot's computer on", text: "The computer with the bot must be on, awake, and online, with Orca running. So must the other computer while an agent works there. Orca calls this feature beta." },
-        { id: "one-each", type: "note", title: "When a bot on each computer makes sense", text: "If each computer has its own folder with its own repository, a bot on each one is fine. If you have no computer that can stay on, or you must work offline, you can give each computer a copy of the same repository and bring the copies together with `seogo sync`. Each computer then has its own bot and chats. See [seogo's docs](https://github.com/cellaxon/seogo/blob/main/docs/clients/orca.md#several-computers)." },
+        { id: "link", type: "warning", title: "Keep the link private", text: "An access link is like a password: whoever has it can use the files and terminals of the computer that made it. Connect only your own computers, and never open Orca's port to the internet. If a link reaches someone else, revoke it in Orca's settings on the computer that made it." },
+        { id: "stay-on", type: "note", title: "Keep the bot's computer on and make backups", text: "The computer with the bot must be on, awake, and online, with Orca running. So must the other computer while an agent works there. The bot's computer may hold the only copy of your folder, so run `seogo backup` in my-team and keep the zip file somewhere else too. Private memories are saved only if you add `--private`, in a second file that isn't encrypted. Keep both files private." },
+        { id: "one-each", type: "paragraph", text: "A bot on each computer is fine if each has its own folder and repository. If no computer can stay on, or you must work offline, give each one a copy of the same repository and bring the copies together with `seogo sync`. Each then has its own bot and chats. See [seogo's docs](https://github.com/cellaxon/seogo/blob/main/docs/clients/orca.md#several-computers)." },
       ],
-      ...evidence("README.md", "docs/clients/orca.md#several-computers", "https://orca.dev/docs/remote-servers"),
-      lastReviewedRevision: "seogo 0.6.4",
+      ...evidence("README.md", "docs/clients/orca.md#several-computers", "docs/config.md#backups", "https://orca.dev/docs/remote-servers"),
+      lastReviewedRevision: "seogo main after 0.6.4",
     },
     {
       id: "troubleshooting",
@@ -561,24 +563,25 @@ const ko: HavenHelpPageContent = {
       label: "여러 PC에서 쓰기",
       title: "PC를 여러 대 쓴다면",
       blocks: [
-        { id: "summary", type: "paragraph", text: "봇과 폴더, seogo는 PC 한 대에만 두는 것을 권합니다. 다른 PC는 [Orca의 원격 연결](https://orca.dev/docs/remote-servers)(영어)로 이으면 봇이 그 PC에 일을 맡길 수 있습니다. 그러면 PC끼리 합칠 것이 없고, 비공개 기억과 봇의 채팅도 한곳에 있습니다." },
+        { id: "summary", type: "paragraph", text: "봇과 폴더, seogo는 PC 한 대에만 두는 것을 권합니다. 다른 PC는 [Orca의 원격 연결](https://orca.dev/docs/remote-servers)(영어)로 이으면 봇이 그 PC에 일을 맡길 수 있습니다. 그러면 합칠 것이 없고, 비공개 기억과 봇의 채팅도 한곳에 있습니다. Orca는 이 기능이 아직 베타라고 합니다." },
+        { id: "not-tried", type: "paragraph", text: "아직 직접 해 보지는 않았고, Orca와 seogo의 문서를 보고 적은 방법입니다. seogo 0.6.4까지는 봇이 폴더를 다른 PC에 복제하자고 할 수도 있습니다. 그러면 봇은 하나만 두고 Orca의 원격 연결을 쓰겠다고 말하세요." },
         {
           id: "remote",
           type: "steps",
           title: "봇이 다른 PC에 일을 맡기게 하기",
           items: [
-            { id: "prepare", title: "두 PC 준비하기", body: "두 PC에 Orca 데스크톱 앱을 설치하고 최신 버전으로 둡니다. 두 PC는 사설 네트워크로 이어져 있어야 합니다. Orca는 Tailscale을 권하고, 같은 내부 네트워크에 있어도 됩니다. 다른 PC에서는 Orca에 프로젝트를 더하고, 거기서 일할 에이전트를 설치해 로그인합니다. 그 PC에는 seogo도 봇도 필요 없습니다." },
-            { id: "connect", title: "연결하기", body: "다른 PC의 Orca에서 접속 링크를 만듭니다. 그 링크를 봇이 있는 PC의 Orca에 서버로 더합니다. 누르는 차례는 [Orca의 안내](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale)(영어)에 있습니다." },
-            { id: "ask", title: "봇에게 부탁하기", body: "무슨 일을 어느 PC에서 할지 봇에게 말합니다." },
-            { id: "both-ways", title: "원하면 반대쪽으로도 연결하기", body: "다른 PC에서 봇이 있는 PC를 다루고 싶으면, 봇이 있는 PC에서 링크를 하나 더 만들어 다른 PC에 더합니다." },
+            { id: "prepare", title: "두 PC 준비하기", body: "두 PC에 Orca 데스크톱 앱을 설치하고 최신 버전으로 업데이트합니다. 두 PC는 남이 들어올 수 없는 네트워크로 이어져 있어야 합니다. Orca가 권하는 Tailscale을 쓰거나, 집이나 사무실의 같은 네트워크를 쓰면 됩니다. 다른 PC에는 봇의 폴더가 아니라 일할 프로젝트를 따로 받아 Orca에 더합니다. 그리고 거기서 일할 에이전트를 설치해 로그인합니다. 그 PC에는 seogo도 봇도 필요 없습니다." },
+            { id: "connect", title: "연결하기", body: "다른 PC의 Orca에서 ‘이 컴퓨터 공유’로 액세스 링크를 만듭니다. 봇이 있는 PC의 Orca에서는 ‘서버 추가’를 눌러 그 링크를 붙여 넣고, 다른 PC의 이름을 적습니다. 자세한 순서는 [Orca의 안내](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale)(영어)에 있습니다. 거기서 ‘server’는 다른 PC이고, ‘client’나 ‘laptop’은 봇이 있는 PC입니다." },
+            { id: "ask", title: "봇에게 부탁하기", body: "무슨 일을 어느 PC에서 할지 봇에게 말합니다. PC는 연결할 때 적은 이름으로 부릅니다." },
+            { id: "both-ways", title: "원하면 반대쪽으로도 연결하기", body: "다른 PC에서 봇이 있는 PC를 다루고 싶으면, 봇이 있는 PC에서 링크를 하나 더 만들어 다른 PC에 더합니다. 거기서 봇의 채팅을 이어 갈 수 있는지는 Orca 문서에 분명히 나와 있지 않으니, 먼저 시험해 보세요." },
           ],
         },
-        { id: "link", type: "warning", title: "링크는 남에게 주지 마세요", text: "접속 링크는 비밀번호와 같습니다. 링크를 가진 사람은 링크를 만든 PC의 파일과 터미널을 쓸 수 있습니다. 내 PC끼리만 연결하고, Orca의 포트를 인터넷에 열지 마세요." },
-        { id: "stay-on", type: "note", title: "봇이 있는 PC는 켜 두세요", text: "봇이 있는 PC는 잠들지 않고 켜져 있어야 하며, 인터넷에 연결되고 Orca가 실행 중이어야 합니다. 에이전트가 일하는 동안에는 다른 PC도 마찬가지입니다. Orca는 이 기능이 아직 베타라고 합니다." },
-        { id: "one-each", type: "note", title: "PC마다 봇을 두어도 되는 때", text: "PC마다 폴더와 저장소가 따로 있으면 봇을 하나씩 두어도 괜찮습니다. 늘 켜 둘 PC가 없거나 오프라인에서 일해야 하면, PC마다 같은 저장소의 사본을 두고 `seogo sync`로 합칠 수 있습니다. 이때 봇과 채팅은 PC마다 따로입니다. 자세한 것은 [seogo 문서](https://github.com/cellaxon/seogo/blob/main/docs/clients/orca.md#several-computers)(영어)에 있습니다." },
+        { id: "link", type: "warning", title: "링크는 남에게 주지 마세요", text: "액세스 링크는 비밀번호와 같습니다. 링크를 가진 사람은 링크를 만든 PC의 파일과 터미널을 쓸 수 있습니다. 내 PC끼리만 연결하고, Orca의 포트를 인터넷에 열지 마세요. 링크가 남에게 넘어갔으면 링크를 만든 PC의 Orca 설정에서 무효화하세요." },
+        { id: "stay-on", type: "note", title: "봇이 있는 PC는 켜 두고 백업하세요", text: "봇이 있는 PC는 잠들지 않고 켜져 있어야 하며, 네트워크에 연결되고 Orca가 실행 중이어야 합니다. 에이전트가 일하는 동안에는 다른 PC도 마찬가지입니다. 폴더가 봇이 있는 PC에만 있을 수 있으니, my-team에서 `seogo backup`을 실행하고 만들어진 zip 파일을 다른 곳에도 두세요. 비공개 기억은 `--private`을 붙여야 저장되며, 암호화되지 않은 두 번째 파일에 따로 담깁니다. 두 파일 모두 남에게 보이지 마세요." },
+        { id: "one-each", type: "paragraph", text: "PC마다 폴더와 저장소가 따로 있으면 봇을 하나씩 두어도 괜찮습니다. 늘 켜 둘 PC가 없거나 오프라인에서 일해야 하면, PC마다 같은 저장소의 사본을 두고 `seogo sync`로 합칠 수 있습니다. 이때 봇과 채팅은 PC마다 따로입니다. 자세한 것은 [seogo 문서](https://github.com/cellaxon/seogo/blob/main/docs/clients/orca.md#several-computers)(영어)에 있습니다." },
       ],
-      ...evidence("README.ko.md", "docs/clients/orca.md#several-computers", "https://orca.dev/docs/remote-servers"),
-      lastReviewedRevision: "seogo 0.6.4",
+      ...evidence("README.ko.md", "docs/clients/orca.md#several-computers", "docs/config.md#backups", "https://orca.dev/docs/remote-servers"),
+      lastReviewedRevision: "seogo main after 0.6.4",
     },
     {
       id: "troubleshooting",
