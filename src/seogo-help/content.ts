@@ -270,7 +270,7 @@ const en: HavenHelpPageContent = {
       title: "If you use several computers",
       blocks: [
         { id: "summary", type: "paragraph", text: "We recommend keeping the bot, its folder, and seogo on one computer. Connect your other computers through [Orca's remote connection](https://orca.dev/docs/remote-servers), and the bot can give them work. That way there's nothing to merge, and your private memories and the bot's chats stay in one place. Orca calls this feature beta." },
-        { id: "tried", type: "paragraph", text: "We use this setup ourselves: two Windows PCs on the same local network, connected both ways, with the bot on only one of them. The bot gives the other PC work. We haven't tried it with Tailscale. With seogo 0.6.4 or earlier, the bot may suggest copying the folder to the other computer. If so, tell it you want one bot and Orca's remote connection." },
+        { id: "tried", type: "paragraph", text: "We use this setup ourselves: two Windows computers on the same local network, connected both ways, with the bot on only one of them, and the bot gives work to the other. We haven't tried it with Tailscale. With seogo 0.6.4 or earlier, the bot may suggest copying the folder to the other computer. If so, tell it you want one bot and Orca's remote connection." },
         {
           id: "remote",
           type: "steps",
@@ -279,7 +279,7 @@ const en: HavenHelpPageContent = {
             { id: "prepare", title: "Prepare both computers", body: "Install the Orca desktop app on both and keep it up to date. Connect them through a private network: Tailscale, which Orca recommends, or the same local network. On the other computer, add the project to work on to Orca (its own copy, not the bot's folder), then install the agent that will work there and log in to it. That computer doesn't need seogo or a bot." },
             { id: "connect", title: "Connect them", body: "In Orca on the other computer, make an access link under “Share this computer”. In Orca on the computer with the bot, select “Add server”, paste the link, and give the other computer a name. [Orca's guide](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale) shows each step. There, “server” means the other computer, and “client” or “laptop” means the computer with the bot." },
             { id: "ask", title: "Ask the bot", body: "Tell the bot what to do and on which computer, using the name you gave it." },
-            { id: "both-ways", title: "Connect the other way too, if you want", body: "To control the bot's computer from the other one, make a second link on the computer with the bot and add it on the other. In our setup, the bot then also appears on the other computer, and its chats can be continued there while the bot's computer is on. Orca's docs don't clearly say this, so it may be different in other setups." },
+            { id: "both-ways", title: "Connect the other way too, if you want", body: "To control the bot's computer from the other one, make a second link on the computer with the bot and add it on the other. In our setup, the bot then also appears on the other computer, and we can continue its chats there. Orca's docs don't clearly say this, so it may be different in other setups." },
           ],
         },
         { id: "link", type: "warning", title: "Keep the link private", text: "An access link is like a password: whoever has it can use the files and terminals of the computer that made it. Connect only your own computers, and never open Orca's port to the internet. If a link reaches someone else, revoke it in Orca's settings on the computer that made it." },
@@ -565,7 +565,7 @@ const ko: HavenHelpPageContent = {
       title: "PC를 여러 대 쓴다면",
       blocks: [
         { id: "summary", type: "paragraph", text: "봇과 폴더, seogo는 PC 한 대에만 두는 것을 권합니다. 다른 PC는 [Orca의 원격 연결](https://orca.dev/docs/remote-servers)(영어)로 이으면 봇이 그 PC에 일을 맡길 수 있습니다. 그러면 합칠 것이 없고, 비공개 기억과 봇의 채팅도 한곳에 있습니다. Orca는 이 기능이 아직 베타라고 합니다." },
-        { id: "tried", type: "paragraph", text: "이 방법은 직접 쓰고 있습니다. 같은 네트워크에 있는 Windows PC 두 대를 양쪽으로 연결하고, 봇은 한 대에만 두었습니다. 봇은 다른 PC에 일을 맡깁니다. Tailscale로는 아직 해 보지 않았습니다. seogo 0.6.4까지는 봇이 폴더를 다른 PC에 복제하자고 할 수도 있습니다. 그러면 봇은 하나만 두고 Orca의 원격 연결을 쓰겠다고 말하세요." },
+        { id: "tried", type: "paragraph", text: "이 방법은 직접 쓰고 있습니다. 같은 로컬 네트워크에 있는 Windows PC 두 대를 서로 연결하고, 한 대에만 둔 봇이 다른 PC에 일을 맡깁니다. Tailscale로는 아직 해 보지 않았습니다. seogo 0.6.4까지는 봇이 폴더를 다른 PC에 복제하자고 할 수도 있습니다. 그러면 봇은 하나만 두고 Orca의 원격 연결을 쓰겠다고 말하세요." },
         {
           id: "remote",
           type: "steps",
@@ -574,7 +574,7 @@ const ko: HavenHelpPageContent = {
             { id: "prepare", title: "두 PC 준비하기", body: "두 PC에 Orca 데스크톱 앱을 설치하고 최신 버전으로 업데이트합니다. 두 PC는 남이 들어올 수 없는 네트워크로 이어져 있어야 합니다. Orca가 권하는 Tailscale을 쓰거나, 집이나 사무실의 같은 네트워크를 쓰면 됩니다. 다른 PC에는 봇의 폴더가 아니라 일할 프로젝트를 따로 받아 Orca에 더합니다. 그리고 거기서 일할 에이전트를 설치해 로그인합니다. 그 PC에는 seogo도 봇도 필요 없습니다." },
             { id: "connect", title: "연결하기", body: "다른 PC의 Orca에서 ‘이 컴퓨터 공유’로 액세스 링크를 만듭니다. 봇이 있는 PC의 Orca에서는 ‘서버 추가’를 눌러 그 링크를 붙여 넣고, 다른 PC의 이름을 적습니다. 자세한 순서는 [Orca의 안내](https://orca.dev/docs/remote-servers#recommended-desktop-app--tailscale)(영어)에 있습니다. 거기서 ‘server’는 다른 PC이고, ‘client’나 ‘laptop’은 봇이 있는 PC입니다." },
             { id: "ask", title: "봇에게 부탁하기", body: "무슨 일을 어느 PC에서 할지 봇에게 말합니다. PC는 연결할 때 적은 이름으로 부릅니다." },
-            { id: "both-ways", title: "원하면 반대쪽으로도 연결하기", body: "다른 PC에서 봇이 있는 PC를 다루고 싶으면, 봇이 있는 PC에서 링크를 하나 더 만들어 다른 PC에 더합니다. 직접 연결해 보니 다른 PC에도 봇이 나타났고, 봇이 있는 PC가 켜져 있으면 거기서 봇의 채팅을 이어 갈 수 있었습니다. Orca 문서에 분명히 나와 있는 내용은 아니라서 다른 환경에서는 다를 수 있습니다." },
+            { id: "both-ways", title: "원하면 반대쪽으로도 연결하기", body: "다른 PC에서 봇이 있는 PC를 다루고 싶으면, 봇이 있는 PC에서 링크를 하나 더 만들어 다른 PC에 더합니다. 직접 연결해 보니 다른 PC에서도 봇이 보이고, 봇의 채팅을 이어 갈 수 있었습니다. Orca 문서에 분명히 나와 있는 내용은 아니라서 다른 환경에서는 다를 수 있습니다." },
           ],
         },
         { id: "link", type: "warning", title: "링크는 남에게 주지 마세요", text: "액세스 링크는 비밀번호와 같습니다. 링크를 가진 사람은 링크를 만든 PC의 파일과 터미널을 쓸 수 있습니다. 내 PC끼리만 연결하고, Orca의 포트를 인터넷에 열지 마세요. 링크가 남에게 넘어갔으면 링크를 만든 PC의 Orca 설정에서 무효화하세요." },
